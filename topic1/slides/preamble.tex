@@ -1,0 +1,117 @@
+% ===================================================================
+%  ECONS501 Topic 1 — shared Beamer preamble
+%  Loaded after \documentclass{beamer} in each section file.
+%  House style: clean, modern, sans-serif, single accent colour.
+%  NOTE: accent colour is a placeholder for official Waikato branding.
+% ===================================================================
+
+% ---- Fonts & encoding -------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% NB: do NOT load lmodern here — under T1 + helvet it breaks uppercase
+% Greek in maths (\Delta, \Gamma, ...) on this MiKTeX. cm-super + helvet
+% keep everything vector without it.
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---- Maths ------------------------------------------------------
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xspace}
+\usepackage{microtype}
+
+% ---- Graphics / tables ------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+% Figures live in ../figures (R writes them there)
+\graphicspath{{../figures/}{figures/}{./}}
+
+% ---- Colour palette ---------------------------------------------
+% Placeholder "Waikato" teal accent + supporting greys.
+\definecolor{wkaccent}{HTML}{0C6E5C}   % deep teal (accent)
+\definecolor{wkaccentL}{HTML}{57A598}   % light teal
+\definecolor{wkdark}{HTML}{1A2B2B}      % near-black text
+\definecolor{wkgrey}{HTML}{5B6B6B}      % muted grey
+\definecolor{wkbg}{HTML}{F5F7F6}        % off-white block bg
+\definecolor{wkwarn}{HTML}{C45A2A}      % warm accent (data/practice callouts)
+
+% ---- Beamer theme -----------------------------------------------
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{structure}{fg=wkaccent}
+\setbeamercolor{frametitle}{fg=wkdark}
+\setbeamercolor{title}{fg=wkdark}
+\setbeamercolor{normal text}{fg=wkdark}
+\setbeamercolor{itemize item}{fg=wkaccent}
+\setbeamercolor{itemize subitem}{fg=wkaccentL}
+
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+
+% Thin accent rule under each frame title
+\setbeamertemplate{frametitle}{%
+  \vspace{0.6em}%
+  \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle%
+  \par\vspace{-0.3em}%
+  {\color{wkaccent}\rule{\textwidth}{1.2pt}}%
+}
+
+% Minimal footline: short title | section | frame number
+\setbeamertemplate{footline}{%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,leftskip=1.2em]{}%
+      {\scriptsize\color{wkgrey}\insertshorttitle}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,rightskip=1.2em]{}%
+      \hfill{\scriptsize\color{wkgrey}\insertsectionhead\quad\insertframenumber}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ---- Custom block styles ----------------------------------------
+\setbeamercolor{block title}{bg=wkaccent,fg=white}
+\setbeamercolor{block body}{bg=wkbg,fg=wkdark}
+
+% "From ECONS301" bridge callout and "Central bank practice" callout
+% Usage: \begin{bridge301}{Title} ... \end{bridge301}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\newtcolorbox{bridge301}[1][From \textsc{econs301}]{%
+  enhanced, colback=wkbg, colframe=wkaccentL, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{wkdark}, title={#1}, coltitle=wkdark,
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkaccentL,colframe=wkaccentL,arc=1pt}}
+\newtcolorbox{cbpractice}[1][At the central bank]{%
+  enhanced, colback=white, colframe=wkwarn, boxrule=0.8pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white}, title={#1},
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkwarn,colframe=wkwarn,arc=1pt}}
+
+% ---- Maths macros (shared notation across all sections) ---------
+\newcommand{\E}{\mathbb{E}}                     % expectation
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\real}{r}                           % real interest rate
+\newcommand{\rstab}{r_{S}}                       % stabilising real rate
+\newcommand{\ye}{y_{e}}                          % equilibrium output
+\newcommand{\ygap}{\tilde{y}}                     % output gap (y - y_e)
+\newcommand{\inflt}{\pi}                          % inflation
+\newcommand{\inftar}{\pi^{T}}                     % inflation target
+\newcommand{\Lloss}{\mathcal{L}}                 % CB loss function
+\newcommand{\MPC}{c_{1}}                          % marginal propensity to consume
+% Demand-side components
+\newcommand{\Cons}{C}\newcommand{\Inv}{I}\newcommand{\Gov}{G}\newcommand{\NX}{N\!X}
+\newcommand{\AD}{\mathit{AD}}
+\newcommand{\IS}{\textsc{is}\xspace}\newcommand{\PC}{\textsc{pc}\xspace}\newcommand{\MR}{\textsc{mr}\xspace}
+
+% Emphasis helper
+\newcommand{\key}[1]{{\color{wkaccent}\textbf{#1}}}

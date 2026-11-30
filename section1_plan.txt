@@ -1,0 +1,20 @@
+Section 1.
+Brief recap of IS model from 301 material
+
+Section 2. Expectations are missing from 301 model
+Discuss Euler equation of Hall (see first part of Jappelli and Pistaferri)
+Use current 18-26 slides
+
+Key readings: Campbell and Mankiw (1989)
+Jappelli and Pistaferri (2010) The Consumption Response to Income Changes
+ Dixit, A. (1992). Investment and hysteresis. Journal of economic perspectives, 6(1), 107-132.
+
+Section 3
+Carlin and Soskice chapter 4.
+Say PC is from Blanchard 301
+Derive MR curve
+
+bring in simulation of model
+https://macrosimulation.org/a_new_keynesian_3_equation_model  (before adaptive expectations introduced)
+
+show local projections as a way to check impulse reponses from model, get high frequency shocks like coleman

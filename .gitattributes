@@ -1,0 +1,9 @@
+# Normalise line endings so Windows (local) and Linux (Overleaf) edits
+# don't produce whole-file "everything changed" diffs on each round trip.
+* text=auto eol=lf
+
+# Treat these as binary (never touch their bytes / never diff as text).
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.pptx binary

@@ -1,0 +1,242 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble.tex}
+\usetikzlibrary{arrows.meta,positioning}
+
+\title[ECONS501 \textbullet\ Topic 1]{Forward-Looking Behaviour}
+\subtitle{Topic 1, Section 2 \textendash\ what \textsc{econs301} leaves out of $C$ and $I$}
+\author{ECONS501 \textendash\ Macroeconomics}
+\institute{University of Waikato}
+\date{}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  \begin{center}\small\color{wkgrey}
+  Spending is a \key{forward-looking} decision. We rebuild $C$ and $I$ from choices \textendash\ and test them against data.
+  \end{center}
+\end{frame}
+
+\section{Forward-looking behaviour}
+
+% ---------------------------------------------------------------
+\begin{frame}{The crack we are widening}
+  In Section 1, demand was mechanical:
+  \[
+     \Cons = c_0 + \MPC\,y \quad(\text{only \emph{current} income}), \qquad
+     \Inv = b_0 - a\,\real \quad(\text{only the \emph{current} rate}).
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    But households and firms look \key{ahead}:
+    \begin{itemize}
+      \item A household saves for a known future expense before it arrives.
+      \item A firm delays an irreversible project when the future is uncertain.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \begin{cbpractice}[Why a central bank cares]
+    Policy works through \emph{expected} future income and rates. If you misjudge how forward-looking spending is, you misjudge the \key{multiplier} and the \key{transmission} of your own policy.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============== CONSUMPTION ====================================
+\begin{frame}{Consumption as an intertemporal choice}
+  The household chooses a \emph{path} $\{c_{t+s}\}$ to maximise expected lifetime utility
+  \[
+     \max\;\; \E_t \sum_{s=0}^{\infty} \beta^{s}\, u(c_{t+s}),
+     \qquad 0<\beta<1,
+  \]
+  subject to the flow budget constraint (assets $a$, return $\real$, labour income $y$):
+  \[
+     a_{t+s+1} = (1+\real)\,\bigl(a_{t+s} + y_{t+s} - c_{t+s}\bigr).
+  \]
+  \begin{bridge301}[What is new]
+  In \textsc{301}, $\Cons$ was a function of today's income. Here it is the solution to an \emph{optimisation over the future}. The first-order condition is where the economics lives.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The Euler equation}
+  Shifting one unit of consumption from $t$ to $t{+}1$ must not raise utility at the optimum:
+  \[
+     \boxed{\; u'(c_t) \;=\; \beta\,(1+\real)\;\E_t\,u'(c_{t+1}) \;}
+  \]
+  \begin{itemize}
+    \item The \key{marginal cost} of saving a dollar today ($u'(c_t)$) equals its \key{expected marginal benefit} tomorrow.
+    \item It links consumption \emph{growth} to the return $\real$ and impatience $\beta$ \textendash\ not to current income.
+  \end{itemize}
+  \vspace{0.3em}
+  \textbf{Hall (1978):} with quadratic utility (so $u'$ is linear) and $\beta(1+\real)=1$,
+  \[
+     \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
+  \]
+  Consumption is a \key{random walk}: it moves only on \key{news} $\varepsilon_{t+1}$.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The permanent income hypothesis, and its tests}
+  The random walk is the \key{PIH} in motion: consumption equals the annuity value of
+  \emph{human + financial wealth}, so only revisions to \emph{permanent} income move it.
+  \medskip
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+    \textbf{Two sharp, testable predictions}
+    \begin{enumerate}
+      \item \key{Unforecastable}: no lagged variable should predict $\Delta c$.
+      \item \key{Anticipated} income changes do \emph{nothing} when they arrive \textendash\ only surprises matter.
+    \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+    \begin{bridge301}[From a curve to a restriction]
+    This is the shift \textsc{501} asks of you: a model is not a picture, it is a set of \emph{restrictions} you can take to data and reject.
+    \end{bridge301}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{When the PIH breaks: two anomalies}
+  Real data reject the pure PIH in two directions:
+  \begin{itemize}
+    \item \key{Excess sensitivity} (Campbell \& Mankiw, 1989): $\Delta c$ \emph{does} respond to
+          \emph{predictable} income. Credit-constrained or rule-of-thumb households consume current income.
+    \item \key{Excess smoothness} (Deaton): $\Delta c$ responds \emph{too little} to permanent income news.
+  \end{itemize}
+  \vspace{0.3em}
+  A tractable hybrid \textendash\ a fraction $\lambda$ of income goes to rule-of-thumb households:
+  \[
+     \Delta c_t \;=\; \lambda\,\Delta y_t \;+\; (1-\lambda)\,\varepsilon_t .
+  \]
+  $\lambda=0$ is the pure PIH; $\lambda=1$ is the old \textsc{301} rule. \key{The data pick a number in between.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Taking $\lambda$ to the data}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_s2_cm_scatter.pdf}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{../figures/tab_s2_cm.tex}}
+      \vspace{0.5em}
+      \raggedright\small
+      \begin{itemize}
+        \item \textsc{ols} is biased ($\Delta y$ correlates with news $\varepsilon$); we \key{instrument} with lagged growth.
+        \item $\lambda$ is large and precise \textendash\ the \key{pure PIH is rejected}, yet $\lambda<1$: part of $\Cons$ \emph{is} forward-looking.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why this number matters at a central bank}
+  \begin{cbpractice}[The $\lambda$ you estimate is a policy parameter]
+  \begin{itemize}
+    \item A \key{higher $\lambda$} means fiscal transfers and income shocks pass more strongly into spending \textendash\ larger short-run multipliers.
+    \item It tells you \emph{who} is on the margin: constrained households respond to cash now, not to forward guidance.
+    \item It is why modern models carry \key{hand-to-mouth} households, and why targeted transfers beat broad ones in a liquidity-constrained recession.
+  \end{itemize}
+  \end{cbpractice}
+  \vspace{-0.2em}
+  {\footnotesize\color{wkgrey}Key reading: Campbell \& Mankiw (1989); Jappelli \& Pistaferri (2010).}
+\end{frame}
+
+% =============== INVESTMENT =====================================
+\begin{frame}{Forward-looking investment and Tobin's $q$}
+  A firm installing capital weighs the \key{present value} of the profits it will earn against its cost.
+  Invest while an extra unit of capital adds more market value than it costs to install:
+  \[
+     q \;\equiv\; \frac{\text{market value of installed capital}}{\text{replacement cost}}, \qquad
+     \text{invest if } q>1.
+  \]
+  \begin{itemize}
+    \item $q$ is a \key{forward-looking} summary statistic: it embeds expected future profits and the discount rate $\real$.
+    \item Monetary policy moves $\Inv$ by moving $\real$ \textendash\ and hence $q$.
+  \end{itemize}
+  \begin{bridge301}[The frictionless benchmark]
+  With $q>1\Rightarrow$ invest, investment should be smooth and rate-sensitive. Section 1's data said the opposite: investment is \emph{lumpy and volatile}. What is missing?
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Irreversibility and the option to wait (Dixit, 1992)}
+  Most investment is \key{irreversible} and the future is \key{uncertain}. Waiting has value:
+  you keep the option to \emph{not} invest if things turn out badly.
+  \vspace{0.3em}
+  \begin{center}
+  \begin{tikzpicture}[>=Latex]
+    \draw[->,thick] (0,0) -- (11,0) node[right]{\small Tobin's $q$};
+    \fill[wkbg] (2.2,0) rectangle (6.2,0.9);
+    \fill[wkaccentL!35] (6.2,0) rectangle (10.4,0.9);
+    \fill[wkwarn!18] (0.4,0) rectangle (2.2,0.9);
+    \draw[dashed] (6.2,-0.15) -- (6.2,1.1);
+    \draw[dashed] (2.2,-0.15) -- (2.2,1.1);
+    \draw (4.6,-0.12) -- (4.6,0.12); \node[below] at (4.6,-0.12){\scriptsize $q=1$};
+    \node[below] at (2.2,-0.5){\scriptsize $q_{L}$ (abandon)};
+    \node[below] at (6.2,-0.5){\scriptsize $q^{*}>1$ (invest trigger)};
+    \node[align=center] at (1.3,0.45){\scriptsize abandon};
+    \node[align=center] at (4.2,0.45){\scriptsize \textbf{wait} \\[-2pt] \scriptsize (inaction)};
+    \node[align=center] at (8.3,0.45){\scriptsize invest};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.2em}
+  \begin{itemize}
+    \item The firm invests only when $q$ clears a \key{threshold $q^{*}>1$}, not merely $q>1$.
+    \item Between $q_L$ and $q^{*}$ lies a \key{band of inaction}: small shocks do nothing.
+    \item Uncertainty \key{widens} the band \textendash\ raising uncertainty can stall investment even as rates fall.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What irreversibility explains}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    The option-value view accounts for exactly the Section 1 facts:
+    \begin{itemize}
+      \item \key{Lumpiness}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
+      \item \key{Volatility}: aggregate $\Inv$ swings as many firms cross the threshold together.
+      \item \key{Weak response to small rate cuts}: inside the band, policy pushes but nothing moves.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{cbpractice}[Transmission lesson]
+    In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Forward-looking behaviour reshapes the \IS\ curve}
+  Both margins make today's demand depend on the \key{expected future}:
+  \[
+     \Cons_t = f\!\left(\E_t\{\text{permanent income}\}\right), \qquad
+     \Inv_t = g\!\left(\E_t\{\text{profits}\},\, \E_t\{\real\},\, \text{uncertainty}\right).
+  \]
+  \begin{itemize}
+    \item News about the future \key{shifts the \IS\ curve today} \textendash\ before any current variable changes.
+    \item \key{Forward guidance} works precisely here: a credible promise about future rates moves spending now.
+    \item This is the hinge into Section 3: policy is about managing \key{expectations}, not just today's rate.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 2 \textendash\ summary}
+  \begin{itemize}
+    \item \key{Consumption}: the Euler equation makes $\Delta c$ a response to \emph{news}, not current income (Hall/PIH). Data reject the pure PIH \textendash\ a sizeable $\lambda$ of income is consumed hand-to-mouth.
+    \item \key{Investment}: $q$ is forward-looking; irreversibility plus uncertainty create a \emph{band of inaction} that explains lumpy, volatile, rate-insensitive $\Inv$.
+    \item Both make demand depend on \key{expectations} \textendash\ the \IS\ curve moves on news, and policy acts through the future.
+    \item \key{Next}: assemble supply (the \PC) and policy (the \MR) into the \key{3-equation model}.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Hall (1978); Campbell \& Mankiw (1989); Jappelli \& Pistaferri (2010); Dixit (1992).}
+\end{frame}
+
+\end{document}

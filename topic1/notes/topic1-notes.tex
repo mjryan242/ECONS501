@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+
+% ===================================================================
+%  ECONS501 Topic 1 — Lecture notes (handout)
+%  Companion to the Beamer decks. Carries full derivations and the
+%  data/R results. Figures are shared with the slides (../figures).
+% ===================================================================
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% lmodern intentionally omitted (keeps uppercase Greek working in maths;
+% see note in slides/preamble.tex)
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xspace}
+\usepackage{graphicx}
+\setlength{\emergencystretch}{2em}  % absorb rare tight lines (no lmodern here)
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[colorlinks=true,allcolors=wkaccent]{hyperref}
+
+\graphicspath{{../figures/}}
+
+\definecolor{wkaccent}{HTML}{0C6E5C}
+\definecolor{wkaccentL}{HTML}{57A598}
+\definecolor{wkdark}{HTML}{1A2B2B}
+\definecolor{wkgrey}{HTML}{5B6B6B}
+\definecolor{wkbg}{HTML}{F5F7F6}
+\definecolor{wkwarn}{HTML}{C45A2A}
+
+\newcommand{\key}[1]{{\color{wkaccent}\textbf{#1}}}
+\newcommand{\real}{r}
+\newcommand{\MPC}{c_{1}}
+\newcommand{\IS}{\textsc{is}\xspace}\newcommand{\PC}{\textsc{pc}\xspace}\newcommand{\MR}{\textsc{mr}\xspace}
+\newcommand{\AD}{\mathit{AD}}
+\newcommand{\dd}{\mathrm{d}}
+% Shared notation with the slides (Sections 2-3)
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cons}{C}\newcommand{\Inv}{I}\newcommand{\Gov}{G}
+\newcommand{\ye}{y_{e}}
+\newcommand{\ygap}{\tilde{y}}
+\newcommand{\inflt}{\pi}
+\newcommand{\inftar}{\pi^{T}}
+\newcommand{\Lloss}{\mathcal{L}}
+\newcommand{\rstab}{r_{S}}
+
+% Shared callout boxes (echo the slides)
+\newtcolorbox{bridge301}[1][From \textsc{econs301}]{%
+  enhanced, colback=wkbg, colframe=wkaccentL, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt, breakable,
+  fonttitle=\bfseries\small\color{wkdark}, title={#1}}
+\newtcolorbox{cbpractice}[1][Central bank practice]{%
+  enhanced, colback=white, colframe=wkwarn, boxrule=0.8pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt, breakable,
+  fonttitle=\bfseries\small\color{wkwarn}, title={#1}}
+
+\newcommand{\sectionrule}{\par\vspace{-0.6em}{\color{wkaccent}\rule{\linewidth}{1pt}}\par\vspace{0.3em}}
+
+\title{\color{wkdark}\bfseries ECONS501 — Topic 1\\[2pt]
+  \large The closed-economy core: demand, forward-looking behaviour, and the 3-equation model}
+\author{\color{wkgrey}Macroeconomics, University of Waikato}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\noindent\textbf{How Topic 1 is built.} These notes rebuild the closed-economy core in three moves.
+\textbf{Section 1} recaps the demand side (the \IS\ curve) from \textsc{econs301} at speed.
+\textbf{Section 2} adds what 301 omits: \emph{forward-looking} consumption and investment, and tests
+the theory against data. \textbf{Section 3} assembles the \key{3-equation model} (\IS--\PC--\MR),
+derives the monetary rule, simulates it, and validates its impulse responses against the data. The
+emphasis throughout is \emph{practical}: how a central-bank economist would use — and check — each model.
+
+\bigskip
+\hrule
+\section{The demand side: the IS curve}
+\sectionrule
+
+\subsection{From IS--LM to the IS curve}
+In \textsc{econs301} the interest rate was determined by money-market equilibrium (the \textsc{lm}
+curve). No modern central bank operates that way. An inflation-targeting central bank \key{sets the
+short-term real interest rate} $\real$ and supplies whatever money is demanded at that rate. We
+therefore drop the \textsc{lm} curve and treat $\real$ as a policy choice. The demand side collapses
+to a single relationship — the \IS\ curve — mapping the policy rate to equilibrium output.
+
+\subsection{Goods-market equilibrium and the multiplier}
+In a closed economy, equilibrium output equals planned expenditure:
+\begin{equation}
+  y = \AD = C + I + G. \label{eq:gme}
+\end{equation}
+Take the standard linear behavioural relations, with tax rate $t$, marginal propensity to consume
+$\MPC\in(0,1)$, and interest-sensitivity of investment $a>0$:
+\begin{equation}
+  C = c_0 + \MPC(1-t)\,y, \qquad I = b_0 - a\,\real, \qquad G \text{ given.}
+\end{equation}
+Substituting into \eqref{eq:gme} and collecting the terms in $y$:
+\begin{equation}
+  y = c_0 + \MPC(1-t)\,y + b_0 - a\real + G
+  \;\;\Longrightarrow\;\;
+  y\bigl[\,1-\MPC(1-t)\,\bigr] = A_0 - a\real,
+\end{equation}
+where $A_0 \equiv c_0 + b_0 + G$ is \key{autonomous demand}. Hence
+\begin{equation}
+  y = k\,(A_0 - a\real), \qquad k \equiv \frac{1}{1-\MPC(1-t)} > 1. \label{eq:is}
+\end{equation}
+The \key{multiplier} $k$ exceeds one: an extra dollar of autonomous demand raises income, which
+induces further consumption $\MPC(1-t)$ per dollar, and so on. Leakages to saving and taxation
+($1-\MPC(1-t)$) determine how much of each round survives, and hence the size of $k$.
+
+\subsection{The \IS\ curve and its properties}
+Equation \eqref{eq:is} \emph{is} the \IS\ curve. Its slope in the $(\real, y)$ plane is
+\begin{equation}
+  \frac{\dd y}{\dd \real} = -\,k\,a < 0.
+\end{equation}
+Three properties follow:
+\begin{itemize}[nosep]
+  \item \key{Downward sloping}: a higher real rate depresses interest-sensitive spending and, through
+        the multiplier, output.
+  \item \key{Flatter} the larger is $a$ (more rate-sensitive demand) or $k$ (bigger multiplier):
+        monetary policy has more traction.
+  \item \key{Shifts horizontally} with autonomous demand $A_0$ — fiscal policy, confidence, or world
+        demand move the whole curve.
+\end{itemize}
+
+\begin{bridge301}[Application: the paradox of thrift]
+Suppose households collectively decide to save more, i.e.\ $c_0$ falls. The \IS\ curve shifts left and
+output falls. Because planned investment is unchanged (the rate $\real$ is fixed here), realised saving
+$S = I$ is \emph{unchanged}: the attempt to save more simply lowers income. Thrift that is prudent for
+one household is contractionary in aggregate.
+\end{bridge301}
+
+\subsection{The demand side in New Zealand data}
+Figure~\ref{fig:ad} plots the real expenditure components of New Zealand GDP. Two facts anchor the
+rest of the topic. First, \key{consumption} is both the largest component and the smoothest. Second,
+\key{investment} is small but highly volatile (Figure~\ref{fig:vol}): the standard deviation of its
+quarterly growth is more than double that of consumption. These two facts motivate Section 2 — if
+consumption is so smooth and investment so jumpy, the static relations $C=c_0+\MPC y$ and
+$I=b_0-a\real$ cannot be the whole story.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.74\linewidth]{fig_s1_ad_components.pdf}
+  \caption{Real aggregate-demand components, New Zealand (OECD QNA via FRED).}
+  \label{fig:ad}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_s1_investment_vol.pdf}
+  \caption{Volatility of quarterly growth by component. Investment leads by a wide margin.}
+  \label{fig:vol}
+\end{figure}
+
+\begin{cbpractice}[Reproducibility]
+Both figures are produced by \texttt{R/s1-is-recap.R}, which downloads the series directly from FRED
+(no API key) and caches them under \texttt{R/data/raw/}. A central-bank workflow is reproducible
+end-to-end: data pull $\to$ figures $\to$ document. For a live course the OECD series (discontinued
+end-2023) would be swapped for a Stats NZ Infoshare pull to the present.
+\end{cbpractice}
+
+\subsection{Looking ahead}
+The \IS\ curve we have is mechanically useful but behaviourally thin: spending depends only on
+\emph{current} income and the \emph{current} rate. Section 2 replaces both consumption and investment
+with forward-looking decisions and asks whether the data agree.
+
+\bigskip
+\hrule
+\section{Forward-looking behaviour}\label{sec:fwd}
+\sectionrule
+The IS curve of Section 1 makes spending depend only on \emph{current} income and the \emph{current}
+interest rate. Both consumption and investment are, in reality, forward-looking. This section rebuilds
+them from optimising decisions and confronts the theory with data.
+
+\subsection{Consumption as an intertemporal choice}
+A household chooses a path of consumption $\{c_{t+s}\}_{s\ge 0}$ to maximise expected lifetime utility
+\begin{equation}
+  \max\;\; \E_t \sum_{s=0}^{\infty} \beta^{s}\, u(c_{t+s}), \qquad 0<\beta<1,
+\end{equation}
+subject to the flow budget constraint, with assets $a$, real return $\real$, and labour income $y$,
+\begin{equation}
+  a_{t+s+1} = (1+\real)\,\bigl(a_{t+s} + y_{t+s} - c_{t+s}\bigr). \label{eq:bc}
+\end{equation}
+Unlike the static rule $C=c_0+\MPC y$, consumption is now the solution to an optimisation over the
+whole expected future.
+
+\subsection{The Euler equation}
+Consider shifting one unit of consumption from $t$ to $t+1$. At an optimum this cannot raise expected
+utility, which yields the \key{Euler equation}
+\begin{equation}
+  u'(c_t) = \beta\,(1+\real)\;\E_t\,u'(c_{t+1}). \label{eq:euler}
+\end{equation}
+The marginal utility cost of saving today equals the expected marginal utility benefit tomorrow.
+Consumption \emph{growth} is tied to the return $\real$ and impatience $\beta$ — not to the level of
+current income. With quadratic utility ($u'$ linear) and $\beta(1+\real)=1$, equation \eqref{eq:euler}
+collapses to Hall's (1978) result:
+\begin{equation}
+  \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
+\end{equation}
+Consumption is a \key{random walk}: it moves only in response to \emph{news} $\varepsilon_{t+1}$ about
+lifetime resources. This is the permanent-income hypothesis (PIH) in motion — consumption equals the
+annuity value of human plus financial wealth, so only revisions to \emph{permanent} income move it.
+
+\subsection{Testing the PIH: excess sensitivity}
+The random walk delivers two sharp, testable restrictions: (i) no lagged variable should help predict
+$\Delta c$; and (ii) \emph{anticipated} income changes should have no effect on consumption when they
+arrive. Both are rejected. Campbell and Mankiw (1989) capture the failure with a hybrid in which a
+fraction $\lambda$ of income accrues to rule-of-thumb (or credit-constrained) households who simply
+consume it:
+\begin{equation}
+  \Delta c_t = \lambda\,\Delta y_t + (1-\lambda)\,\varepsilon_t. \label{eq:cm}
+\end{equation}
+Here $\lambda=0$ is the pure PIH and $\lambda=1$ is the old 301 rule. Because $\Delta y_t$ is correlated
+with the news $\varepsilon_t$, OLS is biased; we instrument $\Delta y_t$ with lags of consumption and
+income growth (which are orthogonal to the time-$t$ surprise). Table~\ref{tab:cm} reports the estimates
+for US quarterly data.
+
+\begin{table}[h]
+  \centering
+  \input{../figures/tab_s2_cm.tex}
+  \caption{Campbell--Mankiw estimates of $\lambda$ (US, real PCE and disposable income).
+  $^{*},^{**},^{***}$: significant at 10, 5, 1\%. Newey--West SEs, 4 lags.}
+  \label{tab:cm}
+\end{table}
+
+The predictability test rejects the pure PIH decisively, and $\lambda$ is large and precisely
+estimated — a substantial share of consumption tracks current income — yet $\lambda<1$, so part of
+consumption genuinely is forward-looking (Figure~\ref{fig:cm}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_s2_cm_scatter.pdf}
+  \caption{Consumption growth against income growth, with OLS and IV fits. A $45^\circ$ slope would
+  mean no smoothing; the pure PIH predicts a flat line.}
+  \label{fig:cm}
+\end{figure}
+
+\begin{cbpractice}[Why $\lambda$ is a policy parameter]
+A larger $\lambda$ means income shocks and fiscal transfers pass more strongly into spending (bigger
+short-run multipliers), and it identifies \emph{who} is on the margin: constrained households respond
+to cash now, not to forward guidance. This is why modern policy models carry hand-to-mouth households
+and why targeted transfers outperform broad ones in a liquidity-constrained recession.
+\end{cbpractice}
+
+\subsection{Forward-looking investment and Tobin's $q$}
+A firm installs capital up to the point where an extra unit adds as much market value as it costs.
+Equivalently, it invests whenever \key{Tobin's $q$} — the ratio of the market value of installed
+capital to its replacement cost — exceeds one. Because $q$ embeds the expected present value of future
+profits discounted at $\real$, investment is forward-looking, and monetary policy moves it by moving
+$\real$ (hence $q$). This frictionless benchmark predicts smooth, rate-sensitive investment — the
+opposite of the lumpy, volatile series in Section 1.
+
+\subsection{Irreversibility and the option to wait}
+Most investment is irreversible and the future is uncertain, so \emph{waiting} has value: the firm
+keeps the option not to invest if conditions deteriorate (Dixit, 1992). Optimal policy is then a
+\key{trigger}: invest only when $q$ clears a threshold $q^{*}>1$, abandon below a lower threshold
+$q_L$, and do nothing in between. This \key{band of inaction} explains the Section 1 facts directly:
+investment is lumpy (firms wait, then move together), volatile (many firms cross $q^{*}$ at once), and
+weakly responsive to small rate cuts (inside the band, nothing happens). Crucially, higher uncertainty
+\emph{widens} the band, so resolving uncertainty can matter more for investment than the level of
+$\real$ — a central transmission lesson in crises.
+
+\subsection{Implications for the IS curve}
+Both margins make today's demand depend on the expected future: consumption on expected permanent
+income, investment on expected profits, expected rates, and uncertainty. News about the future shifts
+the IS curve \emph{today}, before any current variable moves — which is exactly why forward guidance
+works. Managing expectations, not just setting today's rate, becomes the heart of policy. That is the
+subject of Section 3.
+
+\bigskip
+\hrule
+\section{The 3-equation model and monetary policy}\label{sec:3eq}
+\sectionrule
+We now close the economy with three relationships: the \IS\ curve (demand, Section 1), the Phillips
+curve (supply), and a monetary rule (policy). The result is the workhorse an inflation-targeting
+central bank reasons with.
+
+\subsection{The supply side, imported}
+Wage- and price-setting (the \textsc{ws-ps} model of Blanchard ch.~7, covered in \textsc{econs301})
+pins down an equilibrium level of output $\ye$ — equivalently an equilibrium rate of unemployment — at
+which inflation is stable. We do not re-derive it; we take two results. First, $\ye$ exists. Second,
+away from it inflation moves according to the inherited, inertial Phillips curve
+\begin{equation}
+  \inflt_t = \inflt_{t-1} + \alpha\,(y_t - \ye) = \inflt_{t-1} + \alpha\,\ygap_t, \label{eq:pc}
+\end{equation}
+where $\ygap_t \equiv y_t - \ye$ is the output gap. Above $\ye$ inflation accelerates; below it
+decelerates. (The expectations term is $\inflt_{t-1}$ here; richer expectations are a later topic.)
+
+\subsection{The three equations}
+\begin{align}
+  \textbf{IS:}\quad & \ygap_t = -\,a\,(\real_{t-1} - \rstab) \label{eq:is2}\\
+  \textbf{PC:}\quad & \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t \nonumber\\
+  \textbf{MR:}\quad & \ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar) \nonumber
+\end{align}
+Here $\rstab$ is the stabilising real rate (that which holds $\ygap=0$). The one-period lag in
+\eqref{eq:is2} is important: today's rate sets \emph{next} period's output, so the central bank must
+forecast.
+
+\subsection{Deriving the monetary rule}
+The central bank chooses the interest rate to minimise a loss in inflation and output gaps,
+\begin{equation}
+  \Lloss_t = \ygap_t^{2} + \beta\,(\inflt_t - \inftar)^2,
+\end{equation}
+with bliss point $(\ygap,\inflt)=(0,\inftar)$ and $\beta$ the weight on inflation. It cannot escape the
+Phillips-curve trade-off \eqref{eq:pc}, so it minimises subject to it:
+\begin{equation}
+  \min_{\ygap_t}\;\; \ygap_t^{2} + \beta\bigl(\inflt_{t-1}+\alpha\ygap_t-\inftar\bigr)^2 .
+\end{equation}
+The first-order condition $2\ygap_t + 2\beta\alpha(\inflt_t-\inftar)=0$ gives the \key{monetary rule}
+\begin{equation}
+  \ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar). \label{eq:mr}
+\end{equation}
+When inflation is above target the bank chooses a negative output gap — it cools the economy — and it
+cools more aggressively when it is hawkish ($\beta$ large) or the Phillips curve is steep ($\alpha$
+large). Chaining \eqref{eq:mr} through the \IS\ curve delivers an interest-rate rule in which the real
+rate rises with inflation: the 3-equation model \emph{derives} the Taylor (1993) rule rather than
+assuming it.
+
+\subsection{Dynamics: simulating the model}
+Combining the monetary rule \eqref{eq:mr} with the Phillips curve gives a simple law of motion,
+\begin{equation}
+  \inflt_t - \inftar = \frac{\inflt_{t-1}-\inftar}{1+\alpha^2\beta},
+\end{equation}
+so inflation converges geometrically to target. Iterating the full system (\texttt{R/s3-three-eqn-sim.R})
+traces the adjustment to a cost-push shock: inflation jumps, the bank opens a negative output gap by
+raising the real rate, and the economy walks back down the monetary rule to the bliss point
+(Figure~\ref{fig:adj}). The same path, plotted against time, is a set of impulse responses
+(Figure~\ref{fig:irf}): the output cost of disinflation is the \emph{sacrifice ratio}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.56\linewidth]{fig_s3_adjustment.pdf}
+  \caption{Adjustment to a cost-push shock in the $(\ygap,\inflt)$ plane: the economy walks down the
+  monetary rule from the shock point A to the bliss point Z.}
+  \label{fig:adj}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_s3_irf.pdf}
+  \caption{The same adjustment as impulse responses: inflation returns to target, the bank opens a
+  temporary negative output gap, and the real rate rises then reverts to $\rstab$.}
+  \label{fig:irf}
+\end{figure}
+
+\subsection{Validation: does the data behave this way?}
+A model earns its keep only if its predictions survive contact with data. The model predicts that a
+contractionary monetary shock lowers output and then inflation. We test the \emph{shape} of that
+response with local projections (Jord\`a, 2005): for each horizon $h$,
+\begin{equation}
+  z_{t+h} - z_{t-1} = \beta_h\,\varepsilon^{\,\text{mp}}_t + \text{controls} + u_{t+h},
+\end{equation}
+and the sequence $\{\beta_h\}$ \emph{is} the impulse response — no model structure imposed. The
+identifying requirement is that $\varepsilon^{\text{mp}}_t$ is a genuine policy surprise; our teaching
+baseline (\texttt{s3-local-projections.R}) uses a recursive shock from US data, while best practice
+uses high-frequency surprises in interest-rate futures around policy announcements.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_s3_lp_irf.pdf}
+  \caption{Local-projection responses to a $+100$bp US monetary shock, 1960--2007, with 90\% bands.
+  Output falls (trough near two years) and the price level drifts down — the model's recessionary
+  disinflation, in the data.}
+  \label{fig:lp}
+\end{figure}
+
+\begin{cbpractice}[The New Zealand version, and the job]
+The machinery is identification-agnostic: to study RBNZ policy, construct surprises around \textsc{ocr}
+announcements and swap the shock series into the same local projection. Taking a model's prediction,
+identifying a shock, estimating the empirical response, and judging whether the model survives — that
+is the core of applied macro at a central bank.
+\end{cbpractice}
+
+\paragraph{Where Topic 1 leaves us.} We have a demand side built from forward-looking behaviour, a
+supply side inherited from 301, and an optimising policy rule — assembled, simulated, and checked
+against data. Expectations in the Phillips curve, the financial sector, and debt dynamics extend this
+same core in the topics that follow.
+
+\end{document}
