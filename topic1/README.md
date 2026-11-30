@@ -1,8 +1,8 @@
 # ECONS501 — Topic 1
 
 Redesigned Topic 1 (the closed-economy core), replacing the Carlin & Soskice
-textbook slide deck. Three self-contained sections, authored in **LaTeX**
-(Beamer slides + a shared notes handout) with empirics in **R**:
+textbook slide deck. Three sections in a single Beamer deck, with a shared
+notes handout, authored in **LaTeX** with empirics in **R**:
 
 1. **The demand side** — the IS curve (fast recap of ECONS301).
 2. **Forward-looking behaviour** — the consumption Euler equation & PIH, the
@@ -15,7 +15,7 @@ textbook slide deck. Three self-contained sections, authored in **LaTeX**
 ```
 topic1/
   slides/   preamble.tex (shared theme + macros)
-            section1-demand.tex, section2-expectations.tex, section3-three-equation.tex
+            topic1-slides.tex   (single deck; all three sections)
   notes/    topic1-notes.tex   (handout; full derivations + results)
   R/        00-setup.R          (download/cache helper, house ggplot theme)
             s1-is-recap.R       (NZ AD components + investment volatility)
@@ -46,11 +46,9 @@ $RS = "C:\Program Files\R\R-4.5.2\bin\Rscript.exe"
 Each sources `00-setup.R`, downloads its series from FRED (no API key), caches
 them under `R/data/raw/`, and writes figures to `topic1/figures/`.
 
-**2. Slides (run from `topic1/slides`, twice each):**
+**2. Slides (run from `topic1/slides`, twice):**
 ```powershell
-pdflatex -interaction=nonstopmode section1-demand.tex
-pdflatex -interaction=nonstopmode section2-expectations.tex
-pdflatex -interaction=nonstopmode section3-three-equation.tex
+pdflatex -interaction=nonstopmode topic1-slides.tex
 ```
 
 **3. Notes (run from `topic1/notes`, twice):**
@@ -77,8 +75,9 @@ loop is: **edit LaTeX in Overleaf, run R locally.**
 - **What IS tracked and must stay so:** everything in `figures/`, all `.tex` and
   `.R` sources, and `R/data/raw/` (the frozen FRED snapshot — the OECD/NZ series
   were discontinued, so this is the only guarantee the NZ figures can be rebuilt).
-- In Overleaf, set the main document per compile (each section deck and the notes
-  compile independently; `slides/preamble.tex` is shared via `\input`).
+- In Overleaf, set the main document to `slides/topic1-slides.tex` (the deck) or
+  `notes/topic1-notes.tex` — they compile independently and share
+  `slides/preamble.tex` via `\input`.
 
 ## R packages
 

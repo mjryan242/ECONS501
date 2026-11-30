@@ -1,0 +1,641 @@
+% ===================================================================
+%  ECONS501 — Topic 1 (single deck)
+%  Merges the former section1-demand / section2-expectations /
+%  section3-three-equation decks into one presentation.
+%  Shared theme + macros live in preamble.tex.
+% ===================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble.tex}
+\usetikzlibrary{arrows.meta,positioning}   % Section 3's band-of-inaction diagram
+
+\title[ECONS501 \textbullet\ Topic 1]{Topic 1: The Closed-Economy Core}
+\subtitle{Demand \textendash\ forward-looking behaviour \textendash\ the 3-equation model}
+\author{ECONS501 \textendash\ Macroeconomics}
+\institute{University of Waikato}
+\date{}
+
+% ---- Section divider ---------------------------------------------
+% \sectionintro{<number>}{<tagline>} — call immediately after \section
+\newcommand{\sectionintro}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\small\color{wkgrey}SECTION #1}\\[0.4em]
+      {\usebeamercolor[fg]{frametitle}\LARGE\bfseries\insertsection\par}
+      \vspace{0.5em}
+      {\color{wkaccent}\rule{0.45\textwidth}{1.2pt}}\\[1em]
+      \parbox{0.82\textwidth}{\centering\color{wkgrey}#2}
+    \end{center}
+    \vfill
+  \end{frame}}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  \begin{center}\small\color{wkgrey}
+  Topic 1 rebuilds the closed-economy core: \key{demand} $\to$ \key{forward-looking behaviour} $\to$ the \key{3-equation model}.
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 1  ===============================================
+% ===============================================================
+\section{The demand side}
+\sectionintro{1}{The \IS\ curve, revisited \textendash\ a fast recap of \textsc{econs301} before we build on what is new.}
+
+\begin{frame}{Where this sits}
+  \textbf{Topic 1 in three moves:}
+  \begin{enumerate}
+    \item[\textbf{1}] \key{The demand side} — the \IS\ curve \hfill \textit{(this section: a fast recap)}
+    \item[\textbf{2}] \key{Forward-looking behaviour} — what 301 left out of $C$ and $I$
+    \item[\textbf{3}] \key{The 3-equation model} — \IS\,–\,\PC\,–\,\MR\ and monetary policy
+  \end{enumerate}
+  \vspace{0.6em}
+  \begin{bridge301}
+  You built goods-market equilibrium, the multiplier and the \IS\ curve in \textsc{econs301} (Blanchard chs 3, 5--6). We move fast here and spend our time on what is \emph{new}.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{From \textsc{301}'s \IS\,–\,\textsc{lm} to \textsc{501}'s \IS\ curve}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      In \textsc{301} the \textsc{lm} curve pinned down the interest rate from money supply and demand.
+      \medskip
+
+      In \textsc{501} we drop \textsc{lm}. A modern central bank \key{sets the real interest rate} directly to hit an inflation target.
+      \medskip
+
+      So the demand side is just the \key{\IS\ curve}: output as a function of the real rate $\real$ the central bank chooses.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{cbpractice}[Why this matters]
+      No central bank targets the money supply today. The policy instrument \emph{is} the short rate. The \textsc{lm} curve is a historical detour; we spend the time on the transmission from $\real$ to spending.
+      \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Goods-market equilibrium and the multiplier}
+  Output equals planned expenditure (closed economy):
+  \[
+     y \;=\; \AD \;=\; \Cons + \Inv + \Gov .
+  \]
+  Behaviour (the \textsc{301} workhorse): with tax rate $t$, autonomous demand $A_0=c_0+b_0+\Gov$,
+  \[
+     \Cons = c_0 + \MPC(1-t)\,y, \qquad \Inv = b_0 - a\,\real .
+  \]
+  Solving for equilibrium output:
+  \[
+     y \;=\; \underbrace{\frac{1}{\,1-\MPC(1-t)\,}}_{\textstyle k \;=\; \text{multiplier}}\;\bigl(A_0 - a\,\real\bigr).
+  \]
+  \begin{itemize}
+    \item A \$1 rise in autonomous demand raises output by \key{$k>1$} — induced consumption compounds.
+    \item Leakages (saving, taxes) shrink $k$; this is all the \textsc{lm}-free \IS\ needs.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The \IS\ curve and its properties}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      Collecting terms gives the \key{\IS\ curve}:
+      \[
+         y \;=\; k\bigl(A_0 - a\,\real\bigr).
+      \]
+      \textbf{Properties}
+      \begin{itemize}
+        \item \key{Downward sloping} in $(\real,\,y)$: $\dfrac{\dd y}{\dd \real} = -\,k\,a < 0$.
+        \item \key{Flatter} when demand is more interest-sensitive ($a$ large) or the multiplier $k$ is large.
+        \item \key{Shifts} right with any rise in autonomous demand $A_0$ (fiscal, confidence, world demand).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{bridge301}[Application: paradox of thrift]
+      A wave of \emph{desired} saving lowers $c_0$: the \IS\ shifts left, output falls, and — with investment unchanged — realised saving does \emph{not} rise. Virtue in one household, recession in aggregate.
+      \end{bridge301}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The demand side in the data: New Zealand}
+  \begin{columns}[T]
+    \begin{column}{0.64\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_s1_ad_components.pdf}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \textbf{Read the model off the data:}
+      \begin{itemize}
+        \item \key{Consumption} is the largest and smoothest component.
+        \item \key{Net exports} turn structurally negative after the mid-2010s.
+        \item The \key{2020} dip is visible in every series at once — an aggregate-demand shock.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why policymakers watch investment}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_s1_investment_vol.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      Investment growth is \key{more than twice as volatile} as consumption, yet it is a far smaller share of output.
+      \medskip
+
+      \begin{cbpractice}
+      Investment swings drive the business cycle and respond strongly to the real rate $\real$. That is exactly the margin monetary policy leans on — and why Section 2 asks what really moves $\Inv$ (and $\Cons$).
+      \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What shifts the \IS\ curve}
+  Anything that changes autonomous demand $A_0$ or the rate-sensitivity $a$:
+  \begin{itemize}
+    \item \key{Fiscal policy}: $\Gov$, taxes $t$ $\Rightarrow$ direct shift via $A_0$ and $k$.
+    \item \key{Expectations}: future income and profits move $c_0$ and $b_0$ today \hfill {\color{wkwarn}(Section 2)}.
+    \item \key{World demand / exchange rate}: open-economy demand (later topic).
+    \item \key{Financial conditions}: the spread between the policy rate and the rate firms and households actually face (later topic).
+  \end{itemize}
+  \vspace{0.4em}
+  \begin{bridge301}[The crack we widen next]
+  Here $\Cons$ and $\Inv$ depend only on \emph{current} income and the \emph{current} rate. But spending is forward-looking: households smooth, firms weigh irreversible bets. That is Section 2.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 1 — summary}
+  \begin{itemize}
+    \item The demand side reduces to the \key{\IS\ curve}, $y=k(A_0-a\real)$: output falls as the real rate the central bank sets rises.
+    \item The \key{multiplier} $k$ amplifies autonomous demand; leakages shrink it.
+    \item NZ data: \key{consumption dominates}, \key{investment is volatile} — the cyclical action and the policy lever.
+    \item \key{Next}: the static $\Cons=c_0+\MPC y$ and $\Inv=b_0-a\real$ are placeholders. We replace them with \key{forward-looking behaviour}.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}Reference: Carlin \& Soskice, \textit{Macroeconomics}, ch.~1. Recap of Blanchard chs~3, 5--6 (\textsc{econs301}).}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 2  ===============================================
+% ===============================================================
+\section{Forward-looking behaviour}
+\sectionintro{2}{Spending is a \key{forward-looking} decision. We rebuild $C$ and $I$ from choices \textendash\ and test them against data.}
+
+\begin{frame}{The crack we are widening}
+  In Section 1, demand was mechanical:
+  \[
+     \Cons = c_0 + \MPC\,y \quad(\text{only \emph{current} income}), \qquad
+     \Inv = b_0 - a\,\real \quad(\text{only the \emph{current} rate}).
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    But households and firms look \key{ahead}:
+    \begin{itemize}
+      \item A household saves for a known future expense before it arrives.
+      \item A firm delays an irreversible project when the future is uncertain.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \begin{cbpractice}[Why a central bank cares]
+    Policy works through \emph{expected} future income and rates. If you misjudge how forward-looking spending is, you misjudge the \key{multiplier} and the \key{transmission} of your own policy.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============== CONSUMPTION ====================================
+\begin{frame}{Consumption as an intertemporal choice}
+  The household chooses a \emph{path} $\{c_{t+s}\}$ to maximise expected lifetime utility
+  \[
+     \max\;\; \E_t \sum_{s=0}^{\infty} \beta^{s}\, u(c_{t+s}),
+     \qquad 0<\beta<1,
+  \]
+  subject to the flow budget constraint (assets $a$, return $\real$, labour income $y$):
+  \[
+     a_{t+s+1} = (1+\real)\,\bigl(a_{t+s} + y_{t+s} - c_{t+s}\bigr).
+  \]
+  \begin{bridge301}[What is new]
+  In \textsc{301}, $\Cons$ was a function of today's income. Here it is the solution to an \emph{optimisation over the future}. The first-order condition is where the economics lives.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The Euler equation}
+  Shifting one unit of consumption from $t$ to $t{+}1$ must not raise utility at the optimum:
+  \[
+     \boxed{\; u'(c_t) \;=\; \beta\,(1+\real)\;\E_t\,u'(c_{t+1}) \;}
+  \]
+  \begin{itemize}
+    \item The \key{marginal cost} of saving a dollar today ($u'(c_t)$) equals its \key{expected marginal benefit} tomorrow.
+    \item It links consumption \emph{growth} to the return $\real$ and impatience $\beta$ \textendash\ not to current income.
+  \end{itemize}
+  \vspace{0.3em}
+  \textbf{Hall (1978):} with quadratic utility (so $u'$ is linear) and $\beta(1+\real)=1$,
+  \[
+     \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
+  \]
+  Consumption is a \key{random walk}: it moves only on \key{news} $\varepsilon_{t+1}$.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The permanent income hypothesis, and its tests}
+  The random walk is the \key{PIH} in motion: consumption equals the annuity value of
+  \emph{human + financial wealth}, so only revisions to \emph{permanent} income move it.
+  \medskip
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+    \textbf{Two sharp, testable predictions}
+    \begin{enumerate}
+      \item \key{Unforecastable}: no lagged variable should predict $\Delta c$.
+      \item \key{Anticipated} income changes do \emph{nothing} when they arrive \textendash\ only surprises matter.
+    \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+    \begin{bridge301}[From a curve to a restriction]
+    This is the shift \textsc{501} asks of you: a model is not a picture, it is a set of \emph{restrictions} you can take to data and reject.
+    \end{bridge301}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{When the PIH breaks: two anomalies}
+  Real data reject the pure PIH in two directions:
+  \begin{itemize}
+    \item \key{Excess sensitivity} (Campbell \& Mankiw, 1989): $\Delta c$ \emph{does} respond to
+          \emph{predictable} income. Credit-constrained or rule-of-thumb households consume current income.
+    \item \key{Excess smoothness} (Deaton): $\Delta c$ responds \emph{too little} to permanent income news.
+  \end{itemize}
+  \vspace{0.3em}
+  A tractable hybrid \textendash\ a fraction $\lambda$ of income goes to rule-of-thumb households:
+  \[
+     \Delta c_t \;=\; \lambda\,\Delta y_t \;+\; (1-\lambda)\,\varepsilon_t .
+  \]
+  $\lambda=0$ is the pure PIH; $\lambda=1$ is the old \textsc{301} rule. \key{The data pick a number in between.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Taking $\lambda$ to the data}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_s2_cm_scatter.pdf}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{../figures/tab_s2_cm.tex}}
+      \vspace{0.5em}
+      \raggedright\small
+      \begin{itemize}
+        \item \textsc{ols} is biased ($\Delta y$ correlates with news $\varepsilon$); we \key{instrument} with lagged growth.
+        \item $\lambda$ is large and precise \textendash\ the \key{pure PIH is rejected}, yet $\lambda<1$: part of $\Cons$ \emph{is} forward-looking.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why this number matters at a central bank}
+  \begin{cbpractice}[The $\lambda$ you estimate is a policy parameter]
+  \begin{itemize}
+    \item A \key{higher $\lambda$} means fiscal transfers and income shocks pass more strongly into spending \textendash\ larger short-run multipliers.
+    \item It tells you \emph{who} is on the margin: constrained households respond to cash now, not to forward guidance.
+    \item It is why modern models carry \key{hand-to-mouth} households, and why targeted transfers beat broad ones in a liquidity-constrained recession.
+  \end{itemize}
+  \end{cbpractice}
+  \vspace{-0.2em}
+  {\footnotesize\color{wkgrey}Key reading: Campbell \& Mankiw (1989); Jappelli \& Pistaferri (2010).}
+\end{frame}
+
+% =============== INVESTMENT =====================================
+\begin{frame}{Forward-looking investment and Tobin's $q$}
+  A firm installing capital weighs the \key{present value} of the profits it will earn against its cost.
+  Invest while an extra unit of capital adds more market value than it costs to install:
+  \[
+     q \;\equiv\; \frac{\text{market value of installed capital}}{\text{replacement cost}}, \qquad
+     \text{invest if } q>1.
+  \]
+  \begin{itemize}
+    \item $q$ is a \key{forward-looking} summary statistic: it embeds expected future profits and the discount rate $\real$.
+    \item Monetary policy moves $\Inv$ by moving $\real$ \textendash\ and hence $q$.
+  \end{itemize}
+  \begin{bridge301}[The frictionless benchmark]
+  With $q>1\Rightarrow$ invest, investment should be smooth and rate-sensitive. Section 1's data said the opposite: investment is \emph{lumpy and volatile}. What is missing?
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Irreversibility and the option to wait (Dixit, 1992)}
+  Most investment is \key{irreversible} and the future is \key{uncertain}. Waiting has value:
+  you keep the option to \emph{not} invest if things turn out badly.
+  \vspace{0.3em}
+  \begin{center}
+  \begin{tikzpicture}[>=Latex]
+    \draw[->,thick] (0,0) -- (11,0) node[right]{\small Tobin's $q$};
+    \fill[wkbg] (2.2,0) rectangle (6.2,0.9);
+    \fill[wkaccentL!35] (6.2,0) rectangle (10.4,0.9);
+    \fill[wkwarn!18] (0.4,0) rectangle (2.2,0.9);
+    \draw[dashed] (6.2,-0.15) -- (6.2,1.1);
+    \draw[dashed] (2.2,-0.15) -- (2.2,1.1);
+    \draw (4.6,-0.12) -- (4.6,0.12); \node[below] at (4.6,-0.12){\scriptsize $q=1$};
+    \node[below] at (2.2,-0.5){\scriptsize $q_{L}$ (abandon)};
+    \node[below] at (6.2,-0.5){\scriptsize $q^{*}>1$ (invest trigger)};
+    \node[align=center] at (1.3,0.45){\scriptsize abandon};
+    \node[align=center] at (4.2,0.45){\scriptsize \textbf{wait} \\[-2pt] \scriptsize (inaction)};
+    \node[align=center] at (8.3,0.45){\scriptsize invest};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.2em}
+  \begin{itemize}
+    \item The firm invests only when $q$ clears a \key{threshold $q^{*}>1$}, not merely $q>1$.
+    \item Between $q_L$ and $q^{*}$ lies a \key{band of inaction}: small shocks do nothing.
+    \item Uncertainty \key{widens} the band \textendash\ raising uncertainty can stall investment even as rates fall.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What irreversibility explains}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    The option-value view accounts for exactly the Section 1 facts:
+    \begin{itemize}
+      \item \key{Lumpiness}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
+      \item \key{Volatility}: aggregate $\Inv$ swings as many firms cross the threshold together.
+      \item \key{Weak response to small rate cuts}: inside the band, policy pushes but nothing moves.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{cbpractice}[Transmission lesson]
+    In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Forward-looking behaviour reshapes the \IS\ curve}
+  Both margins make today's demand depend on the \key{expected future}:
+  \[
+     \Cons_t = f\!\left(\E_t\{\text{permanent income}\}\right), \qquad
+     \Inv_t = g\!\left(\E_t\{\text{profits}\},\, \E_t\{\real\},\, \text{uncertainty}\right).
+  \]
+  \begin{itemize}
+    \item News about the future \key{shifts the \IS\ curve today} \textendash\ before any current variable changes.
+    \item \key{Forward guidance} works precisely here: a credible promise about future rates moves spending now.
+    \item This is the hinge into Section 3: policy is about managing \key{expectations}, not just today's rate.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 2 \textendash\ summary}
+  \begin{itemize}
+    \item \key{Consumption}: the Euler equation makes $\Delta c$ a response to \emph{news}, not current income (Hall/PIH). Data reject the pure PIH \textendash\ a sizeable $\lambda$ of income is consumed hand-to-mouth.
+    \item \key{Investment}: $q$ is forward-looking; irreversibility plus uncertainty create a \emph{band of inaction} that explains lumpy, volatile, rate-insensitive $\Inv$.
+    \item Both make demand depend on \key{expectations} \textendash\ the \IS\ curve moves on news, and policy acts through the future.
+    \item \key{Next}: assemble supply (the \PC) and policy (the \MR) into the \key{3-equation model}.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Hall (1978); Campbell \& Mankiw (1989); Jappelli \& Pistaferri (2010); Dixit (1992).}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 3  ===============================================
+% ===============================================================
+\section{The 3-equation model}
+\sectionintro{3}{Demand (S1) $+$ supply (the \PC) $+$ policy (the \MR). We build it, \key{simulate} it, and \key{test} it.}
+
+\begin{frame}{Assembling the model}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    Three relationships close the economy:
+    \begin{itemize}
+      \item \key{\IS} \textendash\ demand (Section 1): output responds to the real rate.
+      \item \key{\PC} \textendash\ supply: the inflation\textendash output trade-off.
+      \item \key{\MR} \textendash\ policy: the central bank's best response.
+    \end{itemize}
+    \medskip
+    The novelty over \textsc{301}'s \textsc{is-lm-pc}: policy is an \key{optimising central bank}, not a fixed money stock.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{cbpractice}[The course's spine]
+    This is the workhorse a modern central bank reasons with: a demand block, a supply block, and a rule that says how the policy rate should move. Everything later (expectations, finance, debt) bolts onto it.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The supply side, in one slide}
+  \begin{bridge301}[Imported from \textsc{econs301} (Blanchard ch.~7)]
+  Wage- and price-setting (the \textsc{ws-ps} model) pin down \key{equilibrium output $\ye$} and the
+  equilibrium rate of unemployment. We do \emph{not} re-derive it \textendash\ you have it. We take two results.
+  \end{bridge301}
+  \begin{enumerate}
+    \item There is an output level $\ye$ (equilibrium unemployment) at which inflation is \key{stable}.
+    \item Away from $\ye$, inflation moves \textendash\ the \key{Phillips curve} (inherited, inertial form):
+    \[
+       \inflt_t \;=\; \inflt_{t-1} \;+\; \alpha\,(y_t - \ye)
+       \qquad\Longleftrightarrow\qquad
+       \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t,
+    \]
+    where $\ygap_t \equiv y_t-\ye$ is the \key{output gap}. Above $\ye$, inflation rises; below, it falls.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The three equations}
+  \begin{align*}
+    \textbf{\IS:}\quad & \ygap_t = -\,a\,(\real_{t-1} - \rstab)            && \text{demand, with a one-period policy lag}\\[2pt]
+    \textbf{\PC:}\quad & \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t          && \text{supply / inflation}\\[2pt]
+    \textbf{\MR:}\quad & \ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar)      && \text{policy best response (derived next)}
+  \end{align*}
+  \begin{itemize}
+    \item $\rstab$ is the \key{stabilising real rate}: the rate that holds $\ygap=0$.
+    \item The \key{lag} matters: today's rate $\real_{t-1}$ sets \emph{tomorrow's} output. The CB must forecast.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The central bank's problem}
+  The central bank dislikes both inflation gaps and output gaps. Its \key{loss function}:
+  \[
+     \Lloss_t \;=\; (\,y_t - \ye\,)^2 \;+\; \beta\,(\,\inflt_t - \inftar\,)^2
+             \;=\; \ygap_t^{\,2} \;+\; \beta\,(\inflt_t - \inftar)^2 .
+  \]
+  \begin{itemize}
+    \item Circular \key{indifference curves} around the \key{bliss point} $(\ygap,\inflt)=(0,\inftar)$.
+    \item $\beta$ is the \key{weight on inflation}: a ``hawk'' has high $\beta$, a ``dove'' low $\beta$.
+  \end{itemize}
+  \begin{bridge301}[A rule, not a lever]
+  In \textsc{301} policy was an exogenous shift. Here the interest rate is \emph{chosen} to minimise loss, subject to the Phillips-curve trade-off the CB cannot escape.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Deriving the monetary rule (\MR)}
+  The CB minimises $\Lloss_t$ \key{subject to} the Phillips curve it faces, $\inflt_t=\inflt_{t-1}+\alpha\ygap_t$.
+  Substitute and minimise over $\ygap_t$:
+  \[
+     \min_{\ygap_t}\;\; \ygap_t^{2} + \beta\bigl(\inflt_{t-1}+\alpha\ygap_t-\inftar\bigr)^2 .
+  \]
+  First-order condition:
+  \[
+     2\,\ygap_t + 2\beta\alpha\,(\inflt_t - \inftar) = 0
+     \quad\Longrightarrow\quad
+     \boxed{\;\ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar)\;}
+  \]
+  \begin{itemize}
+    \item The \key{\MR curve}: when inflation is above target, choose a \emph{negative} output gap \textendash\ cool the economy.
+    \item \key{Steeper} response (more cooling per point of inflation) when the CB is hawkish ($\beta\uparrow$) or the \PC is steep ($\alpha\uparrow$).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{From the \MR to an interest-rate rule}
+  The CB cannot set $\ygap$ directly \textendash\ it sets $\real$. Chain the three equations:
+  \[
+     \inflt_t \xrightarrow{\;\MR\;} \ygap_{t+1}^{\text{target}}
+     \xrightarrow{\;\IS\;} \real_t = \rstab - \frac{\ygap_{t+1}^{\text{target}}}{a}.
+  \]
+  Because higher inflation calls for a lower output gap, it calls for a \key{higher real rate}:
+  \[
+     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inflt_t - \inftar\bigr)\cdot(\text{convergence terms}).
+  \]
+  \begin{cbpractice}[This is a Taylor rule]
+  The 3-equation model \emph{derives} what Taylor (1993) wrote down empirically: raise the real rate when inflation exceeds target. Here it falls out of optimisation, so the coefficients have meaning ($\alpha,\beta,a$).
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Adjustment to a cost-push shock}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_s3_adjustment.pdf}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      A $+$inflation shock puts the economy at \key{A} (above target).
+      \begin{itemize}
+        \item The CB picks the point on the \key{\MR} that the current \PC allows.
+        \item Each period inflation falls, the \PC shifts down, and the economy \key{walks down the \MR}.
+        \item It converges to the \key{bliss point Z} $(\,0,\inftar\,)$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The same story as impulse responses}
+  \centering
+  \includegraphics[width=0.96\linewidth]{fig_s3_irf.pdf}
+  \vspace{-0.2em}
+  \begin{flushleft}\small
+  The CB deliberately opens a \key{negative output gap} (a recession) to bring inflation down; the
+  \key{real rate} rises on impact and returns to $\rstab$. \emph{Disinflation has an output cost} \textendash\ the sacrifice ratio.
+  \end{flushleft}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Demand and supply shocks}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \key{Temporary demand shock}
+    \begin{itemize}
+      \item \IS\ shifts out; output and inflation rise.
+      \item CB raises $\real$ to close the gap; once the shock passes, it returns to $\rstab$.
+      \item Inflation inertia means a short disinflation still follows.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \key{Permanent supply shock} (e.g.\ $\ye$ rises)
+    \begin{itemize}
+      \item The CB must \key{relearn} $\ye$ and $\rstab$ \textendash\ it cannot observe them.
+      \item Mis-estimating $\ye$ builds in persistent inflation or a persistent gap.
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \begin{cbpractice}[The hard part is the unobservables]
+  $\ye$, $\rstab$ and the shock itself are \emph{estimated in real time}. Much of a central bank's work is measuring the things this model treats as known.
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Seeing the model run}
+  The model is a \key{dynamic system} \textendash\ worth simulating, not just drawing.
+  \begin{itemize}
+    \item Our R code (\texttt{s3-three-eqn-sim.R}) iterates \IS--\PC--\MR\ and produces the paths you just saw.
+    \item Change $\alpha$, $\beta$, $a$ and watch the \key{speed of return} and the \key{sacrifice ratio} change.
+    \item Compare with the interactive build at \texttt{macrosimulation.org} (3-equation model).
+  \end{itemize}
+  \begin{bridge301}[The 501 habit]
+  Don't just assert a model's dynamics \textendash\ \key{compute} them. A model you can simulate is a model you can stress-test and, next, take to data.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Does the real world behave like this?}
+  The model predicts: a contractionary monetary shock $\Rightarrow$ output falls, then inflation falls.
+  We can \key{test the shape} of that response with \key{local projections} (Jord\`a, 2005).
+  \begin{itemize}
+    \item For each horizon $h$, regress the \emph{future} outcome on \emph{today's} policy shock:
+    \[
+       z_{t+h} - z_{t-1} \;=\; \beta_h\,\varepsilon^{\,\text{mp}}_t \;+\; \text{controls} \;+\; u_{t+h}.
+    \]
+    \item The sequence $\{\beta_h\}$ \key{is} the impulse response \textendash\ no model structure imposed.
+    \item \key{Identification}: $\varepsilon^{\text{mp}}$ must be a true surprise. Here, a recursive shock; best practice uses \key{high-frequency} surprises around policy announcements.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The model's IRF, in the data}
+  \centering
+  \includegraphics[width=0.96\linewidth]{fig_s3_lp_irf.pdf}
+  \vspace{-0.2em}
+  \begin{flushleft}\small
+  Output falls (trough near two years), the price level drifts down, the policy rate mean-reverts \textendash\
+  \key{the model's recessionary disinflation, in US data}. The \emph{shapes} match; magnitudes and lags are what a central bank calibrates to.
+  \end{flushleft}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Caveats, and the New Zealand version}
+  \begin{itemize}
+    \item The recursive shock is a teaching device. Credible identification uses \key{high-frequency surprises}: the jump in interest-rate futures in a tight window around a policy decision.
+    \item \key{For NZ}: build surprises around \key{OCR} announcements; the local-projection machinery is unchanged \textendash\ swap in the shock series and re-run.
+    \item Local projections are now the \key{workhorse} for impulse responses at central banks: robust, flexible, and transparent about identification.
+  \end{itemize}
+  \begin{cbpractice}[What you can now do]
+  Take a model's prediction, identify a shock, estimate the empirical response, and judge whether the model survives contact with data. That is the job.
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 3 \textendash\ summary}
+  \begin{itemize}
+    \item The \key{3-equation model} = \IS\ (demand) $+$ \PC\ (supply) $+$ \MR\ (optimising policy).
+    \item The \key{\MR} is derived, not assumed: $\ygap=-\alpha\beta(\inflt-\inftar)$ \textendash\ a micro-founded Taylor rule.
+    \item Shocks are met by \key{steering the output gap} to walk inflation back to target \textendash\ at a sacrifice-ratio cost.
+    \item \key{Validation}: simulated IRFs match empirical \key{local-projection} responses \textendash\ model meets data.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Carlin \& Soskice, ch.~3; Jord\`a (2005); Taylor (1993). Simulation: \texttt{macrosimulation.org}.}
+\end{frame}
+
+\end{document}
