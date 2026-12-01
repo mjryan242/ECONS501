@@ -88,13 +88,13 @@
      \Cons = c_0 + \MPC(1-t)\,y, \qquad \Inv = b_0 - a\,\real .
   \]
 
-  Solving for equilibrium output:
-   \[
-    y = c_0 + \MPC(1-t)\,y + \Inv = b_0 - a\,\real +G
+  Solving for equilibrium output — substitute $\Cons$, $\Inv$ and $\Gov$ into $y$:
+  \[
+     y = c_0 + \MPC(1-t)\,y + b_0 - a\,\real + \Gov ,
   \]
-
-     \[
-     y \;=\; \underbrace{\frac{1}{\,1-\MPC(1-t)\,}}_{\textstyle k \;=\; \text{multiplier}}\;\bigl(c_0+b_O+G - a\,\real\bigr).
+  then collect the $y$ terms:
+  \[
+     y \;=\; \underbrace{\frac{1}{\,1-\MPC(1-t)\,}}_{\textstyle k \;=\; \text{multiplier}}\;\bigl(c_0+b_0+\Gov - a\,\real\bigr).
   \]
 \end{frame}
 
@@ -154,8 +154,23 @@
 % ===============================================================
 \section{Forward-looking behaviour}
 
-[Claude something here about Keynesian consumption function (current income) vs Friedman (and Modigliani and Brumberg) Permanant income hypothesis ]
+\begin{frame}{From Keynes to Friedman and Modigliani}
+  \textbf{The \textsc{301} (Keynesian) consumption function} ties spending to \emph{current} income:
+  \[
+     \Cons_t = c_0 + \MPC\,y_t , \qquad 0<\MPC<1 .
+  \]
+  Convenient, but it implies households cut consumption one-for-one with even a \emph{temporary} income dip.
+  \medskip
 
+  \begin{itemize}
+    \item \key{Friedman's permanent income hypothesis}: consumption tracks \emph{permanent} income — the annuity value of lifetime resources — not this period's receipts.
+    \item \key{Modigliani \& Brumberg's life-cycle hypothesis}: households smooth consumption over the life cycle, saving while working and dissaving in retirement.
+  \end{itemize}
+  \medskip
+  Both carry the same lesson for policy: \key{transitory} income changes should move consumption \emph{little}; only \key{permanent} changes should matter.
+\end{frame}
+
+% ---------------------------------------------------------------
 \begin{frame}{Bringing expectations into the model}
   In Section 1, demand was mechanical:
   \[
@@ -171,8 +186,13 @@
     \end{itemize}
     \end{column}
     \begin{column}{0.5\textwidth}
-   
-$$NPV^E = Profit_t^E + \frac{Profit_{t+1}^E}{1+r} + \frac{Profit_{t+2}^E}{(1+r)^2} +... = \sum_{i=0}^{T} \frac{1}{(1+r)^i} Profit_{t+i}^E $$ 
+    \small
+    \[
+      NPV^E = \sum_{i=0}^{T} \frac{\text{Profit}^{E}_{t+i}}{(1+\real)^{i}}
+            = \text{Profit}^{E}_{t}
+              + \frac{\text{Profit}^{E}_{t+1}}{1+\real}
+              + \frac{\text{Profit}^{E}_{t+2}}{(1+\real)^{2}} + \dots
+    \]
     \end{column}
   \end{columns}
 \end{frame}
@@ -184,9 +204,10 @@ $$NPV^E = Profit_t^E + \frac{Profit_{t+1}^E}{1+r} + \frac{Profit_{t+2}^E}{(1+r)^
      \max\;\; \E_t \sum_{s=0}^{\infty} \beta^{s}\, u(c_{t+s}),
      \qquad 0<\beta<1,
   \]
-  subject to its life time budget constraint (assets $a$, return $\real$, labour income $y$):
+  subject to its lifetime budget constraint (assets $a_t$, return $\real$, labour income $y$):
   \[
-     \psi_t^E = (1+\real)\,\bigl(a_{t+s} + + \sum_{i=0}^{\infty} \frac{1}{(1+\real)^i} y_{t+s} ).
+     \sum_{s=0}^{\infty}\frac{c_{t+s}}{(1+\real)^{s}}
+       \;=\; \underbrace{a_t + \sum_{s=0}^{\infty}\frac{y_{t+s}}{(1+\real)^{s}}}_{\textstyle \psi_t \;=\; \text{lifetime wealth}} .
   \]
 
   The assumption that individuals "live forever" is (perhaps) justified by a bequest motive.
@@ -206,10 +227,11 @@ $$NPV^E = Profit_t^E + \frac{Profit_{t+1}^E}{1+r} + \frac{Profit_{t+2}^E}{(1+r)^
     \item It links consumption \emph{growth} to the return $\real$ and impatience $\beta$ \textendash\ not to current income.
   \end{itemize}
   \vspace{0.3em}
-  \textbf{ If we assume log utility, \[u(c) = log(c)\text{, then marginal utility u'(c) is }  1/c  \]
-  Therefore:
-  \[ 1/(c_t) \;=\; \beta\,(1+\real)\;\E_t\,1/(c_{t+1}) \]
-  If $$\beta = 1+\real$$:
+  With \key{log utility}, $u(c)=\log c$, so marginal utility is $u'(c)=1/c$ and the Euler equation becomes
+  \[
+     \frac{1}{c_t} \;=\; \beta\,(1+\real)\;\E_t\!\left[\frac{1}{c_{t+1}}\right].
+  \]
+  When $\beta\,(1+\real)=1$ the expected growth term drops out:
   \[
      \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
   \]

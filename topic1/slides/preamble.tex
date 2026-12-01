@@ -95,6 +95,13 @@
   attach boxed title to top left={xshift=6pt,yshift=-2pt},
   boxed title style={colback=wkwarn,colframe=wkwarn,arc=1pt}}
 
+% Headline "key equation" box. Minimal: off-white fill, thin grey rule.
+% (Stand-in for the \importanteq from econs301-template.sty; replace with
+%  the real template when that style package is in the repo.)
+\newtcolorbox{importanteq}{%
+  enhanced, colback=wkbg, colframe=wkgrey!55, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, halign=center}
+
 % ---- Maths macros (shared notation across all sections) ---------
 \newcommand{\E}{\mathbb{E}}                     % expectation
 \newcommand{\Var}{\operatorname{Var}}
