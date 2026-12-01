@@ -1,0 +1,1151 @@
+% ECONS301: Macroeconomics
+% Chapters 4 & 5: Financial Markets and the IS-LM Model
+% Based on Blanchard's Macroeconomics (8th edition)
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\usepackage{../econs301-template}
+
+\graphicspath{{./figures/}}
+
+% ============================================
+% DOCUMENT INFO
+% ============================================
+\title{Financial Markets and the IS-LM Model}
+\subtitle{Chapters 4 \& 5}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\chaptertitle{Chapters 4 \& 5}{Financial Markets and the IS-LM Model}
+
+% ============================================
+% LEARNING OBJECTIVES
+% ============================================
+\begin{frame}{Learning Objectives}
+    By the end of these chapters, you should be able to:
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Explain how the RBNZ sets the OCR and implements monetary policy
+        \item Derive and interpret the IS curve, and explain what shifts it
+        \item Explain why the LM curve is horizontal under modern central banking
+        \item Use IS-LM to analyse the effects of fiscal and monetary policy
+        \item Apply the IS-LM model to real-world New Zealand policy episodes
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% CHAPTER 4 RECAP DIVIDER
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Chapter 4: a short summary}}\\[0.3cm]
+        {\large\textcolor{secondary}{Financial Markets}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% FINANCIAL MARKETS: WHY THEY MATTER
+% ============================================
+\begin{frame}{Financial Markets: The Missing Link from Chapter 3}
+    \small
+    \begin{keyconcept}
+        In Chapter 3 we assumed investment was \textbf{given/ exogenous}. In reality, investment depends on the interest rate. To understand what determines the interest rate, we need to model financial markets.
+    \end{keyconcept}
+
+    \vspace{0.3cm}
+    \textbf{Money market fundamentals:}
+    \begin{itemize}
+        \item \textcolor{secondary}{\textbf{Money demand}} $M^d$: Households and firms hold money for transactions; demand decreases as $i$ rises (bonds/deposit accounts become more attractive relative to holding cash)
+        \item \textcolor{accent}{\textbf{Money supply}} $M^s$: Controlled by the central bank through open market operations
+        \item \textcolor{success}{\textbf{Equilibrium}}: $M^d = M^s$ pins down the interest rate
+    \end{itemize}
+\end{frame}
+\begin{frame}{Financial Markets: The Missing Link from Chapter 3}
+    \vspace{0.2cm}
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ M^d = \$Y \cdot L(i), \qquad \frac{dL}{di} < 0 \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+    {\footnotesize Higher nominal income $\$Y$ $\Rightarrow$ more transactions needing money $\Rightarrow$ higher $M^d$. \quad Higher $i$ $\Rightarrow$ lower $M^d$.}
+\end{frame}
+
+\begin{frame}{Financial Markets: The Missing Link from Chapter 3}
+    \small
+    \begin{itemize}
+        \item  The specific money market we are looking at is the interbank lending market
+        \item Commerical banks need settlement cash in the their RBNZ accounts to cover end of day mismatches
+        \item Money demand by commerical banks therefore depends on household and firm demand for money (coins, notes, current account deposits)
+        \item We are not talking about 'bank money' (from ECONS 101 or 209)
+    \end{itemize}
+    \end{frame}
+
+
+\begin{frame}{Equilibrium in the Money Market}
+    \vspace{0.15cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.72]
+        \draw[axis] (-0.3,0) -- (5.8,0) node[right, font=\scriptsize] {Money $M$};
+        \draw[axis] (0,-0.3) -- (0,5.2) node[above, font=\scriptsize] {$i$};
+
+        % M^d(Y_1) -- lower income, lower demand
+        \draw[curve, thick] (0.8, 4.6) -- (4.6, 0.4);
+        \node[font=\scriptsize, right] at (4.7, 0.4) {\textcolor{secondary}{$M^d(Y_1)$}};
+
+        % M^d(Y_2) -- higher income, higher demand (shifted right)
+        \draw[curve2, thick] (1.8, 4.6) -- (5.5, 0.6);
+        \node[font=\scriptsize, right] at (5.55, 0.6) {\textcolor{accent}{$M^d(Y_2)$}};
+
+        % Horizontal shift arrow at mid-height
+       % \draw[shift arrow] (2.55, 2.5) -- (3.55, 2.5);
+        \node[font=\tiny, above] at (5.05, 2.55) {$Y_2 > Y_1$};
+    \end{tikzpicture}
+    \end{center}
+    {\footnotesize Higher income $Y$ $\Rightarrow$ $M^d$ shifts \textbf{right}: more money demanded at every interest rate.}
+
+\end{frame}
+
+
+\begin{frame}{Equilibrium in the Money Market}
+    \small
+    The interest rate adjusts until money \textbf{supply} equals money \textbf{demand}.
+
+    \vspace{0.1cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.75]
+        \draw[axis] (-0.3,0) -- (5.5,0) node[right, font=\scriptsize] {Money $M$};
+        \draw[axis] (0,-0.3) -- (0,5.2) node[above, font=\scriptsize] {$i$};
+
+        % Money supply: vertical line (central bank fixes M)
+        \draw[curve2, thick] (2.8, 0) -- (2.8, 5.0);
+        \node[font=\scriptsize, above] at (2.8, 5.05) {\textcolor{accent}{$M^s$}};
+
+        % Money demand: downward sloping
+        \draw[curve, thick] (0.5, 4.6) -- (5.0, 0.4);
+        \node[font=\scriptsize, right] at (5.05, 0.4) {\textcolor{secondary}{$M^d = \$Y \cdot L(i)$}};
+
+        % Equilibrium
+        \fill[primary] (2.8, 2.35) circle (3pt);
+        \node[right, font=\scriptsize] at (2.85, 2.35) {Equilibrium};
+        \draw[dashed, thin] (2.8, 2.35) -- (0, 2.35) node[left, font=\scriptsize] {$i^*$};
+
+        % Disequilibrium arrows
+        \draw[->, thick, accent!70] (2.8, 3.5) -- (2.8, 2.7) node[right, font=\tiny, midway] {excess supply};
+        \draw[->, thick, secondary!70] (2.8, 1.2) -- (2.8, 1.9) node[right, font=\tiny, midway] {excess demand};
+    \end{tikzpicture}
+    \end{center}
+    {\footnotesize $M^s > M^d$ $\Rightarrow$ people buy bonds/ deposit it $\Rightarrow$   $i \downarrow$. \quad
+     $M^s < M^d$ $\Rightarrow$ people sell bonds or withdraw deposits $\Rightarrow$ $i \uparrow$.}
+\end{frame} 
+
+\begin{frame}{Monetary Policy: Shifting Money Supply}
+    \small
+    When the central bank \textbf{increases money supply} (buys bonds), the interest rate falls.
+
+    \vspace{0.1cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.75]
+        \draw[axis] (-0.3,0) -- (6.0,0) node[right, font=\scriptsize] {Money $M$};
+        \draw[axis] (0,-0.3) -- (0,5.2) node[above, font=\scriptsize] {$i$};
+
+        % Original money supply M^s
+        \draw[curve2, thick] (2.3, 0) -- (2.3, 5.0);
+        \node[font=\scriptsize, above] at (2.3, 5.05) {\textcolor{accent}{$M^s$}};
+
+        % New money supply M^s' (shifted right)
+        \draw[curve2, thick, dashed] (4.0, 0) -- (4.0, 5.0);
+        \node[font=\scriptsize, above] at (4.0, 5.05) {\textcolor{accent}{$M^{s\prime}$}};
+
+        % Money demand
+        \draw[curve, thick] (0.5, 4.8) -- (5.5, 0.3);
+        \node[font=\scriptsize, right] at (5.55, 0.3) {\textcolor{secondary}{$M^d$}};
+
+        % Original equilibrium
+        \fill[accent] (2.3, 3.2) circle (2.8pt);
+        \draw[dashed, thin] (2.3, 3.2) -- (0, 3.2) node[left, font=\scriptsize] {$i$};
+
+        % New equilibrium
+        \fill[secondary] (4.0, 1.67) circle (2.8pt);
+        \draw[dashed, thin] (4.0, 1.67) -- (0, 1.67) node[left, font=\scriptsize] {$i'$};
+
+        % Shift arrow along top
+        \draw[shift arrow] (2.5, 4.7) -- (3.8, 4.7);
+        \node[font=\tiny, above] at (3.15, 4.75) {RBNZ buys bonds};
+    \end{tikzpicture}
+    \end{center}
+    {\footnotesize $M^s \uparrow$ $\Rightarrow$ excess money supply $\Rightarrow$ people buy bonds $\Rightarrow$ bond prices $\uparrow$ $\Rightarrow$ $i \downarrow$ from $i$ to $i'$.}
+\end{frame} 
+
+
+% ============================================
+% THE RBNZ AND THE OCR
+% ============================================
+\begin{frame}{The RBNZ and the Official Cash Rate (OCR)}
+    \small
+    \begin{definition}
+        The \textbf{Official Cash Rate (OCR)} is the interest rate set by the Reserve Bank of New Zealand. It is the rate paid by the RBNZ on commercial bank settlement cash balances held overnight.
+    \end{definition}
+
+    \vspace{0.2cm}
+    \textbf{Why the OCR anchors all short-term rates:}
+    \begin{itemize}
+        \item Commercial banks hold \textbf{settlement cash} (reserves) at the RBNZ to settle interbank payments
+        \item The RBNZ pays interest on these balances at the OCR
+        \item \textcolor{secondary}{No bank will lend to another at below the OCR} --- it can earn OCR risk-free at the RBNZ
+        \item \textcolor{accent}{No bank will borrow from another at above the OCR} --- it can borrow from the RBNZ instead
+        \item $\Rightarrow$ All short-term interbank rates cluster tightly around the OCR
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The RBNZ and the Official Cash Rate (OCR)}
+    \small
+    \vspace{0.2cm}
+    \begin{realworld}
+        The RBNZ reviews the OCR eight times per year. Changes flow quickly into mortgage rates, term deposit rates, and business lending rates across NZ.
+    \end{realworld}
+\end{frame}
+
+% ============================================
+% OPEN MARKET OPERATIONS
+% ============================================
+\begin{frame}{Implementing Monetary Policy: Open Market Operations}
+    \small
+    \textbf{How the RBNZ changes the interest rate:}
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Monetary Expansion} (cut OCR):}
+            \begin{enumerate}
+                \item RBNZ \textbf{buys} government bonds
+                \item New settlement cash enters the system
+                \item Money supply $M^s \uparrow$
+                \item Excess cash pushes rates down to new OCR target
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Monetary Contraction} (raise OCR):}
+            \begin{enumerate}
+                \item RBNZ \textbf{sells} government bonds
+                \item Settlement cash leaves the system
+                \item Money supply $M^s \downarrow$
+                \item Shortage of cash pulls rates up to new OCR target
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{keyconcept}
+        Because the central bank \textbf{chooses} the interest rate and adjusts money supply to achieve it, we model the LM curve as a \textbf{horizontal line} at the chosen rate $\bar{i}$.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% CB BALANCE SHEET
+% ============================================
+\begin{frame}{Open Market Operations: The Balance Sheet}
+    \small
+    \textbf{How does buying bonds create settlement cash?} Look at a fictional Central Bank's balance sheet after a \$20M purchase:
+
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \centering
+            \textbf{Before (existing stock)}
+
+            \vspace{0.2cm}
+            \begin{tabular}{p{3cm}|p{3cm}}
+                \textbf{Assets} & \textbf{Liabilities} \\
+                \hline
+                Govt bonds \$100M & Settlement cash \$100M \\
+                & (owed to banks) \\
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \centering
+            \textbf{After buying \$20M of bonds}
+
+            \vspace{0.2cm}
+            \begin{tabular}{p{3.2cm}|p{3.2cm}}
+                \textbf{Assets} & \textbf{Liabilities} \\
+                \hline
+                Govt bonds \$(100M+20M) & Settlement cash \$(100M+20M) \\
+                %\textcolor{secondary}{$\uparrow$ up by $\Delta$} & \textcolor{secondary}{$\uparrow$ up by $\Delta$} \\
+            \end{tabular}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{keyconcept}
+        The RBNZ \textbf{creates} new settlement cash to pay for the bonds. This new cash enters the banking system, pushing interbank rates down. The central bank can create as much (or as little) settlement cash as needed to hit its OCR target.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% ZERO LOWER BOUND
+% ============================================
+\begin{frame}{The Zero Lower Bound}
+    \small
+    \begin{definition}
+        The \textbf{zero lower bound (ZLB)}: Nominal interest rates cannot easily fall below zero, since physical cash always earns 0\%. When $i = 0$, further monetary expansion cannot lower the rate further --- the economy is in a \textbf{liquidity trap}.
+    \end{definition}
+
+    \vspace{0.3cm}
+    \textbf{At the ZLB, conventional monetary policy is ineffective:}
+    \begin{itemize}
+        \item The central bank \textbf{cannot} cut the interest rate any further
+      %  \item In IS-LM terms: the LM curve is stuck at $i = 0$; cutting rates has no effect
+        \item Fiscal policy becomes \textbf{relatively more powerful} at the ZLB
+    \end{itemize}
+    \end{frame}
+\begin{frame}{The Zero Lower Bound}
+    \vspace{0.3cm}
+    \textbf{Unconventional monetary policy tools used at the ZLB:}
+    \begin{itemize}
+        \item \textcolor{secondary}{\textbf{Quantitative easing (QE / LSAP)}}: Buy longer-term bonds to push long-term rates down
+        \item \textcolor{accent}{\textbf{Forward guidance}}: Commit to keeping rates low for a long period
+        \item \textcolor{success}{\textbf{Negative interest rates}}: Some central banks (e.g.\ ECB, Bank of Japan) went modestly below zero
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The Zero Lower Bound: NZ Experience}
+    \small
+    \begin{realworld}
+        \textbf{NZ at the ZLB, 2020--21}
+
+        \vspace{0.1cm}
+        In March 2020, the RBNZ cut the OCR to 0.25\% in response to the COVID-19 pandemic --- effectively NZ's zero lower bound. Unable to cut further, the RBNZ deployed unconventional tools:
+
+        \vspace{0.1cm}
+        \begin{itemize}
+            \item \textbf{Large Scale Asset Purchase (LSAP)}: Up to \$100 billion of government and local government bonds purchased to suppress longer-term interest rates
+            \item \textbf{Funding for Lending Programme (FLP)}: Cheap funding to banks to encourage lending at lower rates
+            \item \textbf{Forward guidance}: RBNZ committed to keeping the OCR at 0.25\% for at least 12 months
+        \end{itemize}
+    \end{realworld}
+
+     
+    
+\end{frame}
+
+% ============================================
+% CHAPTER 5 DIVIDER
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Chapter 5}}\\[0.3cm]
+        {\large\textcolor{secondary}{Goods and Financial Markets: The IS-LM Model}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% INVESTMENT DEPENDS ON Y AND i
+% ============================================
+\begin{frame}{Extending the Goods Market: Investment Depends on $Y$ and $i$}
+    \small
+    \textbf{In Chapter 3:} \quad $I = \bar{I}$ \quad (investment was exogenous, a simplification)
+
+    \vspace{0.3cm}
+    \textbf{More realistic:} Investment depends on two key variables:
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Output / Sales $Y$}}
+
+            \vspace{0.1cm}
+            Higher sales $\Rightarrow$ firms invest more to expand capacity  
+
+            \vspace{0.2cm}
+            $\frac{\partial I}{\partial Y} > 0$
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Interest Rate $i$}}
+
+            \vspace{0.1cm}
+            Higher interest rate $\Rightarrow$ borrowing is more expensive $\Rightarrow$ fewer profitable investment projects
+
+            \vspace{0.2cm}
+            $\frac{\partial I}{\partial i} < 0$
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ I = I(Y, i), \qquad \frac{\partial I}{\partial Y} > 0, \frac{\partial I}{\partial i} < 0 \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+     
+\end{frame}
+
+% ============================================
+% THE IS RELATION: GOODS MARKET EQUILIBRIUM
+% ============================================
+\begin{frame}{The IS Relation: Goods Market Equilibrium}
+    \small
+    \begin{importanteq}
+        \vspace{-0.1cm}
+        \[ Y = C(Y - T) + I(Y, i) + G \qquad \text{(IS relation)} \]
+        \vspace{-0.2cm}
+    \end{importanteq}
+    
+    \end{frame}
+ 
+
+% ============================================
+% DERIVING THE IS CURVE: GOODS MARKET
+% ============================================
+\begin{frame}{Deriving the IS Curve: Step 1 --- The Goods Market}
+    \begin{center}
+        \includegraphics[width=0.90\textwidth, height=0.82\textheight, keepaspectratio]{derive_IS.jpg}
+    \end{center}
+\end{frame}
+
+% ============================================
+% DERIVING THE IS CURVE: STEP 2
+% ============================================
+\begin{frame}{Deriving the IS Curve: Step 2 --- Collecting Equilibria}
+    \small
+    \textbf{Plot all $(Y, i)$ pairs consistent with goods market equilibrium:}
+
+    \vspace{0.1cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.68]
+        % Axes
+        \draw[axis] (-0.3,0) -- (6.2,0) node[right, font=\scriptsize] {Output $Y$};
+        \draw[axis] (0,-0.3) -- (0,5.5) node[above, font=\scriptsize] {Interest rate $i$};
+
+        % IS curve
+        \draw[curve, thick] (0.8, 4.2) -- (4.8, 0.2);
+        \node[font=\small, right] at (4.9, 0.2) {\textcolor{secondary}{IS}};
+
+        % Point A (low i, high Y) -- corresponds to ZZ equilibrium
+        \fill[secondary] (4.0, 1.0) circle (2.8pt);
+        \node[above right, font=\scriptsize] at (4.0, 1.0) {$A$};
+        \draw[dashed, thin] (4.0, 1.0) -- (4.0, 0) node[below, font=\scriptsize] {$Y$};
+        \draw[dashed, thin] (4.0, 1.0) -- (0, 1.0) node[left, font=\scriptsize] {$i$};
+
+        % Point A' (high i', low Y') -- corresponds to ZZ' equilibrium
+        \fill[accent] (2.0, 3.0) circle (2.8pt);
+        \node[above right, font=\scriptsize] at (2.0, 3.0) {$A'$};
+        \draw[dashed, thin] (2.0, 3.0) -- (2.0, 0) node[below, font=\scriptsize] {$Y'$};
+        \draw[dashed, thin] (2.0, 3.0) -- (0, 3.0) node[left, font=\scriptsize] {$i'$};
+
+        % Arrow labels
+        \node[font=\scriptsize, right, text=secondary] at (3.5, 3.5)
+            {Each point = one goods};
+        \node[font=\scriptsize, right, text=secondary] at (3.5, 3.1)
+            {market equilibrium};
+    \end{tikzpicture}
+    \end{center}
+
+    
+        The \textbf{IS curve} traces all $(Y, i)$ combinations where $Y = C(Y-T) + I(Y, i) + G$.
+        It is \textbf{downward sloping}: higher $i$ $\Rightarrow$ lower $Y$.
+     
+\end{frame}
+
+% ============================================
+% WHAT SHIFTS THE IS CURVE?
+% ============================================
+\begin{frame}{What Shifts the IS Curve?}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            The IS curve is drawn for given values of $T$, $G$ and autonomous consumption.
+
+            \vspace{0.3cm}
+            \textbf{IS shifts \textcolor{secondary}{right} (output $\uparrow$ at given $i$):}
+            \begin{itemize}
+                \item $G \uparrow$ (fiscal expansion)
+                \item $T \downarrow$ (tax cut)
+                \item Consumer/business confidence $\uparrow$
+               
+            \end{itemize}
+
+            \vspace{0.2cm}
+            \textbf{IS shifts \textcolor{accent}{left} (output $\downarrow$ at given $i$):}
+            \begin{itemize}
+                \item $G \downarrow$ (fiscal contraction)
+                \item $T \uparrow$ (tax increase)
+                \item Consumer/business confidence $\downarrow$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \begin{center}
+                \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{tax_increase.jpg}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{The IS Curve and Investment}
+ \begin{itemize}
+        \item  Changes in the interest rate shift the economy up and down the IS curve via changing Investment
+        \item Other things that change investment (e.g. business confidence) shift the IS curve.
+        \item The slope of the IS curve reflects the sensitivity of investment to interest rates.
+    \end{itemize}    
+\end{frame}
+
+% ============================================
+% THE LM RELATION
+% ============================================
+\begin{frame}{The LM Relation: The Central Bank Sets the Rate} 
+    \small
+ 
+
+    \vspace{0.15cm}
+    \textbf{This is a significant simplification from older textbooks:}
+    \begin{itemize}
+        \item Older approach: central bank targets money supply $\bar{M}$ $\Rightarrow$ LM is upward sloping as higher $Y$ $\Rightarrow$ higher $M^D$.
+        \item \textcolor{secondary}{\textbf{Modern approach}}: central bank targets interest rate $\bar{i}$ $\Rightarrow$ LM is \textbf{horizontal}
+        \item The RBNZ, Federal Reserve, ECB, and virtually all central banks today use the modern approach
+    \end{itemize}
+
+    \vspace{0.15cm}
+    \textbf{What shifts the LM curve?}
+    \begin{itemize}
+        \item \textcolor{secondary}{Down} ($\bar{i}$ falls): central bank \textbf{cuts} the policy rate (monetary expansion)
+        \item \textcolor{accent}{Up} ($\bar{i}$ rises): central bank \textbf{raises} the policy rate (monetary contraction)
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% THE LM CURVE
+% ============================================
+\begin{frame}{The LM Curve: A Horizontal Line}
+    \small
+    The central bank sets $i = \bar{i}$, regardless of the level of output $Y$.
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \vspace{0.3cm}
+            \textbf{If output rises, what does the central bank do?}
+            \begin{itemize}
+                \item Higher $Y$ $\Rightarrow$ money demand $M^d \uparrow$
+                \item To keep $i = \bar{i}$, the RBNZ \textbf{expands money supply} to match
+                \item Interest rate stays at $\bar{i}$
+            \end{itemize}
+            \vspace{0.3cm}
+            \begin{thinkaboutit}
+                When is the central bank likely to raise $\bar{i}$? When is it likely to cut $\bar{i}$?
+            \end{thinkaboutit}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.80]
+                \draw[axis] (-0.3,0) -- (5.2,0) node[right, font=\scriptsize] {$Y$};
+                \draw[axis] (0,-0.3) -- (0,4.5) node[above, font=\scriptsize] {$i$};
+
+                % LM curve: horizontal
+                \draw[curve2, thick] (0.3, 2.2) -- (4.8, 2.2);
+                \node[font=\small, right] at (4.9, 2.2) {\textcolor{accent}{LM}};
+
+                % LM' after cut
+                \draw[curve2, thick, dashed] (0.3, 1.1) -- (4.8, 1.1);
+                \node[font=\scriptsize, right] at (4.9, 1.1) {\textcolor{accent}{LM$'$ (cut)}};
+
+                % Labels
+                \draw[dashed, thin] (0, 2.2) -- (0.3, 2.2);
+                \node[left, font=\scriptsize] at (0, 2.2) {$\bar{i}$};
+                \node[left, font=\scriptsize] at (0, 1.1) {$\bar{i}'$};
+
+                % Arrow
+                \draw[shift arrow] (2.5, 2.0) -- (2.5, 1.3);
+                \node[font=\tiny, right] at (2.55, 1.65) {rate cut};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% IS-LM EQUILIBRIUM
+% ============================================
+\begin{frame}{IS-LM Equilibrium}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Equilibrium requires:}
+            \begin{enumerate}
+                \item \textcolor{secondary}{\textbf{Goods market equilibrium}} (IS):
+                \[ Y = C(Y-T) + I(Y,\bar{i}) + G \]
+                \item \textcolor{accent}{\textbf{Financial market equilibrium}} (LM):
+                \[ i = \bar{i} \]
+            \end{enumerate}
+
+            \vspace{0.3cm}
+            Point $A$ is the \textbf{only point} consistent with both:
+            \begin{itemize}
+                \item Goods market clears (on IS)
+                \item Money market clears (on LM)
+            \end{itemize}
+
+            \vspace{0.2cm}
+            At $A$: equilibrium output $Y^*$ and the policy rate $\bar{i}$ are simultaneously determined.
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.82]
+                \draw[axis] (-0.3,0) -- (5.2,0) node[right, font=\scriptsize] {$Y$};
+                \draw[axis] (0,-0.3) -- (0,5.0) node[above, font=\scriptsize] {$i$};
+
+                % IS curve
+                \draw[curve, thick] (0.8, 4.2) -- (4.8, 0.2);
+                \node[font=\small, right] at (5.0, 0.2) {\textcolor{secondary}{IS}};
+
+                % LM curve: horizontal
+                \draw[curve2, thick] (0.3, 2.0) -- (4.8, 2.0);
+                \node[font=\small, right] at (5.0, 2.0) {\textcolor{accent}{LM}};
+
+                % Equilibrium
+                \fill[primary] (3.0, 2.0) circle (3pt);
+                \node[above right, font=\small] at (3.0, 2.0) {$A$};
+                \draw[dashed, thin] (3.0, 2.0) -- (3.0, 0) node[below, font=\scriptsize] {$Y^*$};
+                \draw[dashed, thin] (3.0, 2.0) -- (0, 2.0) node[left, font=\scriptsize] {$\bar{i}$};
+
+                % Labels
+                \node[font=\scriptsize, text=secondary] at (2.2, 3.8) {Goods market};
+                \node[font=\scriptsize, text=secondary] at (2.2, 3.45) {equilibrium (IS)};
+                 \node[font=\scriptsize, text=accent] at ( 2, 2.5) {Financial market};
+                 \node[font=\scriptsize, text=accent] at ( 2, 2.15) {equilibrium (LM)};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% HOW TO USE IS-LM: 3 STEPS
+% ============================================
+\begin{frame}{Using IS-LM: A Three-Step Framework}
+    \small
+    \begin{keyconcept}
+        Every IS-LM analysis follows the same three steps.
+    \end{keyconcept}
+
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.32\textwidth}
+            \centering
+            \textcolor{secondary}{\textbf{Step 1}}
+            \vspace{0.2cm}
+
+            \textbf{Which curve shifts?}
+
+            \vspace{0.2cm}
+            \small
+            Does the change affect the goods market (IS) or the interest rate (LM), or both?
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \textcolor{accent}{\textbf{Step 2}}
+            \vspace{0.2cm}
+
+            \textbf{Which direction?}
+
+            \vspace{0.2cm}
+            \small
+            Does the shift increase or decrease demand [C+I+G] (IS) or the interest rate (LM)?
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \textcolor{success}{\textbf{Step 3}}
+            \vspace{0.2cm}
+
+            \textbf{New equilibrium?}
+
+            \vspace{0.2cm}
+            \small
+            Find the new intersection. What happened to $Y^*$ and $i^*$?
+        \end{column}
+    \end{columns}
+
+    \vspace{0.4cm}
+    \begin{thinkaboutit}
+        Practice: The government increases spending $G$ while the RBNZ holds the OCR constant. Which curve shifts? In which direction? What happens to $Y$ and $i$?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% FISCAL POLICY: INCREASE IN TAXES
+% ============================================
+\begin{frame}{Fiscal Policy: An Increase in Taxes}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \textbf{Scenario}: Government raises taxes $T \uparrow$, OCR unchanged.
+
+            \vspace{0.3cm}
+            \textbf{Step 1}: Taxes affect goods market $\Rightarrow$ \textbf{IS shifts}
+
+            \textbf{Step 2}: Higher taxes $\Rightarrow$ lower disposable income $\Rightarrow$ lower $C$ $\Rightarrow$ lower demand at each $i$ $\Rightarrow$ IS shifts \textbf{left}
+
+            \textbf{Step 3}: Economy moves from $A$ to $A'$ along LM
+            \begin{itemize}
+                \item Output $Y$ \textcolor{accent}{\textbf{falls}} (recession)
+                \item Interest rate $i$ \textcolor{secondary}{\textbf{unchanged}} (OCR held constant)
+            \end{itemize}
+
+            \vspace{0.2cm}
+            \textbf{Fiscal contraction} with constant monetary policy $\Rightarrow$ output falls by the multiplier effect.
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.80]
+                \draw[axis] (-0.3,0) -- (5.5,0) node[right, font=\scriptsize] {$Y$};
+                \draw[axis] (0,-0.3) -- (0,5.0) node[above, font=\scriptsize] {$i$};
+
+                % Original IS
+                \draw[curve, thick] (0.8, 4.2) -- (4.8, 0.2);
+                \node[font=\scriptsize, right] at (4.9, 0.2) {\textcolor{secondary}{IS}};
+
+                % Shifted IS'
+                \draw[curve, thick, dashed] (0.3, 3.7) -- (3.8, 0.2);
+                \node[font=\scriptsize, right] at (3.95, 0.15) {\textcolor{secondary}{IS$'$}};
+
+                % LM
+                \draw[curve2, thick] (0.3, 2.0) -- (4.8, 2.0);
+                \node[font=\scriptsize, right] at (5.0, 2.0) {\textcolor{accent}{LM}};
+
+                % Equilibrium A
+                \fill[primary] (3.0, 2.0) circle (2.5pt);
+                \node[above right, font=\scriptsize] at (3.0, 2.0) {$A$};
+                \draw[dashed, thin] (3.0, 2.0) -- (3.0, 0) node[below, font=\scriptsize] {$Y$};
+
+                % New equilibrium A'
+                \fill[accent] (2.0, 2.0) circle (2.5pt);
+                \node[above left, font=\scriptsize] at (2.0, 2.0) {$A'$};
+                \draw[dashed, thin] (2.0, 2.0) -- (2.0, 0) node[below, font=\scriptsize] {$Y'$};
+
+                % Shift arrow
+               % \draw[shift arrow] (3.0, 3.0) -- (2.0, 3.0);
+                % \node[font=\tiny, above] at (2.5, 3.05) {$T\uparrow$};
+
+                % i label
+                \node[left, font=\scriptsize] at (0, 2.0) {$\bar{i}$};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% FISCAL POLICY: GOVERNMENT SPENDING + NZ
+% ============================================
+\begin{frame}{Fiscal Policy: An Increase in Government Spending}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \textbf{Step 1}: $G$ affects goods market $\Rightarrow$ \textbf{IS shifts}
+
+            \textbf{Step 2}: $G \uparrow$ $\Rightarrow$ demand $\uparrow$ at each $i$ $\Rightarrow$ IS shifts \textbf{right}
+
+            \textbf{Step 3}: Economy moves from $A$ to $A'$
+            \begin{itemize}
+                \item Output $Y$ \textcolor{secondary}{\textbf{rises}}
+                \item Interest rate $i$ \textcolor{secondary}{\textbf{unchanged}} (flat LM)
+            \end{itemize}
+
+            \vspace{0.2cm}
+            Note: with a flat LM curve, the full multiplier effect operates --- no ``crowding out'' of investment (interest rate doesn't rise).
+
+            \vspace{0.15cm}
+           
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.80]
+                \draw[axis] (-0.3,0) -- (5.8,0) node[right, font=\scriptsize] {$Y$};
+                \draw[axis] (0,-0.3) -- (0,5.0) node[above, font=\scriptsize] {$i$};
+
+                % Original IS
+                \draw[curve, thick] (0.8, 4.2) -- (4.8, 0.2);
+                \node[font=\scriptsize, right] at (4.95, 0.2) {\textcolor{secondary}{IS}};
+
+                % Shifted IS'
+                \draw[curve, thick, dashed] (1.8, 4.2) -- (5.6, 0.6);
+                \node[font=\scriptsize, right] at (5.65, 0.55) {\textcolor{secondary}{IS$'$}};
+
+                % LM
+                \draw[curve2, thick] (0.3, 2.0) -- (5.5, 2.0);
+                \node[font=\scriptsize, right] at (5.6, 2.0) {\textcolor{accent}{LM}};
+
+                % Equilibrium A
+                \fill[primary] (3.0, 2.0) circle (2.5pt);
+                \node[above left, font=\scriptsize] at (3.0, 2.0) {$A$};
+                \draw[dashed, thin] (3.0, 2.0) -- (3.0, 0) node[below, font=\scriptsize] {$Y$};
+
+                % New equilibrium A'
+                \fill[secondary] (4.0, 2.0) circle (2.5pt);
+                \node[above right, font=\scriptsize] at (4.0, 2.0) {$A'$};
+                \draw[dashed, thin] (4.0, 2.0) -- (4.0, 0) node[below, font=\scriptsize] {$Y'$};
+
+                % Shift arrow
+                %\draw[shift arrow] (2.8, 3.2) -- (3.8, 3.2);
+                %\node[font=\tiny, above] at (3.3, 3.25) {$G\uparrow$};
+
+                \node[left, font=\scriptsize] at (0, 2.0) {$\bar{i}$};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% MONETARY POLICY: OCR CUT
+% ============================================
+\begin{frame}{Monetary Policy: A Cut in the OCR}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \textbf{Scenario}: RBNZ cuts $\bar{i}$ from $i$ to $i'$, fiscal policy unchanged.
+
+            \vspace{0.2cm}
+            \textbf{Step 1}: Interest rate changes $\Rightarrow$ \textbf{LM shifts}
+
+            \textbf{Step 2}: $\bar{i} \downarrow$ $\Rightarrow$ LM shifts \textbf{down}
+
+            \textbf{Step 3}: Economy moves from $A$ to $A'$ along IS
+            \begin{itemize}
+                \item Interest rate $i$ \textcolor{secondary}{\textbf{falls}}
+                \item Investment $I$ \textcolor{secondary}{\textbf{rises}}
+                \item Output $Y$ \textcolor{secondary}{\textbf{rises}}
+            \end{itemize}
+
+            \vspace{0.2cm}
+            \textbf{Monetary transmission mechanism}:
+            \[ \bar{i}\downarrow \Rightarrow I\uparrow \Rightarrow Z\uparrow \Rightarrow Y\uparrow \]
+           % Also: lower $i$ $\Rightarrow$ lower \$NZD $\Rightarrow$ exports $\uparrow$ (open economy extension)
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.80]
+                \draw[axis] (-0.3,0) -- (5.2,0) node[right, font=\scriptsize] {$Y$};
+                \draw[axis] (0,-0.3) -- (0,5.0) node[above, font=\scriptsize] {$i$};
+
+                % IS curve
+                \draw[curve, thick] (0.8, 4.2) -- (4.8, 0.2);
+                \node[font=\scriptsize, right] at (5.0, 0.2) {\textcolor{secondary}{IS}};
+
+                % LM (original)
+                \draw[curve2, thick] (0.3, 2.5) -- (4.8, 2.5);
+                \node[font=\scriptsize, right] at (5.0, 2.5) {\textcolor{accent}{LM}};
+
+                % LM' (after cut)
+                \draw[curve2, thick, dashed] (0.3, 1.2) -- (4.8, 1.2);
+                \node[font=\scriptsize, right] at (5.0, 1.2) {\textcolor{accent}{LM$'$}};
+
+                % Shift arrow
+                \draw[shift arrow] (2.0, 2.3) -- (2.0, 1.4);
+                \node[font=\tiny, right] at (2.05, 1.85) {OCR cut};
+
+                % Equilibrium A
+                \fill[accent] (2.5, 2.5) circle (2.5pt);
+                \node[above right, font=\scriptsize] at (2.5, 2.5) {$A$};
+                \draw[dashed, thin] (2.5, 2.5) -- (2.5, 0) node[below, font=\scriptsize] {$Y$};
+                \node[left, font=\scriptsize] at (0, 2.5) {$i$};
+
+                % New equilibrium A'
+                \fill[secondary] (4.0, 1.2) circle (2.5pt);
+                \node[above right, font=\scriptsize] at (3.8, 1.2) {$A'$};
+                \draw[dashed, thin] (4.0, 1.2) -- (4, 0) node[below, font=\scriptsize] {$Y'$};
+                \node[left, font=\scriptsize] at (0, 1.2) {$i'$};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% NZ: RBNZ TIGHTENING CYCLE 2022-23
+% ============================================
+\begin{frame}{Real World: RBNZ Tightening Cycle 2022--23}
+    \small
+    \begin{realworld}
+        \textbf{NZ Monetary Tightening, 2021--2026}
+
+        \vspace{0.05cm}
+        NZ inflation surged to a 30-year high of 7.3\% (mid-2022). The RBNZ responded aggressively:
+
+        \vspace{0.05cm}
+        {\footnotesize
+        \begin{tabular}{@{}ll@{}}
+            \textbf{Oct 2021}: & OCR raised from 0.25\% --- first hike after COVID \\
+            \textbf{May 2023}: & OCR peaks at 5.50\% (525 bps in less than two years) \\
+            \textbf{Aug 2024}: & First cut --- OCR begins falling back \\
+            \textbf{Feb 2026}: & OCR at 2.25\% but with upside inflation risks \\
+        \end{tabular}}
+    \end{realworld}
+
+    \vspace{0.2cm}
+    \textbf{IS-LM interpretation:}
+    \begin{itemize}
+        \item Post-COVID: IS had shifted far \textbf{right} (fiscal stimulus + pent-up demand + supply disruptions)
+        \item RBNZ response: LM shifted \textbf{up} sharply $\Rightarrow$ $Y \downarrow$ back, inflation moderated
+        \item Significant contraction in economic activity
+    \end{itemize}
+
+     
+\end{frame}
+
+% ============================================
+% THE POLICY MIX
+% ============================================
+\begin{frame}{The Policy Mix: Combining Fiscal and Monetary Policy}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \textbf{Fiscal consolidation + monetary expansion:}
+
+            \vspace{0.2cm}
+            \begin{enumerate}
+                \item Govt reduces spending or raises taxes
+                $\Rightarrow$ IS shifts \textbf{left} (to IS$'$)
+                \item Without monetary response: recession ($A \to A'$)
+                \item RBNZ cuts OCR $\Rightarrow$ LM shifts \textbf{down} (to LM$'$)
+                \item New equilibrium $A''$: \textbf{same output} $Y$, \textbf{lower interest rate} $i''$
+            \end{enumerate}
+
+            \vspace{0.2cm}
+            \textbf{Key insight:} Monetary policy can \textbf{offset} fiscal contraction, preventing recession while allowing the government to reduce its deficit.
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.78]
+                \draw[axis] (-0.3,0) -- (5.5,0) node[right, font=\scriptsize] {$Y$};
+                \draw[axis] (0,-0.3) -- (0,5.0) node[above, font=\scriptsize] {$i$};
+
+                % Original IS
+                \draw[curve, thick] (0.8, 4.2) -- (4.8, 0.2);
+                \node[font=\tiny, right] at (4.95, 0.2) {\textcolor{secondary}{IS}};
+
+                % IS' (shifted left)
+                \draw[curve, thick, dashed] (0.3, 3.7) -- (3.8, 0.2);
+                \node[font=\tiny, right] at (3.95, 0.15) {\textcolor{secondary}{IS$'$}};
+
+                % LM (original)
+                \draw[curve2, thick] (0.3, 2.2) -- (4.8, 2.2);
+                \node[font=\tiny, right] at (5.0, 2.2) {\textcolor{accent}{LM}};
+
+                % LM' (shifted down)
+                \draw[curve2, thick, dashed] (0.3, 1.2) -- (4.8, 1.2);
+                \node[font=\tiny, right] at (5.0, 1.2) {\textcolor{accent}{LM$'$}};
+
+                % A: original
+                \fill[primary] (2.8, 2.2) circle (2.5pt);
+                \node[above right, font=\tiny] at (3.0, 2.2) {$A$};
+
+                % A': fiscal only (recession)
+                \fill[accent] (1.9, 2.2) circle (2.5pt);
+                \node[above left, font=\tiny] at (2.0, 2.2) {$A'$};
+
+                % A'': with monetary easing (same Y)
+                \fill[secondary] (2.8, 1.2) circle (2.5pt);
+                \node[below right, font=\tiny] at (3.0, 1.2) {$A''$};
+
+                % Dashed lines for Y*
+                \draw[dashed, thin] (2.8, 2.2) -- (2.8, 0) node[below, font=\tiny] {$Y^*$};
+                \draw[dashed, thin] (1.9, 1.9) -- (2.0, 0) node[below, font=\tiny] {$Y'$};
+
+                % Labels
+                \node[left, font=\tiny] at (0, 2.2) {$i$};
+                \node[left, font=\tiny] at (0, 1.2) {$i''$};
+
+                % Arrows for shifts
+               % \draw[shift arrow] (2.8, 3.4) -- (2.0, 3.4);
+                % \draw[shift arrow] (1.5, 2.0) -- (1.5, 1.4);
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% NZ CASE STUDY: 2023-24 POLICY MIX
+% ============================================
+\begin{frame}{NZ Case Study: The 2023--25 Policy Mix}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \begin{realworld}
+                \textbf{Fiscal consolidation (IS shifts left):}
+                {\footnotesize
+                \begin{itemize}
+                    \item National govt (elected Oct 2023) cut spending across health, public service, and welfare
+                    \item Target: surplus by 2027
+                \end{itemize}}
+
+                \vspace{0.1cm}
+                \textbf{Monetary easing (LM shifts down):}
+                {\footnotesize
+                \begin{itemize}
+                    \item Inflation fell back toward 2\% target
+                    \item RBNZ began cutting OCR Aug 2024 (from 5.5\%)
+                    \item OCR at 2.25\% by Feb 2026
+                \end{itemize}}
+            \end{realworld}
+
+            
+            
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \vspace{0.1cm}
+            \begin{discussion}
+                Does the NZ data support the model's prediction? What might the model be missing?
+                 
+            \end{discussion}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% DYNAMICS: ADJUSTMENT TAKES TIME
+% ============================================
+\begin{frame}{Dynamics: Why Adjustment Takes Time}
+    \small
+    \begin{keyconcept}
+        IS-LM describes the \textbf{eventual} equilibrium. In practice, adjustment takes multiple quarters.
+    \end{keyconcept}
+
+    \vspace{0.15cm}
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \textbf{Sources of delay:}
+            \begin{itemize}
+                \item \textcolor{success}{\textbf{Rate pass-through}}: OCR changes take time to flow through to lending rates
+                
+                \item \textcolor{accent}{\textbf{Investment lags}}: Firm investment projects (and residential investment) can't just be turned off and on.
+                
+                \item \textcolor{primary}{\textbf{Production lags}}: Firm production adjusts gradually to demand changes.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \textbf{Key lags:}
+            \begin{itemize}
+                \item Output: peak impact $\approx$ \textbf{4--6 quarters} after rate change
+                \item Inflation: takes time for output change to affect inflation.
+            \end{itemize}
+
+            \vspace{0.2cm}
+            \begin{thinkaboutit}
+                \footnotesize The  OCR changes take 12--24 months to fully affect inflation. How does this complicate policymaking?
+            \end{thinkaboutit}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% EMPIRICAL EVIDENCE
+% ============================================
+\begin{frame}{Empirical Evidence: Effects of Monetary Policy}
+    \small
+    \textbf{What does data tell us about IS-LM predictions?}
+
+    \vspace{0.1cm}
+    \begin{center}
+        \includegraphics[width=0.68\textwidth, height=0.52\textheight, keepaspectratio]{irf_1}
+    \end{center}
+    {\tiny Christiano, Eichenbaum \& Evans (1996), \textit{Review of Economics and Statistics}, 78(1): 16--34.}
+\end{frame}
+
+\begin{frame}{Empirical Evidence: Effects of Monetary Policy}
+    \small
+    \textbf{What does data tell us about IS-LM predictions?}
+
+    \vspace{0.1cm}
+    \begin{center}
+        \includegraphics[width=0.68\textwidth, height=0.52\textheight, keepaspectratio]{irf_2}
+    \end{center}
+    {\tiny Christiano, Eichenbaum \& Evans (1996), \textit{Review of Economics and Statistics}, 78(1): 16--34.}
+\end{frame}
+
+\begin{frame}{Empirical Evidence: Effects of Monetary Policy}
+    \small
+    \textbf{IS-LM \textit{simplifications}:}
+    \begin{itemize}
+        \item Assumes prices are \textbf{fixed} (no inflation dynamics) --- addressed in later chapters
+        \item No exchange rate channel (open economy)
+         
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \begin{keyconcept}
+        IS-LM is our \textbf{short-run benchmark}. It captures the core mechanisms correctly, even if it abstracts from many real-world complications.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEM
+% ============================================
+\begin{frame}{Practice Problem}
+    \begin{practice}
+        \textbf{NZ Policy Scenario}
+
+        \vspace{0.2cm}
+        The New Zealand economy enters a mild recession: output falls, unemployment rises. The government responds by announcing a \textbf{new infrastructure spending programme} worth \$5 billion (roughly 1.5\% of GDP). The RBNZ decides to \textbf{hold the OCR constant}.
+
+        \vspace{0.3cm}
+        \textbf{Answer the following:}
+        \begin{enumerate}
+            \item Which curve shifts (IS or LM), and in which direction? Explain why.
+            \item Draw a clearly labelled IS-LM diagram showing the initial equilibrium $A$ and the new equilibrium $A'$.
+            \item What happens to equilibrium output $Y^*$ and the interest rate $i$?
+   %         \item Now suppose the RBNZ is worried that the fiscal expansion will cause inflation and decides to \textbf{raise the OCR}. How would your diagram change? What would happen to $Y^*$?
+        \end{enumerate}
+    \end{practice}
+\end{frame}
+
+ 
+% ============================================
+% CHAPTER SUMMARY
+% ============================================
+\begin{frame}{Chapter Summary}
+    \small
+    \textbf{Chapter 4 --- Financial Markets:}
+    \begin{itemize}
+        \item The RBNZ sets the OCR via open market operations; all short-term rates follow
+        \item At the \textbf{zero lower bound}, conventional monetary policy becomes ineffective --- NZ hit this in 2020
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Chapter 5 --- The IS-LM Model:}
+    \begin{itemize}
+        \item \textbf{IS curve}: downward sloping; higher $i$ $\Rightarrow$ lower $I$ $\Rightarrow$ lower $Y$; shifts with $G$, $T$ (and things that affect $C$ and $I$, such as confidence)
+        \item \textbf{LM curve}: horizontal at the central bank's chosen rate $\bar{i}$; shifts when the OCR changes
+        \item \textbf{Fiscal policy}: shifts IS; with flat LM, no crowding out
+        \item \textbf{Monetary policy}: shifts LM; moves economy along IS
+     %   \item \textbf{Policy mix}: can simultaneously adjust both curves (e.g.\ NZ 2023--24: fiscal tightening + OCR cuts)
+        \item Adjustment takes time
+    \end{itemize}
+
+  
+\end{frame}
+
+\end{document}

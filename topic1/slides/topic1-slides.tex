@@ -65,28 +65,21 @@
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{From \textsc{301}'s \IS\,–\,\textsc{lm} to \textsc{501}'s \IS\ curve}
-  \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
-      In \textsc{301} the \textsc{lm} curve pinned down the interest rate from money supply and demand.
-      \medskip
+ \begin{frame}{ECONS301: The IS Relation: Goods Market Equilibrium}
+    \small
+    \begin{importanteq}
+        \vspace{-0.1cm}
+        \[ Y = C(Y - T) + I(Y, r) + G \qquad \text{(IS relation)} \]
+        \vspace{-0.2cm}
+    \end{importanteq}
 
-      In \textsc{501} we drop \textsc{lm}. A modern central bank \key{sets the real interest rate} directly to hit an inflation target.
-      \medskip
-
-      So the demand side is just the \key{\IS\ curve}: output as a function of the real rate $\real$ the central bank chooses.
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \begin{cbpractice}[Why this matters]
-      No central bank targets the money supply today. The policy instrument \emph{is} the short rate. The \textsc{lm} curve is a historical detour; we spend the time on the transmission from $\real$ to spending.
-      \end{cbpractice}
-    \end{column}
-  \end{columns}
-\end{frame}
+   
+    
+    \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{Goods-market equilibrium and the multiplier}
-  Output equals planned expenditure (closed economy):
+  Output equals planned Aggregate Demand (closed economy):
   \[
      y \;=\; \AD \;=\; \Cons + \Inv + \Gov .
   \]
@@ -94,13 +87,24 @@
   \[
      \Cons = c_0 + \MPC(1-t)\,y, \qquad \Inv = b_0 - a\,\real .
   \]
+
   Solving for equilibrium output:
+   \[
+    y = c_0 + \MPC(1-t)\,y + \Inv = b_0 - a\,\real +G
+  \]
+
+     \[
+     y \;=\; \underbrace{\frac{1}{\,1-\MPC(1-t)\,}}_{\textstyle k \;=\; \text{multiplier}}\;\bigl(c_0+b_O+G - a\,\real\bigr).
+  \]
+\end{frame}
+
+  \begin{frame}{Goods-market equilibrium and the multiplier}
   \[
      y \;=\; \underbrace{\frac{1}{\,1-\MPC(1-t)\,}}_{\textstyle k \;=\; \text{multiplier}}\;\bigl(A_0 - a\,\real\bigr).
   \]
   \begin{itemize}
     \item A \$1 rise in autonomous demand raises output by \key{$k>1$} — induced consumption compounds.
-    \item Leakages (saving, taxes) shrink $k$; this is all the \textsc{lm}-free \IS\ needs.
+    \item Leakages (saving, taxes) shrink $k$;
   \end{itemize}
 \end{frame}
 
@@ -119,84 +123,40 @@
         \item \key{Shifts} right with any rise in autonomous demand $A_0$ (fiscal, confidence, world demand).
       \end{itemize}
     \end{column}
-    \begin{column}{0.42\textwidth}
-      \begin{bridge301}[Application: paradox of thrift]
-      A wave of \emph{desired} saving lowers $c_0$: the \IS\ shifts left, output falls, and — with investment unchanged — realised saving does \emph{not} rise. Virtue in one household, recession in aggregate.
-      \end{bridge301}
-    \end{column}
+   
+ 
+    
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The demand side in the data: New Zealand}
-  \begin{columns}[T]
-    \begin{column}{0.64\textwidth}
-      \centering
-      \includegraphics[width=\linewidth]{fig_s1_ad_components.pdf}
-    \end{column}
-    \begin{column}{0.34\textwidth}
-      \textbf{Read the model off the data:}
-      \begin{itemize}
-        \item \key{Consumption} is the largest and smoothest component.
-        \item \key{Net exports} turn structurally negative after the mid-2010s.
-        \item The \key{2020} dip is visible in every series at once — an aggregate-demand shock.
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
+
 
 % ---------------------------------------------------------------
-\begin{frame}{Why policymakers watch investment}
-  \begin{columns}[T]
-    \begin{column}{0.58\textwidth}
-      \centering
-      \includegraphics[width=\linewidth]{fig_s1_investment_vol.pdf}
-    \end{column}
-    \begin{column}{0.40\textwidth}
-      Investment growth is \key{more than twice as volatile} as consumption, yet it is a far smaller share of output.
-      \medskip
 
-      \begin{cbpractice}
-      Investment swings drive the business cycle and respond strongly to the real rate $\real$. That is exactly the margin monetary policy leans on — and why Section 2 asks what really moves $\Inv$ (and $\Cons$).
-      \end{cbpractice}
-    \end{column}
-  \end{columns}
-\end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{What shifts the \IS\ curve}
   Anything that changes autonomous demand $A_0$ or the rate-sensitivity $a$:
   \begin{itemize}
     \item \key{Fiscal policy}: $\Gov$, taxes $t$ $\Rightarrow$ direct shift via $A_0$ and $k$.
-    \item \key{Expectations}: future income and profits move $c_0$ and $b_0$ today \hfill {\color{wkwarn}(Section 2)}.
+    \item \key{Expectations}: future income and profits move $c_0$ and $b_0$ today \hfill {\color{wkwarn}(501 addition)}.
     \item \key{World demand / exchange rate}: open-economy demand (later topic).
     \item \key{Financial conditions}: the spread between the policy rate and the rate firms and households actually face (later topic).
   \end{itemize}
   \vspace{0.4em}
-  \begin{bridge301}[The crack we widen next]
-  Here $\Cons$ and $\Inv$ depend only on \emph{current} income and the \emph{current} rate. But spending is forward-looking: households smooth, firms weigh irreversible bets. That is Section 2.
-  \end{bridge301}
+
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{Section 1 — summary}
-  \begin{itemize}
-    \item The demand side reduces to the \key{\IS\ curve}, $y=k(A_0-a\real)$: output falls as the real rate the central bank sets rises.
-    \item The \key{multiplier} $k$ amplifies autonomous demand; leakages shrink it.
-    \item NZ data: \key{consumption dominates}, \key{investment is volatile} — the cyclical action and the policy lever.
-    \item \key{Next}: the static $\Cons=c_0+\MPC y$ and $\Inv=b_0-a\real$ are placeholders. We replace them with \key{forward-looking behaviour}.
-  \end{itemize}
-  \vfill
-  {\footnotesize\color{wkgrey}Reference: Carlin \& Soskice, \textit{Macroeconomics}, ch.~1. Recap of Blanchard chs~3, 5--6 (\textsc{econs301}).}
-\end{frame}
 
 % ===============================================================
 % ===  SECTION 2  ===============================================
 % ===============================================================
 \section{Forward-looking behaviour}
-\sectionintro{2}{Spending is a \key{forward-looking} decision. We rebuild $C$ and $I$ from choices \textendash\ and test them against data.}
 
-\begin{frame}{The crack we are widening}
+[Claude something here about Keynesian consumption function (current income) vs Friedman (and Modigliani and Brumberg) Permanant income hypothesis ]
+
+\begin{frame}{Bringing expectations into the model}
   In Section 1, demand was mechanical:
   \[
      \Cons = c_0 + \MPC\,y \quad(\text{only \emph{current} income}), \qquad
@@ -206,14 +166,13 @@
     \begin{column}{0.5\textwidth}
     But households and firms look \key{ahead}:
     \begin{itemize}
-      \item A household saves for a known future expense before it arrives.
-      \item A firm delays an irreversible project when the future is uncertain.
+      \item THE PIH says: life time income matters.
+      \item A firm makes an investment decision on the net present value of a project over its life time.
     \end{itemize}
     \end{column}
     \begin{column}{0.5\textwidth}
-    \begin{cbpractice}[Why a central bank cares]
-    Policy works through \emph{expected} future income and rates. If you misjudge how forward-looking spending is, you misjudge the \key{multiplier} and the \key{transmission} of your own policy.
-    \end{cbpractice}
+   
+$$NPV^E = Profit_t^E + \frac{Profit_{t+1}^E}{1+r} + \frac{Profit_{t+2}^E}{(1+r)^2} +... = \sum_{i=0}^{T} \frac{1}{(1+r)^i} Profit_{t+i}^E $$ 
     \end{column}
   \end{columns}
 \end{frame}
@@ -225,18 +184,20 @@
      \max\;\; \E_t \sum_{s=0}^{\infty} \beta^{s}\, u(c_{t+s}),
      \qquad 0<\beta<1,
   \]
-  subject to the flow budget constraint (assets $a$, return $\real$, labour income $y$):
+  subject to its life time budget constraint (assets $a$, return $\real$, labour income $y$):
   \[
-     a_{t+s+1} = (1+\real)\,\bigl(a_{t+s} + y_{t+s} - c_{t+s}\bigr).
+     \psi_t^E = (1+\real)\,\bigl(a_{t+s} + + \sum_{i=0}^{\infty} \frac{1}{(1+\real)^i} y_{t+s} ).
   \]
-  \begin{bridge301}[What is new]
-  In \textsc{301}, $\Cons$ was a function of today's income. Here it is the solution to an \emph{optimisation over the future}. The first-order condition is where the economics lives.
-  \end{bridge301}
+
+  The assumption that individuals "live forever" is (perhaps) justified by a bequest motive.
+
+   
+
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{The Euler equation}
-  Shifting one unit of consumption from $t$ to $t{+}1$ must not raise utility at the optimum:
+  The solution implies:
   \[
      \boxed{\; u'(c_t) \;=\; \beta\,(1+\real)\;\E_t\,u'(c_{t+1}) \;}
   \]
@@ -245,7 +206,10 @@
     \item It links consumption \emph{growth} to the return $\real$ and impatience $\beta$ \textendash\ not to current income.
   \end{itemize}
   \vspace{0.3em}
-  \textbf{Hall (1978):} with quadratic utility (so $u'$ is linear) and $\beta(1+\real)=1$,
+  \textbf{ If we assume log utility, \[u(c) = log(c)\text{, then marginal utility u'(c) is }  1/c  \]
+  Therefore:
+  \[ 1/(c_t) \;=\; \beta\,(1+\real)\;\E_t\,1/(c_{t+1}) \]
+  If $$\beta = 1+\real$$:
   \[
      \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
   \]

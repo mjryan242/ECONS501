@@ -1,0 +1,939 @@
+% ECONS301: Macroeconomics
+% Chapter 1: A Tour of the World
+% Based on Blanchard's Macroeconomics (8th edition)
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% Load custom template (from parent directory)
+\usepackage{../econs301-template}
+
+% Graphics path for R-generated figures
+\graphicspath{{./figures/}}
+
+% ============================================
+% DOCUMENT INFO
+% ============================================
+\title{A Tour of the World}
+\subtitle{Chapter 1}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\chaptertitle{Chapter 1}{A Tour of the World}
+
+% ============================================
+% LEARNING OBJECTIVES
+% ============================================
+\begin{frame}{Learning Objectives}
+    By the end of this chapter, you should be able to:
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Identify the key macroeconomic variables and their significance
+        \item Describe the current state of major world economies
+        \item Understand the interconnections between economies
+        \item Recognize the major macroeconomic challenges facing policymakers
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% WHAT IS MACROECONOMICS?
+% ============================================
+\begin{frame}{What is Macroeconomics?}
+    \begin{keyconcept}
+        \textbf{Macroeconomics} is the study of aggregate economic activity---the economy as a whole.
+    \end{keyconcept}
+
+    \vspace{0.5cm}
+    Key questions macroeconomists ask:
+    \begin{itemize}
+        \item Why do some countries grow rapidly while others stagnate?
+        \item What causes recessions and how can they be prevented?
+        \item Why does unemployment persist?
+        \item What determines inflation?
+        \item How do government policies affect economic outcomes?
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% THE THREE KEY VARIABLES
+% ============================================
+\begin{frame}{The Three Key Macroeconomic Variables}
+    \begin{columns}[T]
+        \begin{column}{0.33\textwidth}
+            \textcolor{secondary}{\textbf{1. Output}}
+            \vspace{0.2cm}
+
+            GDP measures total production
+
+            \vspace{0.3cm}
+            \textit{Key indicator:}\\
+            GDP growth rate
+        \end{column}
+
+        \begin{column}{0.33\textwidth}
+            \textcolor{secondary}{\textbf{2. Unemployment}}
+            \vspace{0.2cm}
+
+            Proportion of workers without jobs
+
+            \vspace{0.3cm}
+            \textit{Key indicator:}\\
+            Unemployment rate
+        \end{column}
+
+        \begin{column}{0.33\textwidth}
+            \textcolor{secondary}{\textbf{3. Inflation}}
+            \vspace{0.2cm}
+
+            Rate of price increase
+
+            \vspace{0.3cm}
+            \textit{Key indicator:}\\
+            Inflation rate
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+% ============================================
+% OUTPUT AND GDP
+% ============================================
+\begin{frame}{Output: Gross Domestic Product (GDP)}
+    \small
+    \begin{econdef}
+        \vspace{-0.1cm}
+        \textbf{GDP} ($Y$) is the total value of all final goods and services produced in the market sector of the economy.
+        \vspace{-0.1cm}
+    \end{econdef}
+
+    \vspace{0.1cm}
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ Y = C + I + G + X - M + \Delta S \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \textbf{Important distinctions:}
+    \begin{itemize}
+        \item \textcolor{secondary}{Nominal GDP}: measured at current prices
+        \item \textcolor{secondary}{Real GDP}: adjusted for inflation (constant prices)
+        \item \textcolor{secondary}{GDP per capita}: GDP divided by population
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% THREE APPROACHES TO GDP
+% ============================================
+\begin{frame}{Three Ways to Measure GDP}
+    \small
+    \begin{keyconcept}
+        GDP can be measured in three equivalent ways---each gives the same answer.
+    \end{keyconcept}
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.32\textwidth}
+            \textcolor{secondary}{\textbf{Production}}
+
+            \vspace{0.1cm}
+            Sum of \textbf{value added} by all firms
+
+            \vspace{0.2cm}
+            \footnotesize
+            Value added = Revenue $-$ Cost of intermediate inputs
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \textcolor{accent}{\textbf{Expenditure}}
+
+            \vspace{0.1cm}
+            Sum of all \textbf{spending} on final goods
+
+            \vspace{0.2cm}
+            \footnotesize
+            $Y = C + I + G + X - M + \Delta S$
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \textcolor{success}{\textbf{Income}}
+
+            \vspace{0.1cm}
+            Sum of all \textbf{incomes} earned
+
+            \vspace{0.2cm}
+            \footnotesize
+            Wages + Profits + Rent + Interest
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{thinkaboutit}
+        Why must these three approaches give the same answer?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% GDP EXAMPLE: PRODUCTION APPROACH
+% ============================================
+\begin{frame}{Example: The Production Approach}
+    \small
+    \textbf{A simple economy: Wheat $\rightarrow$ Flour $\rightarrow$ Bread}
+
+    \vspace{0.2cm}
+    \begin{center}
+    \footnotesize
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Stage} & \textbf{Revenue} & \textbf{Intermediate} & \textbf{Wages} & \textbf{Profits} & \textbf{Value Added} \\
+        & & \textbf{Costs} & & & \\
+        \midrule
+        Farmer (wheat) & \$100 & \$0 & \$60 & \$40 & \$100 \\
+        Miller (flour) & \$150 & \$100 & \$30 & \$20 & \$50 \\
+        Baker (bread) & \$200 & \$150 & \$35 & \$15 & \$50 \\
+        \midrule
+        \textbf{Total} & & & \$125 & \$75 & \textcolor{secondary}{\textbf{\$200}} \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.2cm}
+    \begin{keyconcept}
+        GDP = \$200 (sum of value added), \textbf{not} \$450 (sum of revenues).\\
+        We avoid double-counting intermediate goods.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% GDP EXAMPLE: EXPENDITURE APPROACH
+% ============================================
+\begin{frame}{Example: The Expenditure Approach}
+    \small
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ Y = C + I + G + X - M + \Delta S \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \begin{tabular}{ll}
+        $C$ & \textbf{Consumption}: Household spending on goods and services \\
+        $I$ & \textbf{Investment}: Business spending on capital + residential construction \\
+        $G$ & \textbf{Government}: Government purchases (not transfers) \\
+        $X - M$ & \textbf{Net Exports}: Exports minus Imports \\
+        $\Delta S$ & \textbf{Change in Stocks}: Change in business inventories \\
+    \end{tabular}
+
+    \vspace{0.3cm}
+    \textbf{Bread example}: Who buys the \$200 of bread?
+    \begin{itemize}
+        \item $C = \$100$ (households), \quad $I = 0$, \quad $G = \$20$ (govt), \quad $X = \$80$ (exports)
+        \item GDP $= 100 + 0 + 20 + 80 = \$200$ \checkmark
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% GDP EXAMPLE: INCOME APPROACH
+% ============================================
+\begin{frame}{Example: The Income Approach}
+    \small
+    \textbf{All spending becomes someone's income.}
+
+    \vspace{0.2cm}
+    \begin{center}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Stage} & \textbf{Wages} & \textbf{Profits} \\
+        \midrule
+        Farmer & \$60 & \$40 \\
+        Miller & \$30 & \$20 \\
+        Baker & \$35 & \$15 \\
+        \midrule
+        \textbf{Total} & \textcolor{secondary}{\$125} & \textcolor{accent}{\$75} \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.1cm}
+    \textbf{Total Income} = Wages + Profits = \$125 + \$75 = \textcolor{secondary}{\textbf{\$200}} \checkmark
+\end{frame}
+
+% ============================================
+% NOMINAL VS REAL GDP
+% ============================================
+\begin{frame}{Nominal vs Real GDP: Why It Matters}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Nominal GDP}}
+
+            \vspace{0.1cm}
+            Value of output at \textit{current} prices
+
+            \vspace{0.2cm}
+            $\text{Nominal GDP}_t = \sum P_t \times Q_t$
+
+            \vspace{0.2cm}
+            \textit{Problem}: Rises when prices rise, even if output unchanged
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Real GDP}}
+
+            \vspace{0.1cm}
+            Value of output at \textit{constant} (base year) prices
+
+            \vspace{0.2cm}
+            $\text{Real GDP}_t = \sum P_{\text{base}} \times Q_t$
+
+            \vspace{0.2cm}
+            \textit{Solution}: Isolates changes in quantities
+        \end{column}
+    \end{columns}
+
+    \vspace{0.4cm}
+    \begin{discussion}
+        Is nominal or real GDP a better measure of economic well-being? What are the limitations of using either as a welfare measure?
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% WORKED EXAMPLE: NOMINAL VS REAL GDP
+% ============================================
+\begin{frame}{Worked Example: Calculating Real and Nominal GDP}
+    \small
+    \textbf{An economy produces only coffee and milk. Base year = 2023.}
+
+    \vspace{0.2cm}
+    \begin{center}
+    \begin{tabular}{l|cc|cc}
+        \toprule
+        & \multicolumn{2}{c|}{\textbf{2023 (Base Year)}} & \multicolumn{2}{c}{\textbf{2024}} \\
+        \textbf{Good} & Price & Quantity & Price & Quantity \\
+        \midrule
+        Coffee (kg) & \$20 & 100 & \$25 & 110 \\
+        Milk (L) & \$2 & 500 & \$3 & 480 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.2cm}
+    \textbf{Calculate for 2024:}
+    \begin{itemize}
+        \item Nominal GDP$_{2024}$ = ?
+        \item Real GDP$_{2024}$ (in 2023 prices) = ?
+        \item Real GDP growth = ?
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% WORKED EXAMPLE: SOLUTION
+% ============================================
+\begin{frame}{Worked Example: Solution}
+    \small
+    \textbf{Step 1 --- Nominal GDP 2024} (2024 prices $\times$ 2024 quantities):
+    \[
+    \text{Nominal GDP}_{2024} = (\$25 \times 110) + (\$3 \times 480) = \$2750 + \$1440 = \textcolor{secondary}{\$4{,}190}
+    \]
+
+    \pause
+    \textbf{Step 2 --- Real GDP 2024} (2023 prices $\times$ 2024 quantities):
+    \[
+    \text{Real GDP}_{2024} = (\$20 \times 110) + (\$2 \times 480) = \$2200 + \$960 = \textcolor{secondary}{\$3{,}160}
+    \]
+
+    \pause
+    \textbf{Step 3 --- Real GDP 2023} (base year, for comparison):
+    \[
+    \text{Real GDP}_{2023} = (\$20 \times 100) + (\$2 \times 500) = \$2000 + \$1000 = \$3{,}000
+    \]
+
+    \pause
+    \textbf{Step 4 --- Real GDP Growth:}
+    \[
+    g = \frac{3160 - 3000}{3000} \times 100\% = \textcolor{secondary}{5.3\%}
+    \]
+\end{frame}
+
+% ============================================
+% UNEMPLOYMENT
+% ============================================
+\begin{frame}{The Unemployment Rate}
+    \small
+    \begin{econdef}
+        The \textbf{unemployment rate} is the ratio of unemployed workers to the total labor force.
+    \end{econdef}
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ \unemp = \frac{\text{Number of Unemployed}}{\text{Labor Force}} \times 100\% \]
+        \vspace{-0.2cm}
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \textbf{Key concepts:}
+    \begin{itemize}
+        \item \textcolor{secondary}{Labor force}: employed + unemployed (actively seeking work)
+        \item \textcolor{secondary}{Not in labor force}: students, retirees, discouraged workers
+        \item \textcolor{secondary}{Participation rate}: labor force / working-age population
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% WHY UNEMPLOYMENT MATTERS
+% ============================================
+\begin{frame}{Why Does Unemployment Matter?}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Economic costs:}}
+            \begin{itemize}
+                \item Lost output and production
+                \item Reduced tax revenue
+                \item Increased welfare spending
+                \item Human capital depreciation
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Social costs:}}
+            \begin{itemize}
+                \item Psychological distress
+                \item Health problems
+                \item Social exclusion
+                \item Intergenerational effects
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.5cm}
+    \begin{discussion}
+        Are discouraged workers---those who have stopped looking for work---counted in the official unemployment rate? Should they be? How would including them change our picture of the labour market?
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% INFLATION
+% ============================================
+\begin{frame}{The Inflation Rate}
+    \small
+    \begin{econdef}
+        The \textbf{inflation rate} is the rate at which the general price level rises over time.
+    \end{econdef}
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ \infl_t = \frac{\pricelvl_t - \pricelvl_{t-1}}{\pricelvl_{t-1}} \times 100\% \]
+        \vspace{-0.2cm}
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \textbf{Related concepts:}
+    \begin{itemize}
+        \item \textcolor{secondary}{Deflation}: negative inflation (falling prices)
+        \item \textcolor{secondary}{Disinflation}: declining rate of inflation
+        \item \textcolor{secondary}{Hyperinflation}: extremely high inflation ($>$50\%/month)
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% COSTS OF INFLATION
+% ============================================
+\begin{frame}{Why Does Inflation Matter?}
+    \textbf{Costs of high inflation:}
+    \begin{itemize}
+        \item \textcolor{secondary}{Shoe-leather costs}: time and effort avoiding holding money
+        \item \textcolor{secondary}{Menu costs}: cost of changing prices
+        \item \textcolor{secondary}{Uncertainty}: harder to plan and make decisions
+        \item \textcolor{secondary}{Redistribution}: from creditors to debtors
+        \item \textcolor{secondary}{Tax distortions}: bracket creep, capital gains taxation
+    \end{itemize}
+
+    \vspace{0.5cm}
+    \begin{thinkaboutit}
+        Why do central banks typically target 2\% inflation rather than 0\%?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% INFLATION: INTERNATIONAL COMPARISON
+% ============================================
+\begin{frame}{Inflation: International Comparison}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth, height=0.74\textheight, keepaspectratio]{fig_inflation.pdf}
+    \end{center}
+\end{frame}
+
+% ============================================
+% UNEMPLOYMENT: INTERNATIONAL COMPARISON
+% ============================================
+\begin{frame}{Unemployment: International Comparison}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth, height=0.74\textheight, keepaspectratio]{fig_unemployment.pdf}
+    \end{center}
+\end{frame}
+
+% ============================================
+% MEASURING INFLATION AND UNEMPLOYMENT
+% ============================================
+\begin{frame}{How Are These Variables Measured?}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Inflation Rate}}
+
+            \vspace{0.15cm}
+            Measured using the \textbf{Consumer Price Index (CPI)}:
+            \begin{itemize}
+                \item Stats NZ tracks prices of a ``basket'' of goods/services
+                \item Basket reflects typical household spending
+            \end{itemize}
+
+            \vspace{0.15cm}
+            \textit{Annual inflation} = \% change in CPI from same quarter last year
+
+            \vspace{0.1cm}
+            \textcolor{mutedtext}{\footnotesize Source: Stats NZ, quarterly}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Unemployment Rate}}
+
+            \vspace{0.15cm}
+            Measured using the \textbf{Household Labour Force Survey (HLFS)}:
+            \begin{itemize}
+                \item Stats NZ surveys $\approx$15,000 households quarterly
+                \item ``Unemployed'' = not working but actively seeking
+            \end{itemize}
+
+            \vspace{0.15cm}
+            $u = \frac{\text{Unemployed}}{\text{Labour Force}} \times 100\%$
+
+            \vspace{0.1cm}
+            \textcolor{mutedtext}{\footnotesize Source: Stats NZ HLFS, quarterly}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% MONETARY AND FISCAL POLICY: DEFINITIONS
+% ============================================
+\begin{frame}{Macroeconomic Policy: Key Definitions}
+    \small
+    \begin{definition}
+        \textbf{Monetary policy} refers to decisions by the central bank (in NZ, the Reserve Bank of New Zealand) about the level of interest rates, with the goal of maintaining price stability.
+    \end{definition}
+
+    \vspace{0.3cm}
+    \begin{definition}
+        \textbf{Fiscal policy} refers to decisions by the government about taxation, transfers and government spending, which affect aggregate demand and the government's budget balance.
+    \end{definition}
+\end{frame}
+
+% ============================================
+% POLICY RATES: INTERNATIONAL COMPARISON
+% ============================================
+\begin{frame}{Policy Interest Rates: International Comparison}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth, height=0.70\textheight, keepaspectratio]{fig_policy_rates.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize\textcolor{mutedtext}{* The OCR is NZ's official policy rate; the 3-month interbank rate shown here mirrors it closely.}
+\end{frame}
+
+% ============================================
+% GOVERNMENT DEBT: INTERNATIONAL COMPARISON
+% ============================================
+\begin{frame}{Government Debt: International Comparison}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth, height=0.70\textheight, keepaspectratio]{fig_govt_debt.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize\textcolor{mutedtext}{Gross general government debt (\% of GDP). IMF World Economic Outlook; dashed line indicates forecast period.}
+\end{frame}
+
+% ============================================
+% OKUN'S LAW PREVIEW
+% ============================================
+\begin{frame}{Connecting Output and Unemployment: Okun's Law}
+    \small
+    \begin{keyconcept}
+        \vspace{-0.1cm}
+        \textbf{Okun's Law}: Negative relationship between GDP growth and unemployment changes.
+        \vspace{-0.1cm}
+    \end{keyconcept}
+
+    \vspace{-0.2cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.58]
+        % Axes
+        \draw[axis] (-0.5,0) -- (6,0) node[right] {GDP Growth (\%)};
+        \draw[axis] (0,-2.5) -- (0,3) node[above] {$\Delta u$ (\%)};
+
+        % Grid lines (light)
+        \foreach \x in {1,2,3,4,5} {
+            \draw[lightgray, thin] (\x,-2.5) -- (\x,3);
+        }
+        \foreach \y in {-2,-1,1,2} {
+            \draw[lightgray, thin] (-0.5,\y) -- (6,\y);
+        }
+
+        % Okun's Law line
+        \draw[curve, thick] (0.5,2) -- (5.5,-1.5);
+
+        % Annotation
+        \node[align=center, font=\scriptsize] at (4.5,2) {Higher growth\\$\rightarrow$ lower $u$};
+    \end{tikzpicture}
+    \end{center}
+
+    \vspace{-0.3cm}
+    \footnotesize Rule of thumb: GDP growth above normal $\rightarrow$ unemployment falls
+\end{frame}
+
+% ============================================
+% NZ OKUN'S LAW: EMPIRICAL EVIDENCE
+% ============================================
+\begin{frame}{Okun's Law in New Zealand: Empirical Evidence}
+    \vspace{-0.4cm}
+    \begin{center}
+        \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{fig_nz_okuns_law.pdf}
+    \end{center}
+    \vspace{-0.2cm}
+    \scriptsize
+    \textcolor{mutedtext}{GDP growth = Q4 year-on-year real GDP growth (OECD); $\Delta u$ = change in Q4 unemployment rate.}
+\end{frame}
+
+% ============================================
+% PHILLIPS CURVE PREVIEW
+% ============================================
+\begin{frame}{Connecting Unemployment and Inflation: The Phillips Curve}
+    \small
+    \begin{keyconcept}
+        \vspace{-0.1cm}
+        \textbf{Phillips Curve}: There is a relationship between unemployment and inflation.
+        \vspace{-0.1cm}
+    \end{keyconcept}
+
+    \vspace{-0.2cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.58]
+        % Axes
+        \draw[axis] (-0.5,0) -- (6,0) node[right] {Unemployment (\%)};
+        \draw[axis] (0,-0.5) -- (0,4) node[above] {Inflation (\%)};
+
+        % Phillips Curve
+        \draw[curve, thick, domain=0.8:5.5, samples=50] plot (\x, {3/\x + 0.5});
+
+        % Natural rate
+        \draw[dashed, mutedtext] (2.5,0) -- (2.5,4);
+        \node[label, below, font=\scriptsize] at (2.5,0) {$u_n$};
+
+        % Annotation
+        \node[align=center, font=\scriptsize] at (4.5,3) {Trade-off?\\(Short vs.\ long run)};
+    \end{tikzpicture}
+    \end{center}
+
+    \vspace{-0.3cm}
+    \begin{discussion}
+        Can policymakers choose any combination of unemployment and inflation?
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% NZ PHILLIPS CURVE: EMPIRICAL EVIDENCE
+% ============================================
+\begin{frame}{The NZ Phillips Curve: Empirical Evidence}
+    \vspace{-0.4cm}
+    \begin{center}
+        \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{fig_nz_phillips.pdf}
+    \end{center}
+    \vspace{-0.2cm}
+    \scriptsize
+    \textcolor{mutedtext}{Inflation = Q4 year-on-year CPI change; Unemployment = Q4 HLFS rate.}
+\end{frame}
+
+% ============================================
+% NZ PHILLIPS CURVE: REGRESSION
+% ============================================
+\begin{frame}{The NZ Phillips Curve: Statistical Relationship}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth, height=0.74\textheight, keepaspectratio]{fig_nz_phillips_simple.pdf}
+    \end{center}
+\end{frame}
+
+% ============================================
+% CROSS-CORRELATIONS: LAGGED EFFECTS
+% ============================================
+\begin{frame}{Macroeconomic Variables: Lagged Relationships}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.90\textwidth, height=0.54\textheight, keepaspectratio]{fig_nz_correlations.pdf}
+    \end{center}
+    \vspace{-0.2cm}
+    \small
+    \begin{keyconcept}
+        \textbf{Key insight}: GDP growth affects unemployment and inflation \textit{with a lag}. Peak effects occur 2--4 quarters later.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% POTENTIAL OUTPUT AND OUTPUT GAP
+% ============================================
+\begin{frame}{Potential Output and the Output Gap}
+    \small
+    \vspace{-0.3cm}
+    \begin{definition}
+        \textbf{Potential output} ($\bar{Y}$) is the level of GDP the economy can sustain without generating inflationary pressure.
+    \end{definition}
+
+    \vspace{-0.1cm}
+    \begin{definition}
+        The \textbf{output gap}: $\text{Output Gap} = \frac{Y - \bar{Y}}{\bar{Y}} \times 100\%$
+    \end{definition}
+
+    \vspace{-0.1cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Positive gap} ($Y > \bar{Y}$):
+            \begin{itemize}
+                \item Economy ``overheating''
+                \item Upward pressure on inflation
+                \item Tight labour markets
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Negative gap} ($Y < \bar{Y}$):
+            \begin{itemize}
+                \item Economic slack
+                \item Downward pressure on inflation
+                \item Higher unemployment
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Potential Output}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.92\textwidth, height=0.74\textheight, keepaspectratio]{fig_nz_potential_output.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{New Zealand's Output Gap: 1987--2025}
+    \vspace{-0.5cm}
+    \begin{center}
+        \includegraphics[width=0.92\textwidth, height=0.74\textheight, keepaspectratio]{fig_nz_output_gap.pdf}
+    \end{center}
+\end{frame}
+
+% ============================================
+% TOUR: THE UNITED STATES
+% ============================================
+\begin{frame}{A Tour of the World: The United States}
+    \small
+    \textbf{The world's largest economy... or is it?}
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Key features:}
+            \begin{itemize}
+                \item GDP $\approx$ \$29 trillion (PPP, 2024)
+                \item Population $\approx$ 340 million
+                \item Reserve currency status
+                \item Deep financial markets
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textbf{Recent challenges:}
+            \begin{itemize}
+                \item Post-pandemic recovery
+                \item Inflation surge (2021-2023)
+                \item Rising government debt
+                \item Inequality concerns
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{realworld}
+        The Fed raised rates aggressively in 2022-2023 to combat inflation. What were the trade-offs?
+    \end{realworld}
+\end{frame}
+
+% ============================================
+% US VS CHINA: ECONOMIC SIZE
+% ============================================
+\begin{frame}{The Rise of China: Total Economic Size}
+    \vspace{-0.4cm}
+    \begin{center}
+        \includegraphics[width=0.92\textwidth, height=0.52\textheight, keepaspectratio]{fig_us_china_gdp_ppp.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \small
+    \begin{keyconcept}
+        In PPP terms, China overtook the US in 2014 and is now the world's largest economy. But does economic size tell the whole story?
+    \end{keyconcept}
+\end{frame}
+
+\begin{frame}{The Rise of China: Living Standards}
+    \vspace{-0.4cm}
+    \begin{center}
+        \includegraphics[width=0.92\textwidth, height=0.52\textheight, keepaspectratio]{fig_us_china_gdp_pc_ppp.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \small
+    \begin{thinkaboutit}
+        Despite having the larger economy, China's GDP per capita is only 1/3 of the US. What does this tell us about comparing countries using GDP vs GDP per capita?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% TOUR: THE EURO AREA
+% ============================================
+\begin{frame}{A Tour of the World: The Euro Area}
+    \small
+    \textbf{20 countries, one currency}
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Key features:}
+            \begin{itemize}
+                \item Combined GDP $\approx$ \$23 trillion (PPP, 2024)
+                \item Population $\approx$ 351 million
+                \item Common monetary policy (ECB)
+                \item No common fiscal policy
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textbf{Structural challenges:}
+            \begin{itemize}
+                \item Divergent economies
+                \item Sovereign debt issues
+                \item Aging population
+                \item Low productivity growth
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{thinkaboutit}
+        What are the pros and cons of a common currency without common fiscal policy?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% TOUR: CHINA
+% ============================================
+\begin{frame}{A Tour of the World: China}
+    \small
+    \textbf{The world's largest economy (in PPP terms)}
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Remarkable growth story:}
+            \begin{itemize}
+                \item GDP $\approx$ \$38 trillion (PPP, 2024)
+                \item Population $\approx$ 1.4 billion
+                \item Average growth $>$ 9\% (1980-2020)
+                \item Lifted millions out of poverty
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textbf{Current challenges:}
+            \begin{itemize}
+                \item Slowing growth
+                \item Property market crisis
+                \item Aging population
+                \item Trade tensions
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{discussion}
+        Can China maintain high growth as it gets richer? What is the ``middle-income trap''?
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% THE THREE RUNS: WHAT DETERMINES OUTPUT?
+% ============================================
+\begin{frame}{What Determines Output?}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.32\textwidth}
+            \centering
+            \textcolor{secondary}{\textbf{\large Short Run}}
+            \vspace{0.3cm}
+
+            Changes in \textbf{demand} determine changes in output
+
+            \vspace{0.3cm}
+            \small
+            \textit{Firms adjust production to meet demand; prices are sticky}
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \centering
+            \textcolor{accent}{\textbf{\large Medium Run}}
+            \vspace{0.3cm}
+
+            The \textbf{output gap} is zero; output depends on \textbf{supply factors}
+
+            \vspace{0.3cm}
+            \small
+            \textit{Capital stock, labour force, and technology}
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \centering
+            \textcolor{success}{\textbf{\large Long Run}}
+            \vspace{0.3cm}
+
+            Output determined by \textbf{population} and \textbf{productivity} growth
+
+            \vspace{0.3cm}
+            \small
+            \textit{Capital accumulation and technology drive growth}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% SUMMARY
+% ============================================
+\begin{frame}{Chapter Summary}
+    \begin{itemize}
+        \item \textbf{Three key variables}: output (GDP), unemployment, and inflation
+        \item \textbf{Interconnections}: Okun's Law links output and unemployment; the Phillips Curve links unemployment and inflation
+        \item \textbf{Global economy}: Major economies (US, Euro Area, China) face distinct challenges but are increasingly interconnected
+        \item \textbf{Policy tools}: Monetary policy (central bank) and fiscal policy (government) are used to stabilize the economy
+        \item \textbf{Course ahead}: We'll study the short run, medium run, and long run to build a complete macroeconomic framework
+    \end{itemize}
+\end{frame}
+
+\end{document}
