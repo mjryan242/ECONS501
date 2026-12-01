@@ -17,6 +17,17 @@
 \usepackage{booktabs}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+
+% Placeholder for charts whose source data (Figures/data/ch17/*.csv) is missing.
+% See the "Build notes" slide. Remove each use once the data is restored.
+\newcommand{\needsdata}[1]{%
+  \begin{center}\vspace{1.5em}%
+    \setlength{\fboxsep}{10pt}%
+    \fcolorbox{accent}{lightgray}{\parbox{0.78\textwidth}{\centering
+      \textcolor{accent}{\textbf{[ FIGURE DATA MISSING ]}}\\[0.4em]
+      \normalsize Restore \texttt{\detokenize{Figures/data/ch17/#1}}, then put
+      back the original \texttt{tikzpicture} plot.}}%
+  \vspace{1.5em}\end{center}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, calc, shapes, decorations.pathreplacing}
 
@@ -174,6 +185,26 @@
 \chaptertitle{Chapter 17}{Openness in Goods and Financial Markets}
 
 % ---------------------------------------------------------------------------
+% BUILD NOTE added during the ECONS301 repo migration — delete once resolved.
+\begin{frame}{\textcolor{accent}{$\triangle$\ Build notes --- this deck needs attention}}
+  \small
+  This deck did not compile from its original sources; it now builds, but with
+  outstanding items:
+  \begin{itemize}
+    \item \textbf{Missing data.} Five charts need their CSV tables restored to
+      \texttt{Figures/data/ch17/}: \texttt{fig172.csv}, \texttt{nz\_trade.csv},
+      \texttt{fig173.csv}, \texttt{nzd\_usd.csv}, \texttt{nz\_ca.csv}. They show
+      as red placeholders until then.
+    \item \textbf{Figure paths fixed.} Images pointed at a non-existent
+      \texttt{../Figures/Lecture17/} folder; they now read from this topic
+      folder, and the two photo scans were restored.
+    \item \textbf{Engine.} Originally built with XeLaTeX; now compiles with
+      pdfLaTeX like the other decks.
+  \end{itemize}
+  \textit{Remove this slide (and the placeholders) once the data is restored.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
 \begin{frame}{Chapter 17 Outline}
   \tableofcontents
 \end{frame}
@@ -229,24 +260,7 @@
 % ---------------------------------------------------------------------------
 \begin{frame}{US Exports and Imports as Ratios of GDP since 1960}
   \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      ch17style,
-      xmin=1960, xmax=2026,
-      ymin=0,    ymax=18,
-      ylabel={Percent of GDP},
-      xtick={1960,1970,1980,1990,2000,2010,2020},
-      xticklabels={1960,1970,1980,1990,2000,2010,2020},
-      legend entries={Exports/GDP, Imports/GDP},
-    ]
-      \addplot[primary, thick]
-        table[col sep=comma, x=year, y=X_GDP]
-        {../Figures/data/ch17/fig172.csv};
-      \addplot[secondary, thick, dashed]
-        table[col sep=comma, x=year, y=M_GDP]
-        {../Figures/data/ch17/fig172.csv};
-    \end{axis}
-  \end{tikzpicture}
+  \needsdata{fig172.csv}
   \end{center}
   \footnotesize Since 1960, exports and imports have more than tripled in relation to GDP.
   The United States has become a much more open economy.
@@ -256,24 +270,7 @@
 % ---------------------------------------------------------------------------
 \begin{frame}{New Zealand: Exports and Imports as Ratios of GDP}
   \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      ch17style,
-      xmin=1970, xmax=2025,
-      ymin=15,   ymax=42,
-      ylabel={Percent of GDP},
-      xtick={1970,1980,1990,2000,2010,2020},
-      xticklabels={1970,1980,1990,2000,2010,2020},
-      legend entries={Exports/GDP, Imports/GDP},
-    ]
-      \addplot[primary, thick]
-        table[col sep=comma, x=year, y=X_GDP]
-        {../Figures/data/ch17/nz_trade.csv};
-      \addplot[secondary, thick, dashed]
-        table[col sep=comma, x=year, y=M_GDP]
-        {../Figures/data/ch17/nz_trade.csv};
-    \end{axis}
-  \end{tikzpicture}
+  \needsdata{nz_trade.csv}
   \end{center}
   \footnotesize \textit{Source:} World Bank (NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS).
 \end{frame}
@@ -305,7 +302,7 @@
 \begin{frame}{The Small Open Economy Myth}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]%
-      {../Figures/Lecture17/cc.jpg}
+      {cc.jpg}
   \end{center}
   \footnotesize \textit{Source:} Once were a trading nation, February 6, 2024. Michael Reddell's blog.
 \end{frame}
@@ -358,21 +355,7 @@
 % ---------------------------------------------------------------------------
 \begin{frame}{Nominal Exchange Rate: US Dollar and Pound since 1971}
   \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      ch17style,
-      xmin=1971, xmax=2026,
-      ymin=0.25, ymax=0.90,
-      ylabel={Dollar in Terms of Pounds (\pounds/\$)},
-      xtick={1975,1985,1995,2005,2015,2025},
-      xticklabels={1975,1985,1995,2005,2015,2025},
-    ]
-      \addplot[primary, thick]
-        table[col sep=comma, x=year, y=NOMINAL_ER]
-        {../Figures/data/ch17/fig173.csv};
-      \addplot[mutedtext, thin, dotted] coordinates {(1971,0.50)(2026,0.50)};
-    \end{axis}
-  \end{tikzpicture}
+  \needsdata{fig173.csv}
   \end{center}
   \footnotesize Although the US dollar has appreciated relative to the pound over the past
   four decades, this appreciation has come with large swings in the nominal exchange rate.
@@ -382,21 +365,7 @@
 % ---------------------------------------------------------------------------
 \begin{frame}{NZ Dollar vs US Dollar since 1971}
   \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      ch17style,
-      xmin=1971, xmax=2026,
-      ymin=0.30, ymax=1.30,
-      ylabel={USD per NZD},
-      xtick={1975,1985,1995,2005,2015,2025},
-      xticklabels={1975,1985,1995,2005,2015,2025},
-    ]
-      \addplot[primary, thick]
-        table[col sep=comma, x=year, y=NZDUSD]
-        {../Figures/data/ch17/nzd_usd.csv};
-      \addplot[mutedtext, thin, dotted] coordinates {(1971,1.00)(2026,1.00)};
-    \end{axis}
-  \end{tikzpicture}
+  \needsdata{nzd_usd.csv}
   \end{center}
   \footnotesize The NZD was worth more than 1 USD in the 1970s; it has depreciated
   substantially since then.
@@ -444,7 +413,7 @@
 \begin{frame}{The Construction of the Real Exchange Rate}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
-      {../Figures/Lecture17/fig17_4.jpg}
+      {fig17_4.jpg}
   \end{center}
 \end{frame}
 
@@ -478,7 +447,7 @@
 \begin{frame}[shrink=13]{Real and Nominal Exchange Rates: US/UK since 1971}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
-      {../Figures/Lecture17/fig17.5.jpg}
+      {fig17.5.jpg}
   \end{center}
   \footnotesize \textit{Source:} FRED (DEXUSUK, GDPDEF, GBRGDPDEFQISMEI).
 \end{frame}
@@ -543,7 +512,7 @@
 \begin{frame}[shrink=13]{NZ Real and Nominal Trade-Weighted Index}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
-      {../Figures/Lecture17/RBNZ_TWI.jpg}
+      {RBNZ_TWI.jpg}
   \end{center}
   \footnotesize \textit{Source:} Reserve Bank of New Zealand (RBNZ).
 \end{frame}
@@ -686,21 +655,7 @@
 % ---------------------------------------------------------------------------
 \begin{frame}[shrink=3]{New Zealand Current Account Balance (\% of GDP)}
   \begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      ch17style,
-      xmin=2000, xmax=2025,
-      ymin=-11,  ymax=2,
-      ylabel={Annual CA balance (\% of GDP)},
-      xtick={2000,2004,2008,2012,2016,2020,2024},
-      xticklabels={2000,2004,2008,2012,2016,2020,2024},
-    ]
-      \addplot[primary, thick]
-        table[col sep=comma, x=year, y=CA_GDP]
-        {../Figures/data/ch17/nz_ca.csv};
-      \addplot[mutedtext, thin, dotted] coordinates {(2000,0)(2025,0)};
-    \end{axis}
-  \end{tikzpicture}
+  \needsdata{nz_ca.csv}
   \end{center}
   \footnotesize New Zealand has run persistent current account deficits.
   \textit{Source:} World Bank (BN.CAB.XOKA.GD.ZS).
@@ -737,7 +692,7 @@
 \begin{frame}{Expected Returns: US vs UK Bonds}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
-      {../Figures/Lecture17/fig17.7.jpg}
+      {fig17.7.jpg}
   \end{center}
 \end{frame}
 
@@ -772,7 +727,7 @@
 \begin{frame}{}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]%
-      {../Figures/Lecture17/1000006554.jpg}
+      {1000006554.jpg}
   \end{center}
 \end{frame}
 
@@ -780,7 +735,7 @@
 \begin{frame}{}
   \begin{center}
     \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]%
-      {../Figures/Lecture17/1000006555.jpg}
+      {1000006555.jpg}
   \end{center}
 \end{frame}
 
