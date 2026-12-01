@@ -1,0 +1,899 @@
+% ==============================================================================
+% Lecture11_SavingCapital.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 11
+% Saving, Capital Accumulation, and Output
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Figures in this folder:
+%   Fig_11_2.jpg   -- Steady-state diagram (capital & output dynamics)
+%   Fig_11_3.jpg   -- Different saving rates and steady states
+%   Fig_11_4.jpg   -- Saving rate increase, no tech progress (level)
+%   Fig_11_5.jpg   -- Saving rate increase, with tech progress (log scale)
+%   Fig_11_6.jpg   -- Golden rule: consumption vs saving rate
+%   Fig_11_7a.jpg  -- Dynamic effect of saving increase on output level
+%   Fig_11_7b.jpg  -- Dynamic effect of saving increase on growth rate
+%   Fig_diffS.jpg  -- Dynamics of saving rate increase
+%   Fig 11.1 is reproduced with TikZ below
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture11_SavingCapital.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{\end{block}}
+
+% Figure command
+\newcommand{\fig}[2]{%
+  \begin{center}
+    \includegraphics[width=0.92\textwidth, height=0.62\textheight,
+                     keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\textcolor{mutedtext}{#2}}
+  \end{center}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Saving, Capital Accumulation, and Output}
+\subtitle{Chapter 11}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 11}{Saving, Capital Accumulation, and Output}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{11.1 Interactions between Output and Capital}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] The two key relations
+        \item[\textcolor{secondary}{\textbullet}] Capital accumulation equation
+        \item[\textcolor{secondary}{\textbullet}] The steady state
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{11.2 Alternative Saving Rates}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Higher saving $\Rightarrow$ higher steady-state output
+        \item[\textcolor{secondary}{\textbullet}] Saving has no long-run effect on \emph{growth}
+        \item[\textcolor{secondary}{\textbullet}] The golden rule
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{11.3 Getting a Sense of Magnitudes}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Cobb-Douglas simplification
+        \item[\textcolor{secondary}{\textbullet}] Dynamic adjustment paths
+        \item[\textcolor{secondary}{\textbullet}] Table 11.1
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{11.4 Physical versus Human Capital}}
+      \vspace{0.5em}
+      \begin{block}{Key question}
+        Would a higher saving rate increase GDP per person --- and
+        by how much, and for how long?
+      \end{block}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Saving, Capital Accumulation, and Output}
+
+  \begin{itemize}
+    \item Since 1970, the US saving ratio has averaged only \textbf{17\%},
+          compared to \textbf{23\%} in Germany and \textbf{29\%} in Japan.
+    \vspace{0.5em}
+    \item Would increasing the US (or NZ) saving rate increase
+          \textbf{GDP} and/or \textbf{GDP growth}?
+    \vspace{0.5em}
+    \item This chapter focuses on the effects of the saving rate on the
+          \textbf{level} and \textbf{growth rate} of output.
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{Interactions between Output and Capital}
+% ==============================================================================
+
+\sectionframe{11.1 Interactions between Output and Capital}{Two Relations that Determine the Evolution of Capital and Output}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Two Key Relations}
+
+  Output in the long run depends on two relations:
+
+  \vspace{0.5em}
+  \begin{enumerate}
+    \item The amount of \textbf{capital} determines the amount of
+          \textbf{output} being produced.
+    \vspace{0.4em}
+    \item The amount of \textbf{output} produced determines the amount
+          of \textbf{saving}, which in turn determines the amount of
+          \textbf{capital being accumulated} over time.
+  \end{enumerate}
+
+  \vspace{0.5em}
+  Together, these two relations determine the evolution of output and
+  capital over time.
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Figure 11.1: Capital, Output, and Saving/Investment}
+
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style = {draw=primary, fill=lightgray, thick,
+                    rounded corners=4pt, minimum width=3.2cm,
+                    minimum height=0.9cm, align=center,
+                    font=\small\bfseries\color{darktext}},
+      arr/.style = {-{Stealth[length=7pt]}, thick, color=secondary},
+      lbl/.style = {font=\footnotesize\color{mutedtext}, align=center}
+    ]
+    % Nodes
+    \node[box] (cap)  {Capital stock\\$K_t$};
+    \node[box, right=2.8cm of cap]  (out)  {Output\\$Y_t$};
+    \node[box, below=1.6cm of out]  (sav)  {Saving/Investment\\$sY_t$};
+    \node[box, below=1.6cm of cap]  (dK)   {Change in capital\\$K_{t+1}-K_t$};
+
+    % Arrows
+    \draw[arr, color=success]   (cap) -- node[above, lbl]{production} (out);
+    \draw[arr, color=secondary] (out) -- node[right, lbl]{$S=sY$} (sav);
+    \draw[arr, color=accent]    (sav) -- node[below, lbl]{$I=S$} (dK);
+    \draw[arr, color=primary]   (dK)  -- node[left,  lbl]{accumulation} (cap);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.3em}
+  {\footnotesize\textcolor{mutedtext}{Figure 11.1: The circular flow between capital, output, and saving/investment.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{From Chapter 10: Output and Capital per Worker}
+
+  Recall the aggregate production function from Chapter 10:
+  \[
+    Y_t = F(K_t,\, N)
+  \]
+
+  Constant returns to scale imply:
+  \[
+    \frac{Y_t}{N} = f\!\left(\frac{K_t}{N}\right)
+    \tag{11.1}
+  \]
+
+  \vspace{0.3em}
+  We assume:
+  \begin{itemize}
+    \item $N$ is \textbf{constant} (no population growth)
+    \item \textbf{No technological progress}, so $f$ does not change over time
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{block}{}
+    Higher capital per worker leads to higher output per worker ---
+    but with \textbf{decreasing returns} to capital.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Investment and Output}
+
+  Three assumptions about saving and investment:
+
+  \vspace{0.3em}
+  \begin{enumerate}
+    \item The economy is \textbf{closed}: $I = S + (T - G)$
+    \vspace{0.2em}
+    \item \textbf{Balanced budget}: $(T - G) = 0$, so $I = S$
+    \vspace{0.2em}
+    \item \textbf{Private saving} is proportional to income:
+          $S = sY_t$, where $s$ is the saving rate ($0 < s < 1$)
+  \end{enumerate}
+
+  \vspace{0.4em}
+  These imply:
+  \[
+    I_t = sY_t
+  \]
+
+  \begin{block}{}
+    Investment is proportional to output.  The higher (lower) output is,
+    the higher (lower) is saving and so the higher (lower) is investment.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=18]{Capital Accumulation}
+
+  The \textbf{capital accumulation equation}:
+  \[
+    K_{t+1} - K_t = I_t - \delta K_t
+  \]
+  Substituting $I_t = sY_t$ and dividing both sides by $N$:
+  \[
+    \frac{K_{t+1}}{N} - \frac{K_t}{N}
+      = s\,\frac{Y_t}{N} - \delta\,\frac{K_t}{N}
+      = s\,f\!\left(\frac{K_t}{N}\right) - \delta\,\frac{K_t}{N}
+    \tag{11.2}
+  \]
+
+  \vspace{0.3em}
+  \begin{block}{}
+    The \textbf{change in capital per worker} equals
+    \textbf{saving per worker} minus \textbf{depreciation per worker}.
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item $s\,f(K_t/N)$ --- saving/investment per worker
+    \item $\delta\,K_t/N$ --- depreciation per worker ($\delta$ = depreciation rate)
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{The Implications of Alternative Saving Rates}
+% ==============================================================================
+
+\sectionframe{11.2 The Implications of Alternative Saving Rates}{Steady State, Golden Rule, and the Role of Saving}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Combining the Two Relations}
+
+  Combining equations (11.1) and (11.2):
+
+  \[
+    \frac{K_{t+1}}{N} - \frac{K_t}{N}
+      = s\,f\!\left(\frac{K_t}{N}\right) - \delta\,\frac{K_t}{N}
+    \tag{11.3}
+  \]
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item If \textbf{investment per worker exceeds depreciation per worker}
+          $\Rightarrow$ capital per worker \textbf{increases}
+    \vspace{0.3em}
+    \item If \textbf{investment per worker is less than depreciation per worker}
+          $\Rightarrow$ capital per worker \textbf{decreases}
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{block}{}
+    This equation describes the dynamics of the capital stock over time.
+    The economy converges to a \textbf{steady state} where the two forces
+    are equal.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.2: Capital and Output Dynamics}
+
+  \fig{Fig_11_2.jpg}{%
+    Figure 11.2: When capital and output are low, investment exceeds
+    depreciation and capital increases.  When they are high, investment
+    is less than depreciation and capital decreases.
+    The economy converges to the steady state $K^*/N$.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-2.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=22]{The Steady State}
+
+  The \textbf{steady state} is the state in which output per worker
+  and capital per worker are no longer changing.
+
+  \vspace{0.4em}
+  Setting $K_{t+1}/N = K_t/N$ in equation (11.3):
+  \[
+    s\,f\!\left(\frac{K^*}{N}\right) = \delta\,\frac{K^*}{N}
+    \tag{11.4}
+  \]
+
+  \vspace{0.3em}
+  \begin{block}{}
+    In steady state, saving per worker is just sufficient to cover
+    \textbf{depreciation} of the capital stock per worker.
+  \end{block}
+
+  \vspace{0.3em}
+  Given steady-state capital $K^*/N$, steady-state output $Y^*/N$ is:
+  \[
+    \frac{Y^*}{N} = f\!\left(\frac{K^*}{N}\right)
+    \tag{11.5}
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Focus: France after World War II}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item France suffered heavy losses in capital when WWII ended
+              in 1945.
+        \item The model predicts: a country with low $K/N$ relative to
+              its steady state $K^*/N$ will experience \textbf{rapid
+              capital accumulation and high growth}.
+        \item From 1946 to 1950, French real GDP grew at
+              \textbf{9.6\% per year}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{alertblock}{Proportion of French capital destroyed by end of WWII}
+        \small
+        \begin{tabular}{ll}
+          Railway tracks   & 6\%  \\
+          Stations         & 38\% \\
+          Engines          & 21\% \\
+          Waterways        & 86\% \\
+          Barges           & 80\% \\
+          Cars             & 31\% \\
+          Trucks           & 40\% \\
+        \end{tabular}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Effects of the Saving Rate on Growth}
+
+  How does the saving rate affect the growth rate of output per worker?
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item The saving rate has \textbf{no effect on the long-run growth
+          rate} of output per worker, which equals \textbf{zero}.
+    \vspace{0.3em}
+    \item The saving rate \textbf{determines the level} of output per
+          worker in the long run.  A higher saving rate $\Rightarrow$
+          higher $Y^*/N$.
+    \vspace{0.3em}
+    \item An increase in the saving rate will lead to
+          \textbf{higher growth of output per worker for some time},
+          but not forever.
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.3: The Effects of Different Saving Rates}
+
+  \fig{Fig_11_3.jpg}{%
+    Figure 11.3: A country with a higher saving rate ($s_1 > s_0$) achieves
+    a higher steady-state level of capital per worker ($K_1^*/N > K_0^*/N$)
+    and output per worker ($Y_1^*/N > Y_0^*/N$).
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-3.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.4: Saving Rate Increase --- No Technological Progress}
+
+  \fig{Fig_11_4.jpg}{%
+    Figure 11.4: An increase in the saving rate at time $t$ leads to
+    a period of higher growth until output per worker reaches its new,
+    higher steady-state level $Y_1^*/N$.
+    Growth then returns to zero.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-4.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.5: Saving Rate Increase --- With Technological Progress}
+
+  \fig{Fig_11_5.jpg}{%
+    Figure 11.5: With positive technological progress, both paths $AA$
+    (saving rate $s_0$) and $BB$ (saving rate $s_1 > s_0$) have the same
+    long-run slope (growth rate).
+    An increase in the saving rate shifts the economy from path $AA$ to
+    the higher path $BB$.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-5.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Golden Rule}
+
+  What matters to people is not how much is \emph{produced}, but how
+  much they \emph{consume}.
+
+  \vspace{0.4em}
+  \begin{definition}
+    \textbf{Golden-rule level of capital:} the level of capital associated
+    with the saving rate that yields the \textbf{highest level of
+    consumption in steady state}.\\[0.3em]
+    \textbf{Golden-rule saving rate $s_G$:} the saving rate that
+    \textbf{maximises steady-state consumption}.
+  \end{definition}
+
+  \vspace{0.4em}
+  Governments can affect the saving rate by:
+  \begin{itemize}
+    \item Changing \textbf{public saving} (running a budget surplus)
+    \item Using \textbf{taxes} to affect private saving
+          (e.g.\ tax incentives for retirement accounts)
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.6: The Effects of the Saving Rate on Steady-State Consumption}
+
+  \fig{Fig_11_6.jpg}{%
+    Figure 11.6: Consumption per worker in steady state first rises, then
+    falls as the saving rate increases.
+    The golden-rule saving rate $s_G$ maximises consumption per worker.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-6.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Dynamics of a Saving Rate Increase}
+
+  \fig{Fig_diffS.jpg}{}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Golden Rule: Implications}
+
+  \begin{itemize}
+    \item For $s < s_G$: a higher saving rate $\Rightarrow$ higher $K/N$,
+          higher $Y/N$, and \textbf{higher} $C/N$.
+    \vspace{0.3em}
+    \item For $s > s_G$: a higher saving rate $\Rightarrow$ higher $K/N$
+          and $Y/N$, but \textbf{lower} $C/N$.  Why?  Diminishing returns
+          means additions to output from more capital do not offset the
+          extra depreciation.
+    \vspace{0.3em}
+    \item If $s < s_G$, an increase in the saving rate leads to
+          \textbf{lower consumption for some time} but
+          \textbf{higher consumption later}.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{block}{Policy trade-off}
+    How close to the golden rule should governments try to get?  That
+    depends on how much weight they put on the welfare of
+    \textbf{current} generations (who lose) versus
+    \textbf{future} generations (who gain).
+  \end{block}
+
+\end{frame}
+
+% ==============================================================================
+\section{Getting a Sense of Magnitudes}
+% ==============================================================================
+
+\sectionframe{11.3 Getting a Sense of Magnitudes}{The Cobb-Douglas Production Function}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{A Specific Production Function}
+
+  To obtain concrete numbers, assume the production function:
+  \[
+    Y = \sqrt{KN}
+    \qquad\Longrightarrow\qquad
+    \frac{Y}{N} = \sqrt{\frac{K}{N}} = \left(\frac{K}{N}\right)^{1/2}
+    \tag{11.6}
+  \]
+
+  Substituting into equation (11.2), the capital accumulation equation
+  becomes:
+  \[
+    \frac{K_{t+1}}{N} - \frac{K_t}{N}
+      = s\left(\frac{K_t}{N}\right)^{1/2} - \delta\,\frac{K_t}{N}
+    \tag{11.7}
+  \]
+
+  \vspace{0.3em}
+  This describes the evolution of capital over time for a given saving
+  rate $s$ and depreciation rate $\delta$.
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Steady-State Values: Setting Up}
+
+  In steady state, capital per worker stops changing:
+  \[
+    \frac{K_{t+1}}{N} - \frac{K_t}{N} = 0
+  \]
+
+  Substituting into equation (11.7):
+  \[
+    0 = s\left(\frac{K^*}{N}\right)^{1/2} - \delta\,\frac{K^*}{N}
+  \]
+
+  Rearranging:
+  \[
+    s\left(\frac{K^*}{N}\right)^{1/2} = \delta\,\frac{K^*}{N}
+  \]
+
+  \vspace{0.3em}
+  \begin{block}{}
+    Saving per worker equals depreciation per worker in steady state.
+    Now we solve for $K^*/N$.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Steady-State Values: Solving for $K^*/N$ (Equation 11.8)}
+
+  Start from:
+  \[
+    s\left(\frac{K^*}{N}\right)^{1/2} = \delta\,\frac{K^*}{N}
+  \]
+
+  \textbf{Step 1:} Divide both sides by $\left(\frac{K^*}{N}\right)^{1/2}$:
+  \[
+    s = \delta\,\frac{K^*}{N} \cdot \left(\frac{K^*}{N}\right)^{-1/2}
+      = \delta\left(\frac{K^*}{N}\right)^{1/2}
+  \]
+
+  \textbf{Step 2:} Divide both sides by $\delta$:
+  \[
+    \frac{s}{\delta} = \left(\frac{K^*}{N}\right)^{1/2}
+  \]
+
+  \textbf{Step 3:} Square both sides:
+  \[
+    \boxed{\frac{K^*}{N} = \left(\frac{s}{\delta}\right)^{2}}
+    \tag{11.8}
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=30]{Steady-State Values: Solving for $Y^*/N$ (Equation 11.9)}
+
+  From Step 2 on the previous slide, we already have:
+  \[
+    \left(\frac{K^*}{N}\right)^{1/2} = \frac{s}{\delta}
+  \]
+
+  Since $Y^*/N = (K^*/N)^{1/2}$ (from equation 11.6), it follows directly:
+  \[
+    \boxed{\frac{Y^*}{N} = \frac{s}{\delta}}
+    \tag{11.9}
+  \]
+
+  \vspace{0.3em}
+  \begin{block}{}
+    In the long run, output per worker \textbf{doubles} when the saving
+    rate doubles:
+    \begin{center}
+      \small
+      \begin{tabular}{ccc}
+        \toprule
+        $s$ & $\delta$ & $Y^*/N = s/\delta$ \\
+        \midrule
+        0.1 & 0.1 & 1 \\
+        0.2 & 0.1 & 2 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Dynamics of a Saving Rate Increase}
+
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.70\textheight, keepaspectratio]{calcs.pdf}
+  \end{center}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.7(a): Effect on the Level of Output per Worker}
+
+  \fig{Fig_11_7a.jpg}{%
+    Figure 11.7(a): The level of output per worker rises gradually after
+    a saving rate increase from 10\% to 20\%.
+    The adjustment is only 40\% complete after 10 years and
+    63\% complete after 20 years.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-7(a).}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 11.7(b): Effect on the Growth Rate of Output per Worker}
+
+  \fig{Fig_11_7b.jpg}{%
+    Figure 11.7(b): The growth rate of output per worker jumps on impact
+    then gradually returns to zero.
+    An increase in the saving rate leads to a \emph{long period} of
+    higher growth, not a permanent increase.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 11-7(b).}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{The Golden-Rule Saving Rate: Magnitudes}
+
+  In steady state, consumption per worker is:
+  \[
+    \frac{C^*}{N} = (1-s)\,\frac{Y^*}{N} = (1-s)\,\frac{s}{\delta}
+  \]
+
+  Maximising over $s$:
+  \[
+    \frac{\partial(C^*/N)}{\partial s}
+      = \frac{1 - 2s}{\delta} = 0
+    \quad\Longrightarrow\quad
+    s_G = \frac{1}{2} = 50\%
+  \]
+
+  \begin{block}{}
+    With $f(K/N) = (K/N)^{1/2}$, the golden-rule saving rate is
+    $\mathbf{s_G = 50\%}$.  At this rate, steady-state consumption per
+    worker is maximised.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Table 11.1: Steady-State Values for Different Saving Rates}
+
+  \begin{center}
+  \small
+  \begin{tabular}{cccc}
+    \toprule
+    \textbf{Saving rate} $s$
+      & \textbf{Capital/worker} $K^*/N$
+      & \textbf{Output/worker} $Y^*/N$
+      & \textbf{Consumption/worker} $C^*/N$ \\
+    \midrule
+    0.0 &   0.0 &  0.0 & 0.0 \\
+    0.1 &   1.0 &  1.0 & 0.9 \\
+    0.2 &   4.0 &  2.0 & 1.6 \\
+    0.3 &   9.0 &  3.0 & 2.1 \\
+    0.4 &  16.0 &  4.0 & 2.4 \\
+    \textbf{0.5} & \textbf{25.0} & \textbf{5.0} & \textbf{2.5} \\
+    0.6 &  36.0 &  6.0 & 2.4 \\
+    \multicolumn{4}{c}{$\vdots$} \\
+    1.0 & 100.0 & 10.0 & 0.0 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.2em}
+  {\footnotesize Depreciation rate $\delta = 0.1$.
+  Bold row = golden-rule saving rate ($s_G = 0.5$).
+  \textit{Source: Blanchard, Macroeconomics, 8th ed., Table 11-1.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=25]{Issues with the Solow Model}
+
+  \begin{alertblock}{A key assumption}
+    The Solow model assumes that \textbf{saving is required for investment}:
+    households save, banks pool those savings, and firms borrow to invest.
+    This is the \emph{loanable funds} view.
+  \end{alertblock}
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item This is \textbf{not how modern banking works}.
+    \vspace{0.3em}
+    \item Banks do \textbf{not} lend out existing deposits.  When a bank
+          makes a loan, it \textbf{creates a new deposit simultaneously}
+          --- money is created endogenously, not recycled from savers.
+    \vspace{0.3em}
+    \item Investment can therefore occur \textbf{without prior saving} ---
+          the direction of causality in the Solow model may be reversed.
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{block}{Open question}
+    Can the Solow model be recovered?  One response: even if banks create
+    credit freely, the \emph{real} resources for investment (workers,
+    machines, materials) still need to come out of current output, so the savings rate is really investment's call on output.
+  \end{block}
+
+\end{frame}
+
+% ==============================================================================
+\section{Physical versus Human Capital}
+% ==============================================================================
+
+\sectionframe{11.4 Physical versus Human Capital}{Extending the Model}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{Physical versus Human Capital}
+
+  \begin{itemize}
+    \item So far we have focused on \textbf{physical capital} ---
+          machines, plants, office buildings, etc.
+    \vspace{0.3em}
+    \item Economies also have \textbf{human capital} ($H$): the set of
+          skills of the workers in the economy, built through
+          \textbf{education} and \textbf{on-the-job training}.
+    \vspace{0.3em}
+    \item Extended production function:
+          \[
+            Y = F(K,\, H,\, N)
+          \]
+    \vspace{0.3em}
+    \item As with physical capital accumulation, countries that
+          \textbf{save more} or \textbf{spend more on education} can
+          achieve higher steady-state levels of output per worker.
+  \end{itemize}
+
+  \begin{block}{}
+    Both physical and human capital are subject to
+    \textbf{decreasing returns} individually, but the combined
+    effect can sustain higher output for much longer.
+  \end{block}
+
+\end{frame}
+
+% ==============================================================================
+\section*{Appendix: The Cobb-Douglas Production Function}
+% ==============================================================================
+
+\sectionframe{Appendix}{The Cobb-Douglas Production Function and the Steady State}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{The Cobb-Douglas Production Function (1)}
+
+  A more general form of the production function:
+  \[
+    Y = K^\alpha N^{1-\alpha}, \quad 0 < \alpha < 1
+    \tag{11.A1}
+  \]
+
+  This gives a good description of the relation between output, physical
+  capital, and labour in many countries.
+
+  \vspace{0.4em}
+  Per-worker form:
+  \[
+    \frac{Y}{N} = \left(\frac{K}{N}\right)^\alpha
+  \]
+
+  In steady state, saving per worker = depreciation per worker:
+  \[
+    s\left(\frac{K^*}{N}\right)^\alpha = \delta\,\frac{K^*}{N}
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{The Cobb-Douglas Production Function (2)}
+
+  Rearranging the steady-state condition:
+
+  \[
+    \frac{K^*}{N} = \left(\frac{s}{\delta}\right)^{1/(1-\alpha)}
+  \]
+
+  Steady-state output per worker:
+
+  \[
+    \frac{Y^*}{N} = \left(\frac{s}{\delta}\right)^{\alpha/(1-\alpha)}
+  \]
+
+  \vspace{0.3em}
+  \begin{block}{Special case: $\alpha = 1/2$}
+    \[
+      \frac{K^*}{N} = \left(\frac{s}{\delta}\right)^2, \qquad
+      \frac{Y^*}{N} = \frac{s}{\delta}
+    \]
+    A doubling of the saving rate leads to a
+    \textbf{doubling of steady-state output per worker}.
+  \end{block}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

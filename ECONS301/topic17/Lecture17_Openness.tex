@@ -1,0 +1,875 @@
+% ==============================================================================
+% Lecture17_Openness.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 17
+% Openness in Goods and Financial Markets
+%
+% University of Waikato -- ECONS301: Macroeconomics
+% Colour scheme matches econs301-template.sty (topic 8 and others)
+%
+% Compiled: xelatex (3-pass) + bibtex
+%   cd Slides && TEXINPUTS=../Preambles;; xelatex -interaction=nonstopmode Lecture17_Openness.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes, decorations.pathreplacing}
+
+% ============================================
+% COLOUR SCHEME  (matches econs301-template)
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}        % Dark blue-gray
+\definecolor{secondary}{RGB}{52, 152, 219}    % Bright blue
+\definecolor{accent}{RGB}{231, 76, 60}        % Coral red
+\definecolor{success}{RGB}{46, 204, 113}      % Green
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+% Hyperlink colours (Beamer loads hyperref automatically)
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = secondary,
+  linkcolor  = secondary,
+  citecolor  = secondary,
+}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% TIKZ STYLES  (matches econs301-template)
+% ============================================
+\tikzset{
+    axis/.style={-{Stealth}, thick, primary},
+    curve/.style={thick, secondary},
+    curve2/.style={thick, accent},
+    shift arrow/.style={-{Stealth}, thick, success, dashed},
+    equilibrium/.style={fill=accent, circle, inner sep=2pt},
+}
+
+% ============================================
+% CUSTOM ENVIRONMENTS  (matches econs301-template)
+% ============================================
+\newenvironment{econdef}{%
+    \begin{block}{\textbf{Definition}}}{%
+    \end{block}}
+
+\newenvironment{importanteq}{%
+    \begin{alertblock}{\textbf{Important Equation}}}{%
+    \end{alertblock}}
+
+\newenvironment{thinkaboutit}{%
+    \begin{block}{\textbf{Think About It}}}{%
+    \end{block}}
+
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{%
+    \end{block}}
+
+\newenvironment{realworld}{%
+    \begin{exampleblock}{\textbf{Real-World Application}}}{%
+    \end{exampleblock}}
+
+% Chapter title slide command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill
+        \centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% PGFPLOTS STYLE
+% ============================================
+\pgfplotsset{
+  ch17style/.style={
+    width=0.88\textwidth,
+    height=0.60\textheight,
+    xtick align=outside,
+    ytick align=outside,
+    axis x line=bottom,
+    axis y line=left,
+    axis line style={primary},
+    tick style={primary},
+    grid=major,
+    grid style={dotted, gray!40},
+    tick label style={font=\small, color=darktext},
+    label style={font=\small, color=darktext},
+    legend style={font=\footnotesize, draw=none, fill=white,
+                  at={(0.02,0.98)}, anchor=north west},
+    every axis plot/.append style={line width=0.9pt},
+  },
+}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Openness in Goods and Financial Markets}
+\subtitle{Chapter 17}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 17}{Openness in Goods and Financial Markets}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Chapter 17 Outline}
+  \tableofcontents
+\end{frame}
+
+% ==============================================================================
+\section{17.1 Openness in Goods Markets}
+% ==============================================================================
+
+\sectionframe{Section 17.1}{Openness in Goods Markets}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Openness in Goods and Financial Markets}
+  \begin{itemize}
+    \item \textbf{Openness in goods markets:} The ability of consumers and firms
+          to choose between domestic goods and foreign goods.
+          \begin{itemize}
+            \item Even countries most committed to free trade have
+                  \textbf{tariffs} (taxes on imported goods) and
+                  \textbf{quotas} (restrictions on the quantity of goods
+                  that can be imported).
+          \end{itemize}
+
+    \vspace{0.4em}
+    \item \textbf{Openness in financial markets:} The ability of financial
+          investors to choose between domestic assets and foreign assets.
+          \begin{itemize}
+            \item Until recently, even some rich countries had
+                  \textbf{capital controls} --- restrictions on the foreign
+                  assets their domestic residents could hold and the domestic
+                  assets foreigners could hold.
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Openness in Goods and Financial Markets}
+  \begin{itemize}
+    \item \textbf{Openness in factor markets:} The ability of firms to choose
+          where to locate production, and of workers to choose where to work.
+          \begin{itemize}
+            \item E.g., New Zealand firms can locate production in China.
+          \end{itemize}
+  \end{itemize}
+
+  \vspace{0.6em}
+  In the short run and in the medium run --- the focus of this and the next
+  chapters --- openness in factor markets plays much less of a role than
+  openness in either goods markets or financial markets. Thus, we shall
+  \textbf{ignore openness in factor markets} and focus on the implications
+  of the first two dimensions of openness.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{US Exports and Imports as Ratios of GDP since 1960}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ch17style,
+      xmin=1960, xmax=2026,
+      ymin=0,    ymax=18,
+      ylabel={Percent of GDP},
+      xtick={1960,1970,1980,1990,2000,2010,2020},
+      xticklabels={1960,1970,1980,1990,2000,2010,2020},
+      legend entries={Exports/GDP, Imports/GDP},
+    ]
+      \addplot[primary, thick]
+        table[col sep=comma, x=year, y=X_GDP]
+        {../Figures/data/ch17/fig172.csv};
+      \addplot[secondary, thick, dashed]
+        table[col sep=comma, x=year, y=M_GDP]
+        {../Figures/data/ch17/fig172.csv};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \footnotesize Since 1960, exports and imports have more than tripled in relation to GDP.
+  The United States has become a much more open economy.
+  \quad\textit{Source:} FRED (EXPGS, IMPGS, GDP).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{New Zealand: Exports and Imports as Ratios of GDP}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ch17style,
+      xmin=1970, xmax=2025,
+      ymin=15,   ymax=42,
+      ylabel={Percent of GDP},
+      xtick={1970,1980,1990,2000,2010,2020},
+      xticklabels={1970,1980,1990,2000,2010,2020},
+      legend entries={Exports/GDP, Imports/GDP},
+    ]
+      \addplot[primary, thick]
+        table[col sep=comma, x=year, y=X_GDP]
+        {../Figures/data/ch17/nz_trade.csv};
+      \addplot[secondary, thick, dashed]
+        table[col sep=comma, x=year, y=M_GDP]
+        {../Figures/data/ch17/nz_trade.csv};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \footnotesize \textit{Source:} World Bank (NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Openness in Goods Markets --- Tradable Goods}
+  The volume of trade is not necessarily a good measure of openness.
+  \begin{itemize}
+    \item Some goods are produced domestically, but exposed to foreign
+          competition (i.e., the threat of imports keeps prices low).
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{block}{\textbf{Definition: Tradable Goods}}
+    Goods that compete with foreign goods in either domestic markets or
+    foreign markets.
+  \end{block}
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Tradable goods represent about \textbf{60\%} of aggregate output
+          in the United States today.
+    \item I estimate tradable goods represent about \textbf{40\%} of aggregate output
+          in New Zealand today.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Small Open Economy Myth}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]%
+      {../Figures/Lecture17/cc.jpg}
+  \end{center}
+  \footnotesize \textit{Source:} Once were a trading nation, February 6, 2024. Michael Reddell's blog.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Exchange Rate Definitions}
+  \begin{block}{\textbf{Definition: Nominal Exchange Rate}}
+    The price of the domestic currency in terms of foreign currency
+    (how many units of a foreign currency one NZ\$ buys).
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{block}{\textbf{Definition: Real Exchange Rate}}
+    The price of domestic goods relative to foreign goods.
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \textbf{Nominal appreciation:} An increase in the price of the
+          domestic currency in terms of a foreign currency, i.e., an
+          \emph{increase} in the exchange rate.
+    \item \textbf{Nominal depreciation:} A decrease in the price of the
+          domestic currency in terms of a foreign currency, i.e., a
+          \emph{decrease} in the exchange rate.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{Fixed Exchange Rates}
+  \begin{block}{\textbf{Definition: Fixed Exchange Rates}}
+    A system in which two or more countries maintain a constant exchange
+    rate between their currencies.
+  \end{block}
+
+  \vspace{0.6em}
+  In the fixed exchange rate system:
+  \begin{itemize}
+    \item \textbf{Revaluations} are \emph{increases} in the exchange rate.
+    \item \textbf{Devaluations} are \emph{decreases} in the exchange rate.
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{thinkaboutit}
+    ``Appreciation'' and ``depreciation'' refer to \emph{floating} exchange
+    rate movements; ``revaluation'' and ``devaluation'' refer to
+    \emph{fixed} exchange rate adjustments.
+  \end{thinkaboutit}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Nominal Exchange Rate: US Dollar and Pound since 1971}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ch17style,
+      xmin=1971, xmax=2026,
+      ymin=0.25, ymax=0.90,
+      ylabel={Dollar in Terms of Pounds (\pounds/\$)},
+      xtick={1975,1985,1995,2005,2015,2025},
+      xticklabels={1975,1985,1995,2005,2015,2025},
+    ]
+      \addplot[primary, thick]
+        table[col sep=comma, x=year, y=NOMINAL_ER]
+        {../Figures/data/ch17/fig173.csv};
+      \addplot[mutedtext, thin, dotted] coordinates {(1971,0.50)(2026,0.50)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \footnotesize Although the US dollar has appreciated relative to the pound over the past
+  four decades, this appreciation has come with large swings in the nominal exchange rate.
+  \textit{Source:} FRED (DEXUSUK).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{NZ Dollar vs US Dollar since 1971}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ch17style,
+      xmin=1971, xmax=2026,
+      ymin=0.30, ymax=1.30,
+      ylabel={USD per NZD},
+      xtick={1975,1985,1995,2005,2015,2025},
+      xticklabels={1975,1985,1995,2005,2015,2025},
+    ]
+      \addplot[primary, thick]
+        table[col sep=comma, x=year, y=NZDUSD]
+        {../Figures/data/ch17/nzd_usd.csv};
+      \addplot[mutedtext, thin, dotted] coordinates {(1971,1.00)(2026,1.00)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \footnotesize The NZD was worth more than 1 USD in the 1970s; it has depreciated
+  substantially since then.
+  \textit{Source:} FRED (DEXUSNZ).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{What Drives Exporting and Importing Decisions?}
+  Two key factors:
+  \begin{enumerate}
+    \item The \textbf{nominal exchange rate} ($E$): how the price of the
+          foreign currency converts into the domestic currency.
+
+    \vspace{0.3em}
+    \item The actual \textbf{differences in domestic and foreign prices}.
+  \end{enumerate}
+
+  \vspace{0.6em}
+  Both factors together determine the \textbf{real exchange rate} ---
+  whether domestic goods are cheap or expensive relative to foreign goods.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Example: Constructing the Real Exchange Rate}
+  Assume the US is the domestic country and the UK is the foreign country.
+  \begin{itemize}
+    \item US produces only laptops: one laptop costs \textbf{US\$600}
+    \item UK produces only cell phones: one cell phone costs \textbf{\pounds 40}
+    \item Nominal exchange rate $E$: US\$1 buys \textbf{2 pounds}
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{exampleblock}{\textbf{Calculation}}
+    A laptop costs \$600 $\times$ 2 = \textbf{\pounds 1{,}200}\\[4pt]
+    A laptop from the US buys $\frac{1200}{40} = \mathbf{30}$ cell phones from the UK.
+  \end{exampleblock}
+
+  \vspace{0.4em}
+  This generalises to all goods. We use a price index ($P$) of all goods
+  produced domestically and a price index ($P^*$) of all goods produced
+  in the foreign country.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Construction of the Real Exchange Rate}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+      {../Figures/Lecture17/fig17_4.jpg}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{The Real Exchange Rate: $\varepsilon = EP/P^{*}$}
+
+  \begin{importanteq}
+    \[
+      \varepsilon = \frac{E \cdot P}{P^{*}}
+    \]
+  \end{importanteq}
+
+  where:
+  \begin{itemize}
+    \item $E$ = nominal exchange rate (units of foreign currency per unit
+          of domestic currency)
+    \item $P$ = domestic price level (price index of domestic output)
+    \item $P^{*}$ = foreign price level (price index of foreign output)
+  \end{itemize}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item \textbf{Real appreciation:} An \emph{increase} in $\varepsilon$
+          --- domestic goods become relatively more expensive.
+    \item \textbf{Real depreciation:} A \emph{decrease} in $\varepsilon$
+          --- domestic goods become relatively cheaper.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=13]{Real and Nominal Exchange Rates: US/UK since 1971}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+      {../Figures/Lecture17/fig17.5.jpg}
+  \end{center}
+  \footnotesize \textit{Source:} FRED (DEXUSUK, GDPDEF, GBRGDPDEFQISMEI).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Multilateral (Trade-Weighted) Exchange Rates}
+
+  \begin{itemize}
+    \item Countries trade with \emph{many} countries --- bilateral exchange
+          rates must be averaged into a \textbf{multilateral} or
+          \textbf{trade-weighted exchange rate}.
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item The \textbf{real TWI for New Zealand}, produced by the RBNZ, is
+          the real exchange rate for 17 different countries weighted by the
+          bilateral trade weights between NZ and those countries.
+    \item The \textbf{nominal TWI for New Zealand}, produced by the RBNZ, is
+          the nominal exchange rate for 17 different countries weighted by
+          the bilateral trade weights between NZ and those countries.
+    \item Trade weights are based on \textbf{(exports + imports)} with each
+          partner.
+  \end{itemize}
+
+  \vspace{0.4em}
+  \footnotesize Current NZ TWI weights:
+  \href{https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/trade-weighted-index-weights-and-trade-volumes}{rbnz.govt.nz --- Trade-Weighted Index}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Example: Constructing a Trade-Weighted Index}
+
+  \begin{center}
+  \small
+  \begin{tabular}{lc ccc}
+    \toprule
+    \textbf{Country} & \textbf{Trade wt} &
+    \multicolumn{3}{c}{\textbf{One NZD buys}} \\
+    \cmidrule(lr){3-5}
+    & & 2018 & 2019 & 2020 \\
+    \midrule
+    China     & 0.60 & 3.00  & 6.00  & 7.00 \\
+    Australia & 0.30 & 0.90  & 0.85  & 0.80 \\
+    US        & 0.10 & 0.60  & 0.70  & 0.60 \\
+    \midrule
+    Weighted average & & 2.130 & 3.925 & 4.500 \\
+    \textbf{Index (2018 = 100)} & & \textbf{100} & \textbf{184.3} & \textbf{211.3} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.4em}
+  \small
+  Weighted average (2018): $0.6\times3 + 0.3\times0.9 + 0.1\times0.6 = 2.13$\\
+  Index 2019: $\frac{3.925}{2.13}\times100 = 184.3$\quad
+  Index 2020: $\frac{4.500}{2.13}\times100 = 211.3$
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=13]{NZ Real and Nominal Trade-Weighted Index}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+      {../Figures/Lecture17/RBNZ_TWI.jpg}
+  \end{center}
+  \footnotesize \textit{Source:} Reserve Bank of New Zealand (RBNZ).
+\end{frame}
+
+% ==============================================================================
+\section{17.2 Openness in Financial Markets}
+% ==============================================================================
+
+\sectionframe{Section 17.2}{Openness in Financial Markets}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Foreign Exchange and the Balance of Payments}
+  \begin{block}{\textbf{Definition: Foreign Exchange}}
+    Buying and selling foreign currency.
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{block}{\textbf{Definition: Balance of Payments}}
+    A set of accounts that summarise a country's transactions with the
+    rest of the world.
+  \end{block}
+
+  \vspace{0.4em}
+  \textbf{Current account} --- transactions that record payments in the
+  current period to and from the rest of the world:
+  \begin{itemize}
+    \item Exports and imports of goods and services (trade balance)
+    \item \textbf{Primary income balance:} net income earned from investments
+          and compensation of employees (e.g., income received on assets held
+          abroad less income paid to foreigners on their holdings here)
+    \item \textbf{Secondary income balance:} net transfers without equivalent
+          value received in return (foreign aid, remittances, taxes on income)
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Current Account Balance}
+  \begin{block}{\textbf{Definition: Current Account Balance}}
+    The sum of net payments to and from the rest of the world.
+  \end{block}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item \textbf{Current account surplus:}
+          Positive net payments \emph{from} the rest of the world.
+    \item \textbf{Current account deficit:}
+          Negative net payments from the rest of the world
+          (i.e., we are paying more to the rest of the world than we receive).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Financial Account}
+  \begin{block}{\textbf{Definition: Financial Account}}
+    Records transactions of financial assets and liabilities between
+    residents and non-residents (``below the line'' transactions).
+  \end{block}
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item \textbf{Net capital flows / financial account balance:}
+          An increase in net foreign indebtedness (foreign holdings of
+          domestic assets minus increase in domestic holdings of foreign
+          assets).
+    \item \textbf{Financial account surplus:}
+          Positive net capital flows (more foreigners buying our assets than
+          the other way around).
+    \item \textbf{Financial account deficit:}
+          Negative net capital flows (we are buying more foreign assets than
+          the other way around).
+    \item \textbf{Statistical discrepancy:}
+          Difference between current and financial account transactions.
+  \end{itemize}
+
+  \vspace{0.2em}
+  \footnotesize Until recently, the financial account was called the \emph{capital account}
+  (and is still labelled this way in many countries and in the press).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Current and Financial (Capital) Account}
+
+  \begin{itemize}
+    \item If we run a \textbf{trade deficit}, all else equal it leads to a
+          \textbf{current account deficit} (we have spent more than we have
+          earned).
+
+    \vspace{0.3em}
+    \item We therefore need to \textbf{borrow from overseas}.
+
+    \vspace{0.3em}
+    \item We borrow by \textbf{selling assets} $\Rightarrow$ an increase
+          in foreign holdings of our assets and thus the financial account
+          increasing.
+
+    \vspace{0.3em}
+    \item All else equal, a current account deficit $\Rightarrow$ an exchange
+          rate depreciation, making investing in the domestic economy cheap.
+
+    \vspace{0.3em}
+    \item Therefore, in theory, the current and financial account should be
+          \textbf{mirror images}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=26]{US Balance of Payments, 2018 (\$US billions)}
+
+  \begin{center}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    & \textbf{\$bn} & \textbf{Total} \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Current Account}} \\
+    \quad Exports                           & 2{,}500 & \\
+    \quad Imports                           & 3{,}122 & \\
+    \quad Trade balance                     &         & $-622$ \\
+    \quad Income received                   & 1{,}200 & \\
+    \quad Income paid                       & 1{,}067 & \\
+    \quad Net income                        &         & $+133$ \\
+    \quad \textbf{Current account balance}  &         & $\mathbf{-489}$ \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Financial Account}} \\
+    \quad Net capital transfers             &     $9$ & \\
+    \quad Increase in foreign holdings of US assets & 811 & \\
+    \quad Increase in US holdings of foreign assets & 301 & \\
+    \quad \textbf{Financial account balance}&         & $\mathbf{+519}$ \\
+    \midrule
+    \quad Statistical discrepancy           &         & $+30$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.2em}
+  \footnotesize Source: US Bureau of Economic Analysis, US International Transactions,
+  Table 1.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=3]{New Zealand Current Account Balance (\% of GDP)}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      ch17style,
+      xmin=2000, xmax=2025,
+      ymin=-11,  ymax=2,
+      ylabel={Annual CA balance (\% of GDP)},
+      xtick={2000,2004,2008,2012,2016,2020,2024},
+      xticklabels={2000,2004,2008,2012,2016,2020,2024},
+    ]
+      \addplot[primary, thick]
+        table[col sep=comma, x=year, y=CA_GDP]
+        {../Figures/data/ch17/nz_ca.csv};
+      \addplot[mutedtext, thin, dotted] coordinates {(2000,0)(2025,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \footnotesize New Zealand has run persistent current account deficits.
+  \textit{Source:} World Bank (BN.CAB.XOKA.GD.ZS).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=25]{GDP versus GNP}
+
+  \begin{itemize}
+    \item \textbf{GDP} measures value added \emph{domestically}.
+    \item \textbf{Gross National Product (GNP)} measures the value added by
+          \emph{domestic factors of production}.
+  \end{itemize}
+
+  \vspace{0.5em}
+  \begin{importanteq}
+    \[
+      \text{GNP} = \text{GDP} + \underbrace{NI}_{\text{net income from abroad}}
+    \]
+  \end{importanteq}
+
+  where $NI$ denotes net income --- payments received from the rest of the
+  world less income paid to the rest of the world.
+
+  \vspace{0.5em}
+  \begin{thinkaboutit}
+    For a country that has borrowed heavily from abroad (like New Zealand),
+    $NI < 0$ so $\text{GNP} < \text{GDP}$: some of what we produce goes to
+    foreign creditors.
+  \end{thinkaboutit}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Expected Returns: US vs UK Bonds}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+      {../Figures/Lecture17/fig17.7.jpg}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=24]{The Uncovered Interest Parity (UIP) Condition}
+
+  \textbf{Arbitrage} ensures investors are indifferent between domestic and
+  foreign bonds.  Starting from the exact no-arbitrage condition:
+  \[
+    (1+i_t) = E_t\,(1+i_t^*)\,\frac{1}{E_{t+1}^e}
+  \]
+
+  We can rewrite this as:
+  \[
+    (1+i_t) = (1+i_t^*)\,\frac{E_t}{E_{t+1}^e}
+  \]
+
+  With some manipulation:
+  \begin{importanteq}
+    \[
+      i_t \;\approx\; i_t^* - \frac{E_{t+1}^e - E_t}{E_t}
+    \]
+  \end{importanteq}
+
+  \vspace{0.2em}
+  This is the \textbf{uncovered interest parity (UIP)} or
+  \textbf{interest parity condition}: the domestic rate equals the foreign
+  rate minus the expected appreciation of the domestic currency.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]%
+      {../Figures/Lecture17/1000006554.jpg}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]%
+      {../Figures/Lecture17/1000006555.jpg}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Exchange Rate Movements and Investment Returns}
+
+  \textbf{Consider this sequence of events:}
+  \begin{enumerate}
+    \item NZ investor invests \$10 in the UK (ER: NZ\$1 buys 2 GBP),
+          buying a \textbf{20 GBP investment}.
+    \item After a year the NZ\$1 buys \textbf{4 GBP}; assuming no interest,
+          the 20 GBP investment is now only worth \textbf{NZ\$5}.
+          \quad{\textcolor{accent}{$\downarrow$ Capital loss from NZD appreciation}}
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \textbf{Alternatively (NZD depreciates):}
+  \begin{enumerate}
+    \item NZ investor invests \$10 in the UK (ER: NZ\$1 buys 2 GBP),
+          buying a \textbf{20 GBP investment}.
+    \item After a year the NZ\$1 buys \textbf{1 GBP}; assuming no interest,
+          the 20 GBP investment is now worth \textbf{NZ\$20}.
+          \quad{\textcolor{success}{$\uparrow$ Capital gain from NZD depreciation}}
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \footnotesize The expected exchange rate change is therefore a key component
+  of total expected return on foreign investments --- hence its role in the UIP condition.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{Interest Parity}
+
+  \begin{importanteq}
+    \[
+      i_t \approx i_t^* - \frac{E_{t+1}^e - E_t}{E_t}
+    \]
+  \end{importanteq}
+
+  \vspace{0.3em}
+  \begin{enumerate}
+    \item $i_t$ equals the foreign rate minus the
+          \textbf{expected appreciation rate of the domestic currency}
+          $(E_{t+1}^e - E_t)/E_t > 0$.
+
+    \vspace{0.3em}
+    \item So if $i_t = 5\%$ and $i_t^{*} = 3\%$, then
+          $(E_{t+1}^e - E_t)/E_t = -2\%$; that is, the domestic currency is
+          expected to \textbf{depreciate} by 2\%.
+  \end{enumerate}
+
+\end{frame}
+
+% ==============================================================================
+\section{17.3 Conclusions and a Look Ahead}
+% ==============================================================================
+
+\sectionframe{Section 17.3}{Conclusions and a Look Ahead}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{17.3 Conclusions and a Look Ahead}
+
+  \begin{enumerate}
+    \item \textbf{Openness in goods markets} allows people and firms to choose
+          between domestic goods and foreign goods.
+          \begin{itemize}
+            \item This choice depends primarily on the
+                  \textbf{real exchange rate} $\varepsilon = EP/P^*$.
+          \end{itemize}
+
+    \vspace{0.5em}
+    \item \textbf{Openness in financial markets} allows investors to choose
+          between domestic assets and foreign assets.
+          \begin{itemize}
+            \item This choice depends primarily on their relative rates of
+                  return, and on the \textbf{expected rate of appreciation}
+                  of the domestic currency.
+          \end{itemize}
+  \end{enumerate}
+
+  \vspace{0.6em}
+  \begin{thinkaboutit}
+    We have now set the stage for the study of the open economy. The next
+    chapters explore the implications of openness in goods markets, then
+    in both goods and financial markets, and finally the pros and cons of
+    different exchange rate regimes.
+  \end{thinkaboutit}
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

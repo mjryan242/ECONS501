@@ -1,0 +1,1017 @@
+﻿% ECONS301: Macroeconomics
+% Chapter 6: Financial Markets II — The Extended IS-LM Model
+% Based on Blanchard's Macroeconomics (8th edition)
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\usepackage{../econs301-template}
+
+\graphicspath{{./figures/}{./}}
+
+% ============================================
+% DOCUMENT INFO
+% ============================================
+\title{Financial Markets II: The Extended IS-LM Model}
+\subtitle{Chapter 6}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\chaptertitle{Chapter 6}{Financial Markets II: The Extended IS-LM Model}
+
+% ============================================
+% LEARNING OBJECTIVES
+% ============================================
+\begin{frame}{Learning Objectives}
+    By the end of this chapter, you should be able to:
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Distinguish between nominal and real interest rates
+        \item Explain how expected inflation affects the real interest rate
+        \item Define risk premia and explain why borrowers face different interest rates
+        \item Describe the role of financial intermediaries and leverage
+        \item Extend the IS-LM model to incorporate real rates and risk premia
+        \item Analyse how financial crises affect the economy using the extended IS-LM
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% CHAPTER OUTLINE
+% ============================================
+\begin{frame}{Chapter Outline}
+    \begin{enumerate}
+        \item Nominal versus Real Interest Rates
+        \item Risk and Risk Premia
+        \item The Role of Financial Intermediaries
+        \item Extending the IS-LM Model
+        \item From a Housing Problem to a Financial Crisis
+    \end{enumerate}
+\end{frame}
+
+% ============================================
+% MOTIVATION
+% ============================================
+\begin{frame}{Why Extend the IS-LM Model?}
+    \small
+    In Chapters 4--5, we assumed:
+    \begin{itemize}
+         
+        \item Just \textbf{one} interest rate --- the policy rate set by the central bank
+        \item All borrowers face the same rate
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Reality is more complex:}
+    \begin{itemize}
+        \item Inflation erodes the purchasing power of interest payments $\Rightarrow$ \textcolor{secondary}{\textbf{real vs nominal rates}}
+        \item Some borrowers are riskier than others $\Rightarrow$ \textcolor{accent}{\textbf{risk premia}}
+        \item Financial intermediaries can amplify or dampen shocks $\Rightarrow$ \textcolor{success}{\textbf{financial crises}}
+        \item  The 2008 Global Financial Crisis made it painfully clear that the financial system matters for macroeconomics .
+    \end{itemize}
+
+  
+\end{frame}
+
+% ============================================
+% SECTION 6.1: NOMINAL VS REAL INTEREST RATES
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 6.1}}\\[0.3cm]
+        {\large\textcolor{secondary}{Nominal versus Real Interest Rates}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% NOMINAL VS REAL: DEFINITIONS
+% ============================================
+\begin{frame}{Nominal vs Real Interest Rates: Definitions}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Nominal Interest Rate ($i$)}}
+
+            \vspace{0.1cm}
+            The interest rate in terms of \textbf{dollars} (or NZD).
+
+            \vspace{0.1cm}
+            ``If you lend \$1 today, you get back \$(1+i) next year.''
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Real Interest Rate ($r$)}}
+
+            \vspace{0.1cm}
+            The interest rate in terms of a \textbf{basket of goods}.
+
+            \vspace{0.1cm}
+            ``If you lend 1 basket of goods today, you get back $(1+r)$ baskets next year.''
+        \end{column}
+    \end{columns}
+
+    \vspace{0.4cm}
+    \begin{keyconcept}
+        The real interest rate adjusts the nominal rate for expected inflation. It measures the \textbf{true cost of borrowing} (true benefit of lending) in terms of reduced (increased) purchasing power in the future.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% DERIVING THE REAL INTEREST RATE
+% ============================================
+
+\begin{frame}{Real vs Nominal: The Bread Example}
+    \begin{center}
+        \includegraphics[width=0.88\textwidth, height=0.78\textheight, keepaspectratio]{fig_bread.jpg}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Nominal vs Real Interest Rates: Illustration}
+    \begin{center}
+        \includegraphics[width=0.82\textwidth, height=0.68\textheight, keepaspectratio]{Fig_6.1.jpg}
+    \end{center}
+\end{frame}
+
+
+
+%\begin{frame}{Deriving the Real Interest Rate}
+%    \small
+ %   \textbf{Step-by-step:} Lend \$1 today and think about what you get back in terms of goods.
+
+   % \vspace{0.2cm}
+   % \begin{enumerate}
+    %    \item Lend \$1 today $\Rightarrow$ receive $\$(1 + i_t)$ next year
+    %    \item \$1 buys $\frac{1}{P_t}$ goods today
+    %    \item $\$(1 + i_t)$ buys $\frac{1 + i_t}{P_{t+1}^e}$ goods next year
+    %\end{enumerate}
+
+   % \vspace{0.2cm}
+   % So the \textbf{ real return} on lending one unit of goods is:
+   % \begin{importanteq}
+   %     \vspace{-0.2cm}
+    %    \[ 1 + r_t = \frac{1 + i_t}{1 + \pi_t^e} \]
+    %    \vspace{-0.3cm}
+  %  \end{importanteq}
+  %  where $\pi_t^e = \frac{P_{t+1}^e - P_t}{P_t}$ is the expected rate of inflation.
+%\end{frame}
+
+
+% Slide 1
+\begin{frame}{Start from the real return equation}
+We begin with
+\[
+1+r_t=(1+i_t)\frac{P_t}{P_{t+1}^e}
+\]
+
+and the definition of expected inflation:
+\[
+\pi_{t+1}^e=\frac{P_{t+1}^e-P_t}{P_t}
+\]
+
+Our goal is to rewrite the price ratio
+\[
+\frac{P_t}{P_{t+1}^e}
+\]
+in terms of \(1+\pi_{t+1}^e\).
+\end{frame}
+
+% Slide 2
+\begin{frame}{Rearrange expected inflation}
+Start from
+\[
+\pi_{t+1}^e=\frac{P_{t+1}^e-P_t}{P_t}
+\]
+
+Split the fraction:
+\[
+\pi_{t+1}^e=\frac{P_{t+1}^e}{P_t}-1
+\]
+
+Add 1 to both sides:
+\[
+1+\pi_{t+1}^e=\frac{P_{t+1}^e}{P_t}
+\]
+\end{frame}
+
+% Slide 3
+\begin{frame}{Invert the expression}
+Take reciprocals:
+\[
+\frac{1}{1+\pi_{t+1}^e}=\frac{P_t}{P_{t+1}^e}
+\]
+
+Now substitute this into the original equation:
+\[
+1+r_t=(1+i_t)\frac{P_t}{P_{t+1}^e}
+\]
+
+so
+\[
+1+r_t=(1+i_t)\frac{1}{1+\pi_{t+1}^e}
+\]
+\end{frame}
+
+% Slide 4
+\begin{frame}{Final result}
+\small
+Simplify: $\quad 1+r_t=\dfrac{1+i_t}{1+\pi_{t+1}^e}$
+
+\vspace{0.1cm}
+So the full derivation chain is:
+\begin{align*}
+1+r_t &= (1+i_t)\frac{P_t}{P_{t+1}^e} \\[2pt]
+      &= (1+i_t)\frac{1}{P_{t+1}^e/P_t} \\[2pt]
+      &= (1+i_t)\frac{1}{1+\pi_{t+1}^e} \\[2pt]
+      &= \frac{1+i_t}{1+\pi_{t+1}^e}
+\end{align*}
+\end{frame}
+% ============================================
+% THE FISHER APPROXIMATION
+% ============================================
+\begin{frame}{The Fisher Equation (Approximation)}
+    \small
+    Starting from the exact relation:
+    \[ 1 + r_t = \frac{1 + i_t}{1 + \pi_t^e} \]
+
+    When $i$ and $\pi^e$ are not too large, a useful approximation is:
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ \boxed{r_t \approx i_t - \pi_t^e} \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \textbf{Key implications:}
+    \begin{itemize}
+        \item When $\pi^e = 0$: the real rate equals the nominal rate
+        \item Because $\pi^e$ is typically positive: $r < i$
+        \item For a given $i$: higher $\pi^e$ $\Rightarrow$ lower $r$
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% FISHER EQUATION: DERIVATION
+% ============================================
+\begin{frame}{Fisher Equation: Derivation}
+    \small
+    \textbf{Where does $r \approx i - \pi^e$ come from?}
+
+    \vspace{0.05cm}
+    Start with: $\quad (1 + r) = \frac{1 + i}{1 + \pi^e}$
+
+    \vspace{0.05cm}
+    Multiply both sides by $(1 + \pi^e)$:
+    \[ (1 + r)(1 + \pi^e) = 1 + i \]
+
+    Expand: $\;1 + r + \pi^e + r\pi^e = 1 + i$. The term $r\pi^e$ is negligible, so:
+    \[ r + \pi^e \approx i \]
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ r \approx i - \pi^e \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+\end{frame}
+
+% ============================================
+% EX-ANTE VS EX-POST
+% ============================================
+\begin{frame}{Ex-Ante vs Ex-Post Real Interest Rates}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Ex-ante real rate}}
+
+            \vspace{0.1cm}
+            Based on \textbf{expected} inflation:
+            \[ r^{ante} = i - \pi^e \]
+            This is what matters for \textbf{decisions} --- borrowing, lending, and investment choices are made \textit{before} actual inflation is known.
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Ex-post real rate}}
+
+            \vspace{0.1cm}
+            Based on \textbf{actual} inflation:
+            \[ r^{post} = i - \pi \]
+            This is what borrowers and lenders \textbf{actually experienced} after the fact. It can differ substantially from the ex-ante rate.
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3cm}
+    \begin{keyconcept}
+        The interest rate that enters the \textbf{IS relation} is the \textbf{ex-ante real interest rate} --- because consumption and investment decisions depend on expected real returns.
+    \end{keyconcept}
+\end{frame}
+
+\begin{frame}{Nominal and Real Interest Rates: US Data}
+    \begin{center}
+        \includegraphics[width=0.78\textwidth, height=0.78\textheight, keepaspectratio]{Fig_6.2.jpg}
+    \end{center}
+    \tiny Source: FRED: Nominal interest rate is the 1-year Treasury bill in December of the previous year: Series T B1Y R, (Series T B6M S in December 2001, 2002, 2003, and 2004.) Expected inflation is the 12-month forecast of inflation, using the G D P deflator, from the November O E C D Economic Outlook from the previous year
+\end{frame}
+
+% ============================================
+% ZERO LOWER BOUND IMPLICATION
+% ============================================
+\begin{frame}{The Real Rate and the Zero Lower Bound}
+    \small
+    Recall from Chapter 5: the nominal interest rate cannot easily go below zero.
+
+ 
+
+    \vspace{0.2cm}
+    \textbf{The zero lower bound limits how low the real rate can go:}
+    \begin{itemize}
+        \item If $\pi^e = 2\%$, the real rate cannot fall below $-2\%$
+        \item If $\pi^e = 0\%$, the real rate cannot fall below $0\%$
+        \item \textcolor{accent}{Low expected inflation makes the ZLB constraint \textbf{more binding}}
+    \end{itemize}
+
+     
+\end{frame}
+
+
+
+% ============================================
+% NZ REAL WORLD: NOMINAL VS REAL
+% ============================================
+\begin{frame}{Real-World Application: NZ Nominal vs Real Rates}
+    \small
+    \begin{realworld}
+        \textbf{New Zealand, 2021--2023:}
+        \footnotesize
+        \begin{itemize}
+            \item In mid-2021, the OCR was 0.25\% and inflation expectations were rising to $\sim$3\% --- giving a \textbf{real} OCR of roughly $-2.75\%$
+            \item By mid-2023, the RBNZ had raised the OCR to 5.50\%; with inflation expectations at $\sim$4\%, the real rate was only $\sim$1.5\%
+            \item The \textbf{real} tightening was far less dramatic than the \textbf{nominal} tightening
+        \end{itemize}
+    \end{realworld}
+
+    \vspace{0.1cm}
+    \begin{discussion}
+        \small If a central bank wants to slow the economy, does it need to raise the nominal rate by more or less than the increase in expected inflation? Why?
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% SECTION 6.2: RISK AND RISK PREMIA
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 6.2}}\\[0.3cm]
+        {\large\textcolor{secondary}{Risk and Risk Premia}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% WHY DIFFERENT BORROWERS FACE DIFFERENT RATES
+% ============================================
+\begin{frame}{Why Different Borrowers Face Different Rates}
+    \small
+    Not all loans  are equally safe.
+
+    \vspace{0.2cm}
+    \textbf{Lenders charge a \textcolor{accent}{risk premium} to compensate for:}
+    \begin{itemize}
+        \item The probability the borrower \textbf{defaults} (cannot or will not repay)
+        \item The lender's own \textbf{risk aversion}
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Types of borrowing:}
+    \begin{itemize}
+        \item \textcolor{secondary}{\textbf{Through financial intermediaries:}} Banks develop expertise about borrowers and tailor lending --- they charge a spread above their own cost of funds
+        \item \textcolor{secondary}{\textbf{Direct borrowing (bond markets):}} Large firms issue bonds directly to investors --- investors demand higher yields on riskier bonds
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% DERIVING THE RISK PREMIUM
+% ============================================
+\begin{frame}{Deriving the Risk Premium}
+    \small
+    \textbf{Setup:} Compare a riskless bond/ investment (rate $i$) with a risky bond/ investment  (rate $i + x$) that has probability $p$ of default (total loss).
+
+    \vspace{0.2cm}
+    For an investor to be \textit{indifferent}, the \textbf{expected returns} must be equal:
+
+     
+        \vspace{-0.2cm}
+        \[ (1 + i) = (1 - p)(1 + i + x) + p \cdot 0 \]
+        \vspace{-0.3cm}
+    
+
+    \vspace{0.1cm}
+    Solving for the risk premium $x$:
+    \[ x = \frac{(1 + i) \cdot p}{1 - p} \]
+
+    \vspace{0.2cm}
+    \textbf{Key insight:} The risk premium $x$ increases with a higher probability of default $p$.
+        
+
+    {\footnotesize Note: In practice, risk-averse investors demand \textbf{more} than this --- the actual premium exceeds the ``fair'' compensation for expected losses.}
+\end{frame}
+
+\begin{frame}{Step 1: Start from the expected return condition}
+\[
+(1+i)=(1-p)(1+i+x)+p\cdot 0
+\]
+
+Since \(p\cdot 0=0\), this simplifies to
+\[
+(1+i)=(1-p)(1+i+x)
+\]
+
+Now divide both sides by \((1-p)\):
+\[
+\frac{1+i}{1-p}=1+i+x
+\]
+\end{frame}
+
+\begin{frame}{Step 2: Isolate \(x\)}
+Subtract \((1+i)\) from both sides:
+\[
+x=\frac{1+i}{1-p}-(1+i)
+\]
+
+Factor out \((1+i)\):
+\[
+x=(1+i)\left(\frac{1}{1-p}-1\right)
+\]
+\end{frame}
+
+\begin{frame}{Step 3: Simplify the bracket}
+Put the terms in the bracket over a common denominator:
+\[
+\frac{1}{1-p}-1
+=\frac{1-(1-p)}{1-p}
+=\frac{p}{1-p}
+\]
+
+Therefore,
+\[
+x=(1+i)\frac{p}{1-p}
+\]
+
+So the risk premium is
+\[
+\boxed{x=\frac{(1+i)p}{1-p}}
+\]
+
+\vspace{0.3cm}
+\small This requires \(p\neq 1\).
+\end{frame}
+
+
+% ============================================
+% PRACTICE: RISK PREMIUM
+% ============================================
+\begin{frame}{Practice: Risk Premium Calculation}
+    \begin{practice}
+        Suppose the riskless government bond rate is $i = 4\%$ and a corporate bond has a 2\% probability of default ($p = 0.02$).
+
+        \vspace{0.2cm}
+        \begin{enumerate}
+            \item What is the minimum risk premium $x$ investors require?
+            \item What interest rate must the corporation offer?
+            \item If the default probability rises to 5\%, what happens to $x$?
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \vspace{0.1cm}
+    \footnotesize
+    \textbf{Solutions:}
+    \begin{enumerate}
+        \item $x = \frac{1.04 \times 0.02}{0.98} \approx 2.12\%$
+        \item Rate $= 4\% + 2.12\% = 6.12\%$
+        \item $x = \frac{1.04 \times 0.05}{0.95} \approx 5.47\%$ --- more than doubled!
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Risk Premia in Practice}
+    \begin{center}
+        \includegraphics[width=0.78\textwidth, height=0.78\textheight, keepaspectratio]{Fig_6.3.jpg}
+    \end{center}
+    \tiny Source: FRED: Series DGS10; For AAA and BBB corporate bonds, Bank of America Merrill Lynch Series BAMLC0A4CBBB, BAMLC0A1CAAAEY.
+
+\end{frame}
+
+% ============================================
+% SECTION 6.3: FINANCIAL INTERMEDIARIES
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 6.3}}\\[0.3cm]
+        {\large\textcolor{secondary}{The Role of Financial Intermediaries}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% LEVERAGE
+% ============================================
+\begin{frame}{Financial Intermediaries and Leverage}
+    \small
+    \begin{econdef}
+        \textbf{Leverage} is the ratio of a bank's total assets to its capital (equity). A highly leveraged bank has a thin capital buffer relative to its assets.
+    \end{econdef}
+
+    \vspace{0.3cm}
+    \textbf{Example:} A bank with \$100 in assets and \$5 in capital has leverage ratio of 20:1.
+
+    \vspace{0.2cm}
+    \textbf{Why leverage matters:}
+    \begin{itemize}
+        \item High leverage $\Rightarrow$ small asset losses can \textbf{wipe out capital}
+        \item If assets fall by just 5\%, our example bank is \textbf{insolvent}
+        \item High leverage amplifies both gains \textit{and} losses
+    \end{itemize}
+
+     
+\end{frame}
+
+% ============================================
+% LIQUIDITY AND WHOLESALE FUNDING
+% ============================================
+\begin{frame}{Liquidity Mismatch and Wholesale Funding}
+    \small
+    Banks face a fundamental \textbf{maturity mismatch}:
+    \begin{itemize}
+        \item \textcolor{secondary}{\textbf{Assets}} (loans, mortgages): long-term and \textbf{illiquid}
+        \item \textcolor{accent}{\textbf{Liabilities}} (deposits, wholesale funding): short-term and \textbf{liquid}
+    \end{itemize}
+
+    \vspace{0.1cm}
+    \begin{econdef}
+        \textbf{Wholesale funding}: Banks borrow from other banks or investors (rather than relying only on retail deposits) to finance their assets.
+    \end{econdef}
+
+    \textbf{The danger:}
+    \begin{itemize}
+        \item In a crisis, wholesale lenders can \textbf{refuse to roll over} short-term loans
+        \item Banks are forced to sell illiquid assets at \textbf{fire-sale prices}
+        \item This triggers a \textbf{vicious cycle} of falling asset prices and further distress
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% SECURITISATION
+% ============================================
+ 
+% ============================================
+% SECTION 6.4: EXTENDING THE IS-LM MODEL
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 6.4}}\\[0.3cm]
+        {\large\textcolor{secondary}{Extending the IS-LM Model}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% THE EXTENDED IS-LM
+% ============================================
+\begin{frame}{The Extended IS-LM Model}
+    \small
+    We now incorporate two key distinctions:
+    \begin{enumerate}
+        \item \textbf{Nominal vs real interest rate} ($i$ vs $r$)
+        \item \textbf{Policy rate vs borrowing rate} ($r$ vs $r + x$)
+    \end{enumerate}
+
+    \vspace{0.15cm}
+    \begin{importanteq}
+        \textbf{IS:} \quad $Y = C(Y - T) + I(Y, r + x) + G$
+
+        \vspace{0.1cm}
+        \textbf{LM:} \quad $r = \bar{r}$ \quad (central bank chooses the real policy rate)
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \textbf{Key changes from Chapter 5:}
+    \footnotesize
+    \begin{itemize}
+        \item Investment depends on the \textbf{real borrowing rate} $r + x$, not the nominal policy rate
+        \item The central bank sets the \textbf{real policy rate} $\bar{r}$ (adjusting $i$ for known inflation expectations)
+        \item The risk premium $x$ creates a \textbf{wedge} between the policy rate and the borrowing rate
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% EXTENDED IS-LM DIAGRAM
+% ============================================
+\begin{frame}{The Extended IS-LM: Diagram}
+    \small
+    \begin{center}
+    \begin{tikzpicture}[scale=0.78]
+        % Axes
+        \draw[axis] (-0.3,0) -- (7.0,0) node[right, font=\scriptsize] {Output $Y$};
+        \draw[axis] (0,-0.3) -- (0,5.5) node[above, font=\scriptsize] {Real policy rate $r$};
+
+        % IS curve
+        \draw[curve, thick] (1.0, 4.5) -- (6.0, 0.5);
+        \node[font=\small, right] at (6.1, 0.5) {\textcolor{secondary}{IS$(x)$}};
+
+        % LM curve
+        \draw[curve2, thick] (0.3, 2.5) -- (6.5, 2.5);
+        \node[font=\small, right] at (6.6, 2.5) {\textcolor{accent}{LM}};
+
+        % Equilibrium A
+        \fill[primary] (3.5, 2.5) circle (3pt);
+        \node[above right, font=\scriptsize] at (3.5, 2.5) {$A$};
+
+        % Dashed lines
+        \draw[dashed, thin] (3.5, 2.5) -- (3.5, 0) node[below, font=\scriptsize] {$Y$};
+        \draw[dashed, thin] (3.5, 2.5) -- (0, 2.5) node[left, font=\scriptsize] {$\bar{r}$};
+    \end{tikzpicture}
+    \end{center}
+
+    \vspace{0.1cm}
+    The IS curve is drawn for \textbf{given} $x$. The borrowing rate faced by firms and consumers is $\bar{r} + x$.
+\end{frame}
+
+% ============================================
+% FINANCIAL SHOCK: INCREASE IN x
+% ============================================
+\begin{frame}{A Financial Shock: Increase in the Risk Premium}
+    \small
+    \textbf{What happens if $x$ rises?} (e.g.\ banks become worried about defaults)
+
+    \vspace{0.05cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.70]
+        % Axes
+        \draw[axis] (-0.3,0) -- (7.0,0) node[right, font=\scriptsize] {Output $Y$};
+        \draw[axis] (0,-0.3) -- (0,5.5) node[above, font=\scriptsize] {Real policy rate $r$};
+
+        % Original IS
+        \draw[curve, thick] (1.5, 4.5) -- (6.5, 0.5);
+        \node[font=\small, right] at (6.6, 0.5) {\textcolor{secondary}{IS}};
+
+        % Shifted IS (left)
+        \draw[curve, thick, dashed] (0.5, 4.5) -- (5.5, 0.5);
+        \node[font=\small, left] at (0.8, 4.5) {\textcolor{secondary}{IS$'$}};
+
+        % LM
+        \draw[curve2, thick] (0.3, 2.5) -- (6.8, 2.5);
+        \node[font=\small, right] at (6.9, 2.5) {\textcolor{accent}{LM}};
+
+        % Original equilibrium
+        \fill[primary] (4.0, 2.5) circle (3pt);
+        \node[above right, font=\scriptsize] at (4.0, 2.5) {$A$};
+        \draw[dashed, thin] (4.0, 2.5) -- (4.0, 0) node[below, font=\scriptsize] {$Y$};
+
+        % New equilibrium
+        \fill[accent] (3.0, 2.5) circle (3pt);
+        \node[above left, font=\scriptsize] at (3.0, 2.5) {$A'$};
+        \draw[dashed, thin] (3.0, 2.5) -- (3.0, 0) node[below, font=\scriptsize] {$Y'$};
+
+        % Shift arrow
+        \draw[shift arrow] (4.8, 3.8) -- (3.8, 3.8);
+        \node[font=\tiny, above] at (4.3, 3.85) {$x \uparrow$};
+    \end{tikzpicture}
+    \end{center}
+
+    
+    $\uparrow$  in $x$ $\Rightarrow$  $\uparrow$  the borrowing rate $\Rightarrow$ investment $\downarrow$ $\Rightarrow$ IS shifts \textbf{left} $\Rightarrow$ output falls from $Y$ to $Y'$.
+\end{frame}
+
+% ============================================
+% MONETARY POLICY RESPONSE
+% ============================================
+\begin{frame}{Monetary Policy Response to a Financial Shock}
+    \small
+    \textbf{Can the central bank offset the increase in $x$?}
+
+    \vspace{0.05cm}
+    \begin{center}
+        \includegraphics[width=0.58\textwidth, height=0.52\textheight, keepaspectratio]{Fig_6.6.jpg}
+    \end{center}
+
+    {\footnotesize The central bank cuts $\bar{r}$ to $\bar{r}'$, shifting LM down. If the cut is large enough, output returns to $Y$. But the \textbf{zero lower bound} may limit how far $r$ can fall.}
+\end{frame}
+
+ 
+% ============================================
+% SECTION 6.5: FROM HOUSING TO FINANCIAL CRISIS
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 6.5}}\\[0.3cm]
+        {\large\textcolor{secondary}{From a Housing Problem to a Financial Crisis}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% THE HOUSING BUBBLE
+% ============================================
+\begin{frame}{The US Housing Bubble}
+    \small
+    \textbf{What happened in the 2000s?}
+
+    \vspace{0.1cm}
+    \footnotesize
+    \begin{enumerate}
+        \item \textbf{Low interest rates} in the early 2000s stimulated housing demand
+        \item Mortgage lenders increasingly made loans to \textbf{risky borrowers} --- so-called \textcolor{accent}{\textbf{subprime mortgages}}
+        \item Housing prices rose sharply from 2000 to 2006
+        \item From 2006, prices began to fall
+        \item Many mortgages went \textbf{underwater} (mortgage $>$ house value)
+        \item Borrowers defaulted en masse $\Rightarrow$ lenders faced huge losses
+    \end{enumerate}
+
+    \vspace{0.1cm}
+    \begin{thinkaboutit}
+        \small How could a decline in housing prices in the US lead to a \textbf{global} financial crisis? What was the transmission mechanism?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% WHY THE FINANCIAL SYSTEM AMPLIFIED THE SHOCK
+% ============================================
+\begin{frame}{Why the Financial System Amplified the Shock}
+    \small
+    Three features of the financial system turned a housing problem into a systemic crisis:
+
+    \vspace{0.1cm}
+    \begin{columns}[T]
+        \begin{column}{0.32\textwidth}
+            \textcolor{secondary}{\textbf{1. High Leverage}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            Banks had thin capital buffers. Small asset losses wiped out equity. Bank managers had incentives to take excessive risk.
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \textcolor{accent}{\textbf{2. Securitisation}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            MBS and CDOs spread risk widely but also spread \textbf{uncertainty} --- nobody knew who held the toxic assets. Rating agencies underestimated risk.
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \textcolor{success}{\textbf{3. Wholesale Funding}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            Banks relied on short-term wholesale borrowing. When confidence collapsed, this funding evaporated --- forcing fire sales of illiquid assets.
+        \end{column}
+    \end{columns}
+
+    \vspace{0.1cm}
+    \begin{keyconcept}
+        \small The combination of high leverage, opaque securitised products, and fragile funding created a \textbf{perfect storm} --- each element reinforced the others.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% THE CRISIS: CONFIDENCE COLLAPSE
+% ============================================
+\begin{frame}{The Crisis: Confidence Collapse and Demand Shock}
+    \small
+    The financial crisis led to a \textbf{massive} leftward shift of the IS curve:
+
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \textcolor{accent}{\textbf{Risk premium $x$ surged:}} Banks stopped lending to each other; spreads on corporate bonds spiked
+        \item \textcolor{accent}{\textbf{Confidence collapsed:}} Both consumer and business confidence fell sharply in 2008--09
+        \item \textcolor{accent}{\textbf{Wealth effects:}} Falling house and stock prices reduced consumption
+        \item \textcolor{accent}{\textbf{Credit crunch:}} Even creditworthy borrowers could not get loans
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{In IS-LM terms:}
+    \begin{itemize}
+        \item $x \uparrow$ shifted IS left (higher borrowing costs)
+        \item Falling confidence and wealth shifted IS further left (lower $C$ and $I$ at every rate)
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% POLICY RESPONSE
+% ============================================
+\begin{frame}{The Policy Response}
+    \small
+    \textbf{Three types of policy were deployed:}
+
+    \vspace{0.1cm}
+    \textcolor{secondary}{\textbf{1. Financial Policy}} (reduce $x$):
+    \begin{itemize}
+        \item Deposit insurance increased (US: \$100K $\to$ \$250K)
+        \item Central banks provided emergency liquidity facilities
+        \item Government recapitalised banks (TARP in the US)
+    \end{itemize}
+
+    \vspace{0.1cm}
+    \textcolor{secondary}{\textbf{2. Monetary Policy}} (lower $\bar{r}$):
+    \begin{itemize}
+        \item US federal funds rate cut to zero by December 2008
+        \item Unconventional policy: QE to directly lower borrowing rates
+    \end{itemize}
+
+    \vspace{0.1cm}
+    \textcolor{secondary}{\textbf{3. Fiscal Policy}} (shift IS right):
+    \begin{itemize}
+        \item US: American Recovery and Reinvestment Act (2009) --- \$789 billion
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% GFC IN IS-LM DIAGRAM
+% ============================================
+\begin{frame}{The GFC in the Extended IS-LM Framework}
+    \begin{center}
+        \includegraphics[width=0.82\textwidth, height=0.68\textheight, keepaspectratio]{Fig_6.9.jpg}
+    \end{center}
+\end{frame}
+
+% ============================================
+% NZ AND THE GFC
+% ============================================
+\begin{frame}{New Zealand and the Global Financial Crisis}
+    \small
+    \begin{realworld}
+        \textbf{NZ during the GFC (2008--09):}
+
+        \vspace{0.1cm}
+        \begin{itemize}
+            \item The RBNZ cut the OCR from 8.25\% (July 2008) to 2.50\% (April 2009)
+            \item NZ entered recession in early 2008 --- GDP fell for six consecutive quarters
+          %  \item The government introduced a \$12.7 billion fiscal stimulus package
+            \item NZ's well-regulated banking system avoided the worst of the financial turmoil, but the economy was hit through trade channels (commodity prices fell) and confidence effects
+        \end{itemize}
+
+        \vspace{0.1cm}
+        NZ banks were less exposed to subprime and securitised products than US or European banks, but the \textbf{real economy} was still significantly affected.
+    \end{realworld}
+\end{frame}
+
+% ============================================
+% LESSONS FROM THE CRISIS
+% ============================================
+\begin{frame}{Lessons from the Global Financial Crisis}
+    \small
+    \begin{enumerate}
+        \item \textbf{The financial system matters for macroeconomics}
+
+        We cannot assume all interest rates move with the policy rate --- risk premia can spike suddenly
+
+        \item \textbf{Leverage and liquidity mismatch create fragility}
+
+        High leverage and reliance on short-term wholesale funding make the system vulnerable to runs
+
+        \item \textbf{Monetary policy alone may not be enough}
+
+        When the ZLB binds, fiscal and financial policies are essential complements
+
+        \item \textbf{Regulation matters}
+
+        Post-crisis reforms (higher capital requirements, stress tests, macroprudential tools) aim to reduce the likelihood and severity of future crises
+    \end{enumerate}
+\end{frame}
+
+% ============================================
+% NZ MACROPRUDENTIAL
+% ============================================
+\begin{frame}{New Zealand's Post-Crisis Regulatory Response}
+    \small
+    \begin{realworld}
+        \textbf{NZ macroprudential tools:}
+        \footnotesize
+        \vspace{0.05cm}
+        Since the GFC, the RBNZ has introduced several macroprudential policies:
+        \begin{itemize}
+            \item \textbf{LVR restrictions} (2013): Limit high-LVR mortgage lending to reduce housing-related financial risk
+            \item \textbf{Debt-to-income (DTI) restrictions} (2024): Cap borrowing relative to income
+            \item \textbf{Counter-cyclical capital buffer}: Require banks to hold extra capital in good times
+            \item \textbf{Open Bank Resolution (OBR) policy}: Pre-position for orderly resolution of a failing bank
+        \end{itemize}
+
+        These tools aim to keep the risk premium $x$ from spiking in bad times.
+    \end{realworld}
+\end{frame}
+
+% ============================================
+% SUMMARY
+% ============================================
+\begin{frame}{Summary}
+    \begin{enumerate}
+        \item The \textbf{real interest rate} $r \approx i - \pi^e$ is what matters for spending decisions
+
+        \item Borrowers face a rate equal to the policy rate \textbf{plus a risk premium}: $r + x$
+
+        \item Financial intermediaries can amplify shocks through \textbf{leverage}, \textbf{securitisation}, and \textbf{liquidity mismatch}
+
+        \item In the extended IS-LM:
+        \begin{itemize}
+            \item An increase in $x$ shifts IS left $\Rightarrow$ output falls
+            \item The central bank can cut $\bar{r}$ (shift LM down), but the ZLB limits this
+        \end{itemize}
+
+        \item The GFC showed that \textbf{financial, monetary, and fiscal policy} may all be needed to respond to a financial crisis
+    \end{enumerate}
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEMS
+% ============================================
+\begin{frame}{Practice Problem 1}
+    \begin{practice}
+        Suppose the nominal interest rate is 6\% and expected inflation is 4\%.
+
+        \vspace{0.1cm}
+        \begin{enumerate}
+            \item Calculate the (approximate) real interest rate.
+            \item If expected inflation rises to 7\% but the nominal rate stays at 6\%, what is the new real rate?
+            \item What does this imply for borrowers and lenders?
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \footnotesize
+    \textbf{Solutions:} (1) $r \approx 6\% - 4\% = 2\%$. \quad (2) $r \approx 6\% - 7\% = -1\%$. \quad (3) Borrowers repay in depreciated money (gain); lenders lose purchasing power. Negative real rates encourage borrowing.
+\end{frame}
+
+\begin{frame}{Practice Problem 2}
+    \small
+    \begin{practice}
+        \footnotesize Using the extended IS-LM model, explain what happens when there is a sudden increase in financial market uncertainty (e.g.\ a bank failure):
+        \begin{enumerate}
+            \item What happens to the risk premium $x$?
+            \item Which curve shifts, and in which direction?
+            \item What happens to output?
+            \item What can the central bank do? What limits its response?
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \footnotesize
+    \textbf{Solutions:} (1) $x$ increases. \quad (2) IS shifts \textbf{left} (higher borrowing rate $\Rightarrow$ lower $I$). \quad (3) Output \textbf{falls}. \quad (4) Cut $\bar{r}$ (shift LM down) --- but limited by the ZLB; fiscal and financial policies then needed.
+\end{frame}
+
+\begin{frame}{Practice Problem 3}
+\small
+    \begin{practice}
+        In 2020, the RBNZ cut the OCR to 0.25\%. At the time, inflation expectations were approximately 1.5\%.
+
+        \vspace{0.1cm}
+        \begin{enumerate}
+            \item What was the approximate real policy rate?
+            \item If the risk premium for business lending was 3\%, what was the real borrowing rate for firms?
+            \item If inflation expectations had been 0\% instead of 1.5\%, how would this have changed the effectiveness of the OCR cut?
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \footnotesize
+    \textbf{Solutions:} (1) $r \approx 0.25\% - 1.5\% = -1.25\%$. \quad (2) Real borrowing rate $= -1.25\% + 3\% = 1.75\%$. \quad (3) With $\pi^e = 0\%$: $r \approx 0.25\%$. The real rate floor is higher, making the OCR cut \textbf{less effective}.
+\end{frame}
+
+% ============================================
+% END
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{End of Chapter 6}}\\[0.3cm]
+        {\large\textcolor{secondary}{Next: Chapters 7 --- The IS-LM-PC Model}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+\end{document}

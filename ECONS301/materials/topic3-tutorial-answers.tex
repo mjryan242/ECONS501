@@ -1,0 +1,409 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mdframed}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\geometry{a4paper, margin=2.5cm}
+
+% Colour for answer boxes
+\definecolor{answerblue}{RGB}{235,243,254}
+\definecolor{answerborder}{RGB}{45,62,80}
+
+\newmdenv[
+    backgroundcolor=answerblue,
+    linecolor=answerborder,
+    linewidth=1.2pt,
+    roundcorner=4pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+]{answerbox}
+
+\title{\textbf{Topic 3 Tutorial --- Suggested Answers}}
+\author{ECONS301: Macroeconomics}
+\date{2025}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{This answer key covers material from Topics 7 (Labour Market), 8 (Phillips Curve), and 9 (IS--LM--PC Model).}
+
+% ============================================================
+\section{True, False or Uncertain?}
+% ============================================================
+
+\begin{enumerate}
+
+% ---- Q1 ----
+\item \textit{For a given country, the natural rate of unemployment is constant through time.}
+
+\begin{answerbox}
+\textbf{False} (or at best Uncertain).
+
+The natural rate of unemployment $u_n$ is determined by the structural features of the labour market:
+\[
+u_n = \frac{m + z}{\alpha}
+\]
+where $m$ is the markup of prices over wages, $z$ captures factors affecting the wage-setting relation (unemployment benefits, union power, employment protection legislation), and $\alpha$ measures the sensitivity of wages to unemployment.
+
+Because $m$ and $z$ can change over time --- through policy reforms, changes in union coverage, shifts in benefit generosity, or sectoral restructuring --- the natural rate is \emph{not} constant. For example, European NAIRU estimates rose sharply after the oil shocks of the 1970s and fell following labour-market deregulation in the 1990s. In New Zealand, the natural rate fell noticeably after the labour market reforms of the late 1980s and early 1990s.
+\end{answerbox}
+
+% ---- Q2 ----
+\item \textit{When inflation expectations are anchored, the Phillips curve relation is between the change in inflation and unemployment.}
+
+\begin{answerbox}
+\textbf{False.}
+
+The two cases need to be kept clearly distinct:
+
+\medskip
+\textbf{Anchored expectations} ($\pi^e_t = \pi^*$, the central bank's target):
+\[
+\pi_t = \pi^* + (m+z) - \alpha u_t = \pi^* - \alpha(u_t - u_n)
+\]
+This gives a relationship between the \emph{level} of inflation and the unemployment rate. Inflation is above target when $u < u_n$ and below target when $u > u_n$.
+
+\medskip
+\textbf{Adaptive expectations} ($\pi^e_t = \pi_{t-1}$):
+\[
+\pi_t - \pi_{t-1} = -\alpha(u_t - u_n)
+\]
+This gives a relationship between the \emph{change} in inflation and unemployment.
+
+The statement incorrectly assigns the ``change in inflation'' characterisation to the anchored-expectations case. It is the \emph{adaptive expectations} case that produces $\Delta\pi = f(u)$.
+\end{answerbox}
+
+% ---- Q3 ----
+\item \textit{The original Phillips curve relation has proven to be very stable through time.}
+
+\begin{answerbox}
+\textbf{False.}
+
+The original 1958 Phillips curve --- a stable negative relationship between the unemployment rate and the rate of wage (and price) inflation --- appeared to hold well through the 1960s. However, it broke down dramatically in the 1970s:
+
+\begin{itemize}
+    \item The \textbf{oil price shocks} of 1973--74 and 1979 shifted the curve outward, producing stagflation: high unemployment \emph{and} high inflation simultaneously.
+    \item As inflation rose persistently through the late 1960s, agents updated their \textbf{inflation expectations} upward. Once $\pi^e > 0$, the original curve (implicitly assuming $\pi^e = 0$) no longer described observed data.
+    \item Increased \textbf{wage indexation} in some countries amplified the wage-price spiral.
+\end{itemize}
+
+The breakdown of the original curve was one of the most important empirical failures in post-war macroeconomics, motivating the incorporation of inflation expectations into the modern Phillips curve.
+\end{answerbox}
+
+% ---- Q4 ----
+\item \textit{If $u - u_n$ is greater than zero, then $y - y_n$ is greater than zero.}
+
+\begin{answerbox}
+\textbf{False.}
+
+By \textbf{Okun's Law}, output and unemployment gaps have \emph{opposite} signs. When unemployment is above its natural rate, output is below potential:
+\[
+u - u_n > 0 \quad \Longrightarrow \quad Y - Y_n < 0
+\]
+Intuitively, if unemployment is high, fewer workers are employed, so less output is produced. The statement reverses the sign of this relationship.
+
+\medskip
+More precisely, Okun's Law states:
+\[
+Y - Y_n \approx -\beta(u - u_n), \qquad \beta > 0
+\]
+so a positive unemployment gap ($u > u_n$) implies a \emph{negative} output gap ($Y < Y_n$).
+\end{answerbox}
+
+% ---- Q5 ----
+\item \textit{At the natural rate of unemployment, inflation is equal to expected inflation.}
+
+\begin{answerbox}
+\textbf{True.}
+
+Starting from the general Phillips curve:
+\[
+\pi_t = \pi^e_t + (m + z) - \alpha u_t
+\]
+Substituting the definition $u_n = (m+z)/\alpha$:
+\[
+\pi_t = \pi^e_t + \alpha u_n - \alpha u_t = \pi^e_t - \alpha(u_t - u_n)
+\]
+At $u_t = u_n$, the last term vanishes and we obtain:
+\[
+\pi_t = \pi^e_t
+\]
+So at the natural rate of unemployment, actual inflation equals expected inflation. This is the defining property of the medium-run equilibrium: there is no systematic gap between what was expected and what occurred.
+\end{answerbox}
+
+% ---- Q6 ----
+\item \textit{In medium-run equilibrium, the inflation rate is equal to zero.}
+
+\begin{answerbox}
+\textbf{False.}
+
+In medium-run equilibrium, $u = u_n$ and $Y = Y_n$, which implies $\pi_t = \pi^e_t$: inflation equals \emph{expected} inflation. It does not need to equal zero.
+
+If the central bank targets $\pi^* = 2\%$, and expectations are anchored at $\pi^* = 2\%$, then medium-run equilibrium features $\pi = 2\%$, not zero. Inflation equals zero only in the special case of a zero inflation target --- which is not the standard practice of inflation-targeting central banks such as the Reserve Bank of New Zealand (target midpoint: 2\%).
+\end{answerbox}
+
+% ---- Q7 ----
+\item \textit{The central bank can always act to keep output at potential output.}
+
+\begin{answerbox}
+\textbf{False} (or Uncertain).
+
+Several constraints limit the central bank's ability to maintain $Y = Y_n$:
+
+\begin{itemize}
+    \item \textbf{Zero lower bound (ZLB):} The nominal interest rate cannot fall below zero (or, with unconventional policy, only slightly negative). If the natural rate of interest $r_n$ falls sufficiently --- as occurred in 2009--2015 and again in 2020 --- the central bank may be unable to lower rates enough to close a negative output gap.
+
+    \item \textbf{Supply-side shocks:} If a shock permanently lowers $Y_n$ (e.g.\ higher markups raise $u_n$), attempting to hold $Y$ at the \emph{old} $Y_n$ would require producing above new potential, generating ever-accelerating inflation. The central bank must accept lower output, not fight it with demand stimulus.
+
+    \item \textbf{Implementation lags:} Monetary policy affects output with long and variable lags, so the central bank cannot fine-tune output in real time.
+
+    \item \textbf{Credibility and expectations:} If attempts to stabilise output are perceived as tolerating higher inflation, inflation expectations become unanchored, making the stabilisation task harder.
+\end{itemize}
+
+In short, monetary policy is a powerful but imperfect tool with well-defined limits.
+\end{answerbox}
+
+\end{enumerate}
+
+% ============================================================
+\section{Multiple Choice}
+% ============================================================
+
+\begin{enumerate}
+
+% ---- MC1 ----
+\item \textbf{In the wage-setting relation, the nominal wage tends to decrease when\ldots}
+
+\begin{answerbox}
+\textbf{Answer: C) unemployment benefits decrease.}
+
+The wage-setting relation is:
+\[
+W = P^e \cdot F(u, z), \qquad F_u < 0,\; F_z > 0
+\]
+where $z$ captures factors that increase workers' bargaining power (unemployment benefits, employment protection, union coverage). A fall in unemployment benefits reduces $z$, which reduces the nominal wage that firms must pay to attract workers.
+
+\medskip
+Ruling out the other options:
+\begin{itemize}
+    \item A) Higher price level $P$ raises $W$ (workers demand compensation for lost real wages).
+    \item B) Higher minimum wage raises $W$.
+    \item D) Lower unemployment $u$ raises $W$ (tighter labour market increases worker bargaining power).
+\end{itemize}
+\end{answerbox}
+
+% ---- MC2 ----
+\item \textbf{The natural level of employment ($N$) will increase when which of the following occurs?}
+
+\begin{answerbox}
+\textbf{Answer: C) a reduction in unemployment benefits.}
+
+The natural rate of unemployment is $u_n = (m+z)/\alpha$. Natural employment is:
+\[
+N_n = L(1 - u_n) = L\!\left(1 - \frac{m+z}{\alpha}\right)
+\]
+For $N_n$ to increase, $u_n$ must fall. This requires either a fall in $m$ (lower markup) or a fall in $z$ (lower unemployment benefits or other labour market frictions).
+
+\medskip
+Option C (lower benefits) reduces $z$, lowering $u_n$ and raising $N_n$. \\
+Option A (higher actual unemployment) has no effect on the \emph{natural} level. \\
+Option B (higher markup $m$) raises $u_n$ and \emph{lowers} $N_n$.
+\end{answerbox}
+
+% ---- MC3 ----
+\item \textbf{Given $\pi_t = \pi^e_t + (m+z) - \alpha u_t$, the natural rate of unemployment equals\ldots}
+
+\begin{answerbox}
+\textbf{Answer: E) $(m + z)/\alpha$.}
+
+At the natural rate, $\pi_t = \pi^e_t$ (inflation equals expected inflation), so:
+\[
+0 = (m + z) - \alpha u_n \quad\Longrightarrow\quad u_n = \frac{m+z}{\alpha}
+\]
+The natural rate rises with the markup $m$ (which pushes up prices relative to wages) and with $z$ (which pushes up wages demanded by workers), and falls with $\alpha$ (a higher $\alpha$ means unemployment disciplines wages more strongly).
+\end{answerbox}
+
+% ---- MC4 ----
+\item \textbf{Which of the following will tend to occur as a result of a reduction in the proportion of workers with indexed wages?}
+
+\begin{answerbox}
+\textbf{Answer: D) a given change in the unemployment rate will cause a relatively smaller change in the inflation rate.}
+
+Let $\gamma$ denote the proportion of workers with indexed wages. The Phillips curve with indexation is:
+\[
+\pi - \pi^* = -\frac{\alpha}{1 - \gamma}(u - u_n)
+\]
+The slope of the Phillips curve in $(u, \pi)$ space is $\frac{\alpha}{1-\gamma}$. When $\gamma$ falls (fewer indexed wages), $(1-\gamma)$ rises, so the coefficient $\frac{\alpha}{1-\gamma}$ \emph{decreases}. This means the Phillips curve becomes \textbf{flatter}: a given change in $u - u_n$ now causes a \emph{smaller} change in $\pi - \pi^*$.
+
+Intuitively, wage indexation amplifies the wage-price spiral --- any initial inflation feeds directly back into wage costs, pushing inflation higher still. With less indexation, this feedback loop is weaker and inflation is less sensitive to labour market tightness.
+
+Options A and B (effects on the unemployment rate level) are not direct consequences of changing $\gamma$. Option C (lower inflation level) is not guaranteed: the level of inflation in equilibrium is determined by the central bank's target, not by $\gamma$.
+\end{answerbox}
+
+% ---- MC5 ----
+\item \textbf{Which of the following explains why the original Phillips curve ``broke down'' in the 1970s?}
+
+\begin{answerbox}
+\textbf{Answer: A) Individuals changed the way they formed expectations of inflation.}
+
+The original Phillips curve implicitly assumed $\pi^e = 0$: workers and firms expected zero inflation when setting wages and prices. This gave a stable downward-sloping relationship between inflation and unemployment.
+
+As inflation rose steadily through the late 1960s, agents began to incorporate \emph{past} inflation into their expectations (adaptive expectations: $\pi^e_t = \pi_{t-1}$). The Phillips curve shifted upward as $\pi^e$ rose, and the original stable relationship disappeared. Stagflation in the 1970s --- high unemployment \emph{and} high inflation --- was the result.
+
+\medskip
+Option B (more wage indexation) was a contributing factor in some countries but is not the primary explanation in Blanchard's treatment. \\
+Option C is incorrect: the breakdown occurred precisely because people \emph{stopped} assuming $\pi^e = 0$. \\
+Option D describes the Volcker disinflation of the early 1980s, which ended high inflation but came \emph{after} the original curve had already broken down.
+\end{answerbox}
+
+% ---- MC6 ----
+\item \textbf{The Phillips curve shows that when the unemployment rate is lower than the natural rate:}
+
+\begin{answerbox}
+\textbf{Answer: C) inflation is higher than expected.}
+
+From the Phillips curve:
+\[
+\pi_t = \pi^e_t - \alpha(u_t - u_n)
+\]
+When $u_t < u_n$, the term $-\alpha(u_t - u_n) > 0$, so:
+\[
+\pi_t > \pi^e_t
+\]
+Actual inflation \emph{exceeds} expected inflation. Tight labour markets give workers stronger bargaining power, pushing wages above what was anticipated, which firms pass on as higher prices.
+\end{answerbox}
+
+\end{enumerate}
+
+% ============================================================
+\section{Long Answer: IS--LM--PC Analysis}
+% ============================================================
+
+\noindent In the IS--LM--PC model:
+\begin{itemize}
+    \item \textbf{IS} determines output given the real interest rate: $Y = Y(r)$ (downward-sloping in $r$).
+    \item \textbf{LM/Policy rule}: the central bank sets the real interest rate $r$ to target inflation $\pi^*$.
+    \item \textbf{PC}: $\pi_t = \pi^e_t - \alpha(u_t - u_n) \equiv \pi^e_t + \beta(Y_t - Y_n)$, with $\beta > 0$.
+\end{itemize}
+In the short run, the central bank holds $r$ fixed; output and inflation are determined by IS and PC. In the medium run, the central bank adjusts $r$ until $Y = Y_n$, $u = u_n$, and $\pi = \pi^e = \pi^*$.
+
+\bigskip
+
+\begin{enumerate}
+
+% ---- LA1 ----
+\item \textbf{The government cuts business tax.}
+
+\begin{answerbox}
+\textbf{Mechanism:} Lower business taxes raise the after-tax return on investment, increasing firms' desired investment spending at any real interest rate.
+
+\medskip
+\textbf{Short run} (central bank holds $r = r_n$):
+\begin{itemize}
+    \item The IS curve shifts \textbf{right}: higher investment raises aggregate demand.
+    \item Output rises above potential: $Y > Y_n$.
+    \item From the PC, $Y > Y_n \Rightarrow \pi > \pi^*$: inflation rises above target.
+\end{itemize}
+
+\textbf{Central bank response:}
+\begin{itemize}
+    \item The central bank observes $\pi > \pi^*$ and raises $r$ above $r_n$.
+    \item Higher $r$ reduces investment and output, moving back along the (shifted) IS curve.
+    \item Adjustment continues until $Y = Y_n$ again.
+\end{itemize}
+
+\textbf{Medium-run equilibrium:}
+\begin{itemize}
+    \item Output: $Y = Y_n$ (unchanged --- potential output is unaffected by the tax cut).
+    \item Inflation: $\pi = \pi^*$ (returned to target).
+    \item Real interest rate: \textbf{higher} than before ($r > r_n$). The IS curve has shifted right, so a higher interest rate is needed to maintain $Y = Y_n$.
+    \item Composition of output shifts toward investment (lower tax) and away from other interest-sensitive spending (higher $r$).
+\end{itemize}
+
+\textbf{Summary:} SR --- $Y\uparrow$, $\pi\uparrow$; then CB raises $r$; MR --- $Y = Y_n$, $\pi = \pi^*$, $r\uparrow$.
+\end{answerbox}
+
+% ---- LA2 ----
+\item \textbf{The government issues shelter-in-place orders (lockdowns).}
+
+\begin{answerbox}
+\textbf{Mechanism:} Lockdowns prevent households from spending on services (hospitality, retail, transport) and force businesses to curtail operations. Both consumption and investment fall at any given real interest rate.
+
+\medskip
+\textbf{Short run} (central bank holds $r = r_n$ initially):
+\begin{itemize}
+    \item The IS curve shifts \textbf{left}: lower $C$ and $I$ reduce aggregate demand.
+    \item Output falls below potential: $Y < Y_n$.
+    \item From the PC, $Y < Y_n \Rightarrow \pi < \pi^*$: inflation falls below target (deflationary pressure).
+\end{itemize}
+
+\textbf{Central bank response:}
+\begin{itemize}
+    \item The central bank observes $\pi < \pi^*$ and cuts $r$ below $r_n$.
+    \item Lower $r$ stimulates investment, moving output back up along the (shifted) IS curve.
+    \item \textbf{Zero lower bound (ZLB) risk:} if the IS shifts far enough left, the required $r$ may fall below zero. If the ZLB binds, the central bank cannot cut rates sufficiently, and output remains below $Y_n$ --- a prolonged recession with deflationary risk. This was the practical concern during COVID-19 lockdowns in 2020.
+\end{itemize}
+
+\textbf{Medium-run equilibrium} (assuming no ZLB):
+\begin{itemize}
+    \item Output: $Y = Y_n$.
+    \item Inflation: $\pi = \pi^*$.
+    \item Real interest rate: \textbf{lower} ($r < r_n$). The IS has shifted left, requiring a lower rate to support $Y = Y_n$.
+\end{itemize}
+
+\textbf{Note on supply effects:} Lockdowns may also reduce the productive capacity of the economy (business failures, labour-market scarring), lowering $Y_n$ itself. In that case, even restoring $Y = Y_n$ leaves the economy at a lower level of output than before. The IS--LM--PC model, which treats $Y_n$ as given, understates this longer-run cost.
+
+\medskip
+\textbf{Summary:} SR --- $Y\downarrow$, $\pi\downarrow$; CB cuts $r$; MR --- $Y = Y_n$, $\pi = \pi^*$, $r\downarrow$ (unless ZLB binds).
+\end{answerbox}
+
+% ---- LA3 ----
+\item \textbf{If monopoly power in the economy (and hence markups) increase.}
+
+\begin{answerbox}
+\textbf{Mechanism:} This is a \emph{supply-side} shock. A higher markup $m$ shifts the price-setting relation: firms charge more over wages, reducing real wages at every unemployment rate. In the WS--PS diagram, the PS curve shifts \emph{down}, raising the natural rate of unemployment:
+\[
+u_n = \frac{m + z}{\alpha} \uparrow \quad\Longrightarrow\quad Y_n \downarrow
+\]
+Potential output falls permanently.
+
+\medskip
+\textbf{Short run:}
+\begin{itemize}
+    \item The PC shifts \textbf{up}: at the original output level $Y = Y_n^{\text{old}}$, which is now \emph{above} the new lower potential $Y_n^{\text{new}}$, the economy is running hot.
+    \item Inflation rises above $\pi^*$: $\pi > \pi^*$.
+    \item The central bank, observing higher inflation, raises $r$ to reduce output.
+\end{itemize}
+
+\textbf{Central bank response and medium run:}
+\begin{itemize}
+    \item The CB raises $r$ to bring output down to the new (lower) $Y_n^{\text{new}}$.
+    \item In medium-run equilibrium: $Y = Y_n^{\text{new}} < Y_n^{\text{old}}$, $u = u_n^{\text{new}} > u_n^{\text{old}}$, $\pi = \pi^*$.
+    \item The real interest rate needed to sustain the new equilibrium may also change (lower $Y_n$ affects the natural rate of interest $r_n$).
+\end{itemize}
+
+\textbf{Key insight --- stagflation:}
+\begin{itemize}
+    \item This shock produces \textbf{stagflation} during the transition: inflation rises while output falls and unemployment rises.
+    \item Unlike a demand shock (where the central bank can restore both $Y = Y_n$ and $\pi = \pi^*$ simultaneously), a supply shock forces a \emph{trade-off}: fighting inflation (by raising $r$) pushes output further below the old potential.
+    \item The correct policy is to accept the lower $Y_n^{\text{new}}$ and stabilise inflation at $\pi^*$, not to try to maintain the old output level.
+\end{itemize}
+
+\textbf{Historical parallel:} The oil price shocks of the 1970s are the canonical example. Oil is an input to production, and higher oil prices acted like higher markups --- shifting the PS curve down and raising $u_n$. Central banks that tried to prevent output from falling ended up with accelerating inflation (as in the US in 1973--74), while those that raised rates aggressively suffered severe recessions.
+
+\medskip
+\textbf{Summary:} PC shifts up → SR inflationary pressure even as $Y$ falls; CB raises $r$; MR --- $Y\downarrow$ (permanently), $u\uparrow$ (permanently), $\pi = \pi^*$, $r$ adjusts. Classic stagflation dynamic during transition.
+\end{answerbox}
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,701 @@
+% ==============================================================================
+% Lecture18_OpenGoodsMarket.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 18
+% The Goods Market in an Open Economy
+%
+% University of Waikato -- ECONS301: Macroeconomics
+% Colour scheme matches econs301-template.sty
+%
+% Compiled: xelatex (3-pass)
+%   cd Slides && TEXINPUTS=../Preambles;; xelatex -interaction=nonstopmode Lecture18_OpenGoodsMarket.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes, decorations.pathreplacing}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% TIKZ STYLES
+% ============================================
+\tikzset{
+    axis/.style={-{Stealth}, thick, primary},
+    curve/.style={thick, secondary},
+    curve2/.style={thick, accent},
+    shift arrow/.style={-{Stealth}, thick, success, dashed},
+    equilibrium/.style={fill=accent, draw=accent, circle, inner sep=2pt},
+}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newenvironment{importanteq}{%
+    \begin{alertblock}{\textbf{Key Equation}}}{\end{alertblock}}
+
+\newenvironment{thinkaboutit}{%
+    \begin{block}{\textbf{Think About It}}}{\end{block}}
+
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{\end{block}}
+
+\newenvironment{realworld}{%
+    \begin{exampleblock}{\textbf{Real-World Application}}}{\end{exampleblock}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{The Goods Market in an Open Economy}
+\subtitle{Chapter 18}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 18}{The Goods Market in an Open Economy}
+
+
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item The US recession in 2009 led to a \textbf{world recession}.
+    \item Countries around the world feared a US recession not just for
+          the US, but for themselves:
+          \begin{itemize}
+            \item A US recession $\Rightarrow$ lower US imports $\Rightarrow$
+                  lower exports for trading partners $\Rightarrow$ weaker
+                  growth abroad.
+          \end{itemize}
+  \end{itemize}
+
+  \vspace{0.5em}
+  To understand these links we must expand the goods market model from
+  Chapter 3 to account for \textbf{openness}.
+
+
+\end{frame}
+
+% ==============================================================================
+\section{18.1 The IS Relation in the Open Economy}
+% ==============================================================================
+
+\sectionframe{Section 18.1}{The IS Relation in the Open Economy}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Demand for Domestic Goods}
+
+  In a \textbf{closed} economy: $Z = C + I + G$
+
+  \vspace{0.4em}
+  In an \textbf{open} economy we make two adjustments:
+  \begin{enumerate}
+    \item \textbf{Subtract imports} --- part of $C+I+G$ falls on foreign goods.
+    \item \textbf{Add exports} --- foreign demand for our goods.
+  \end{enumerate}
+
+  \begin{importanteq}
+    \[
+      Z = C + I + G - \underbrace{\frac{IM(Y,\,\varepsilon)}{\varepsilon}}_{\text{import value}}
+          + \underbrace{X(Y^*,\,\varepsilon)}_{\text{exports}}
+    \]
+  \end{importanteq}
+
+  \vspace{0.2em}
+  \footnotesize $IM$ is measured in units of foreign goods; dividing by $\varepsilon$
+  converts to domestic goods. $\varepsilon = EP/P^*$ is the real exchange rate.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Imports and Exports}
+
+  \begin{block}{\textbf{Imports:} $IM = IM(Y,\,\varepsilon)$}
+    \begin{itemize}
+      \item $\uparrow Y$ $\Rightarrow$ $\uparrow IM$ \quad (higher income raises demand for all goods, including foreign)
+      \item $\uparrow \varepsilon$ $\Rightarrow$ $\uparrow IM$ \quad (real appreciation makes foreign goods cheaper)
+    \end{itemize}
+  \end{block}
+
+  \vspace{0.4em}
+  \begin{block}{\textbf{Exports:} $X = X(Y^*,\,\varepsilon)$}
+    \begin{itemize}
+      \item $\uparrow Y^*$ $\Rightarrow$ $\uparrow X$ \quad (higher foreign income raises demand for our goods)
+      \item $\uparrow \varepsilon$ $\Rightarrow$ $\downarrow X$ \quad (real appreciation makes our goods expensive for foreigners)
+    \end{itemize}
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{Net Exports}
+
+  \begin{importanteq}
+    \[
+      NX(Y,\,Y^*,\,\varepsilon)
+        = X(Y^*,\,\varepsilon) - \frac{IM(Y,\,\varepsilon)}{\varepsilon}
+    \]
+  \end{importanteq}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item $\uparrow Y$ $\Rightarrow$ $\downarrow NX$ \hfill (imports rise, exports unchanged)
+    \item $\uparrow Y^*$ $\Rightarrow$ $\uparrow NX$ \hfill (exports rise, imports unchanged)
+    \item $\uparrow \varepsilon$ $\Rightarrow$ $\downarrow NX$ \hfill (ambiguous --- see Section 18.4)
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{thinkaboutit}
+    $NX$ is a \textbf{decreasing function of domestic output} $Y$.  The higher
+    domestic income, the more we spend on imports and the worse our trade
+    balance.
+  \end{thinkaboutit}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The DD, AA, and ZZ Lines}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+      {Fig18_1.jpg}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{The DD, AA, and ZZ Lines}
+  \begin{itemize}
+    \item The line $AA$ represents the domestic demand for domestic goods;
+          the line $DD$ represents total domestic demand.
+    \vspace{0.3em}
+    \item $AA$ is \textbf{flatter} than $DD$: as income rises, some additional
+          demand falls on imports rather than domestic goods.
+    \vspace{0.3em}
+    \item As long as some additional demand falls on domestic goods, $AA$ has a
+          \textbf{positive slope}.
+    \vspace{0.3em}
+    \item The line $ZZ$ represents the \textbf{demand for domestic goods}
+          (domestic demand for domestic goods plus exports).
+    \vspace{0.3em}
+    \item The distance between $ZZ$ and $AA$ is \textbf{constant}: exports
+          depend on \emph{foreign} income $Y^*$, not on domestic income $Y$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The NX Line}
+
+  \begin{columns}[T]
+  \begin{column}{0.50\textwidth}
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth, font=\small, scale=0.88]
+      % Axes (NX can go negative)
+      \draw[axis] (-0.2,0) -- (5.6,0) node[right] {$Y$};
+      \draw[axis] (0,-2.2) -- (0,2.2) node[above] {$NX$};
+      % NX line
+      \draw[secondary, thick] (0.3,1.7) -- (5.2,-1.5)
+        node[right] {$NX$};
+      % Y_TB
+      \coordinate (YTB) at (2.9,0);
+      \fill[primary] (YTB) circle (2pt);
+      \draw[dashed, mutedtext, thin] (2.9,0) -- (2.9,-0.1)
+        node[below] {$Y_{TB}$};
+      % Equilibrium Y
+    
+      % Labels
+      \node[success, font=\scriptsize] at (1.4, 0.9) {Trade surplus};
+      \node[accent,  font=\scriptsize] at (4.3,-1.0) {Trade deficit};
+    \end{tikzpicture}
+    \end{center}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \small
+    \begin{itemize}
+      \item $NX$ slopes \textbf{downward}: higher $Y$ raises imports,
+            worsening the trade balance.
+      \vspace{0.4em}
+      \item At $Y_{TB}$, trade is balanced ($NX = 0$).
+      \vspace{0.4em}
+      \item Equilibrium output $Y$ need \textbf{not} coincide with $Y_{TB}$ ---
+            the goods market can be in equilibrium with a trade deficit or surplus.
+      \vspace{0.4em}
+      \item Anything that shifts $NX$ \emph{other than} domestic $Y$ (e.g.\ a
+            change in $\varepsilon$ or $Y^*$) \textbf{shifts the NX line}.
+    \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+\section{18.2 Equilibrium Output and the Trade Balance}
+% ==============================================================================
+
+\sectionframe{Section 18.2}{Equilibrium Output and the Trade Balance}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Equilibrium Condition}
+
+  Setting $Y = Z$:
+
+  \begin{importanteq}
+    \[
+      Y = C(Y-T) + I(Y,r) + G
+          - \frac{IM(Y,\varepsilon)}{\varepsilon}
+          + X(Y^*,\varepsilon)
+    \]
+  \end{importanteq}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item This is the \textbf{open-economy IS relation}.
+    \item Equilibrium output $Y$ depends on: taxes $T$, real interest rate $r$,
+          government spending $G$, real exchange rate $\varepsilon$, and
+          foreign output $Y^*$.
+    \item In general, \textbf{equilibrium output $\neq$ trade-balanced output}.
+          The trade balance $NX$ can be positive or negative at equilibrium.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Equilibrium: Goods Market and Trade Balance}
+
+  \begin{columns}[T]
+  \begin{column}{0.52\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+        {Fig18_2.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \small
+    \begin{itemize}
+      \item Equilibrium: $Y = ZZ$ crosses the $45^{\circ}$ line at $A$.
+      \vspace{0.4em}
+      \item In this example $Y > Y_{TB}$: the economy is in equilibrium
+            \textbf{with a trade deficit}.
+      \vspace{0.4em}
+      \item Goods market equilibrium and trade balance equilibrium are
+            \textbf{separate} conditions.
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{thinkaboutit}
+      New Zealand has run a current account deficit for most of its modern
+      history --- goods market equilibrium does not require balanced trade.
+    \end{thinkaboutit}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+\section{18.3 Increases in Demand --- Domestic or Foreign}
+% ==============================================================================
+
+\sectionframe{Section 18.3}{Increases in Demand --- Domestic or Foreign}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Fiscal Expansion in an Open Economy}
+
+\begin{columns}[T,onlytextwidth]
+
+  \begin{column}{0.46\textwidth}
+\footnotesize
+    Suppose the government \textbf{increases spending} $\Delta G > 0$.
+
+    \vspace{0.3em}
+    Two key differences from the closed economy:
+
+    \begin{enumerate}
+      \item \textbf{Smaller multiplier.} $ZZ$ is flatter than $DD$: some additional
+            spending leaks into imports.
+      \item \textbf{Trade deficit.} Higher $Y$ raises imports, worsening the trade balance.
+    \end{enumerate}
+
+    \vspace{0.3em}
+    \begin{itemize}
+      \item $ZZ$ shifts up by $\Delta G$.
+      \item Equilibrium moves $A \to A'$; output rises $Y \to Y'$.
+      \item Multiplier $< \frac{1}{1-c_1}$.
+      \item $Y' > Y_{TB}$: trade moves into \textbf{deficit}.
+    \end{itemize}
+  \end{column}
+
+  \begin{column}{0.52\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]
+        {Fig18_3.jpg}
+    \end{center}
+  \end{column}
+
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Increase in Foreign Demand}
+
+  Suppose \textbf{foreign output rises} $\Delta Y^* > 0$ (e.g.\ trading partners boom).
+
+  \begin{columns}[T]
+  \begin{column}{0.52\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.55\textheight, keepaspectratio]%
+        {Fig18_4.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \small
+    \begin{itemize}
+      \item Higher $Y^*$ raises exports $X$ $\Rightarrow$ $ZZ$ shifts up
+            \emph{and} $NX$ shifts up by the same $\Delta X$.
+      \vspace{0.3em}
+      \item Output rises $Y \to Y'$. Some of that rise goes into imports,
+            partially offsetting the export gain.
+      \vspace{0.3em}
+      \item Nevertheless, $NX$ \textbf{improves} --- the economy runs a
+            \textbf{trade surplus}.
+    \end{itemize}
+    \vspace{0.3em}
+    \begin{thinkaboutit}
+      For NZ, a boom in Australia or China directly raises NZ export
+      revenues and stimulates domestic output.
+    \end{thinkaboutit}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Summary: Domestic vs.\ Foreign Demand}
+
+  \begin{center}
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Shock} & \textbf{Effect on $Y$} & \textbf{Effect on $NX$} \\
+    \midrule
+    $\uparrow G$ (domestic fiscal expansion)  & $\uparrow$ & $\downarrow$ (deficit) \\
+    $\uparrow Y^*$ (foreign boom)             & $\uparrow$ & $\uparrow$ (surplus)  \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.5em}
+  \textbf{Implications:}
+  \begin{itemize}
+    \item Demand shocks in one country \textbf{spill over} to all trading
+          partners --- international business cycles are correlated.
+    \item Fiscal expansion raises output but worsens the trade balance,
+          complicating policy.
+    \item Countries have an incentive to free-ride on others' expansions:
+          benefit from higher exports without running a deficit.
+          \textbf{Policy coordination is difficult.}
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+\section{18.4 Depreciation, the Trade Balance, and Output}
+% ==============================================================================
+
+\sectionframe{Section 18.4}{Depreciation, the Trade Balance, and Output}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Real Depreciation and Net Exports}
+
+  Recall $NX = X(Y^*, \varepsilon) - \dfrac{IM(Y, \varepsilon)}{\varepsilon}$.
+
+  \vspace{0.4em}
+  A \textbf{real depreciation} (fall in $\varepsilon$) affects $NX$ through
+  \textbf{three channels}:
+
+  \begin{enumerate}
+    \item \textbf{Exports rise}: domestic goods become cheaper for foreigners
+          $\Rightarrow$ $X \uparrow$. \hfill \textcolor{success}{Good for $NX$}
+
+    \vspace{0.2em}
+    \item \textbf{Import quantity falls}: foreign goods become more expensive
+          $\Rightarrow$ $IM \downarrow$. \hfill \textcolor{success}{Good for $NX$}
+
+    \vspace{0.2em}
+    \item \textbf{Import price rises}: each unit of imports costs more in
+          domestic terms ($1/\varepsilon\, \uparrow$), raising the import
+          bill even if quantity falls. \hfill \textcolor{accent}{Bad for $NX$}
+  \end{enumerate}
+
+  \vspace{0.3em}
+  Net effect depends on whether channels (1) and (2) outweigh channel (3).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{The Marshall-Lerner Condition}
+
+  \begin{block}{\textbf{Marshall-Lerner Condition}}
+    A real depreciation improves the trade balance \textbf{if and only if}
+    the sum of the absolute values of export and import price elasticities
+    exceeds one:
+    \[
+      |\eta_X| + |\eta_M| > 1
+    \]
+    where $\eta_X = \frac{\partial X / X}{\partial \varepsilon / \varepsilon}$
+    and $\eta_M = \frac{\partial IM / IM}{\partial \varepsilon / \varepsilon}$.
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \textbf{Empirically this condition is satisfied} for most countries.
+    \item \textbf{J-curve}: in the short run, the Marshall-Lerner condition
+          may fail (quantities slow to adjust, prices adjust first), so the
+          trade balance \emph{worsens} initially after a depreciation before
+          improving.
+    \item We assume the ML condition holds: a real depreciation leads to
+          $\uparrow NX$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Depreciation Shifts Demand Toward Domestic Goods}
+
+  Assuming the Marshall-Lerner condition holds, a \textbf{real depreciation}:
+  \begin{itemize}
+    \item Shifts demand --- both foreign and domestic --- \textbf{toward domestic goods}.
+    \item $\Rightarrow$ $NX$ line shifts \textbf{up} (better trade balance at every $Y$).
+    \item $\Rightarrow$ $ZZ$ line shifts \textbf{up} (higher demand for domestic goods
+          at every $Y$).
+  \end{itemize}
+
+  \vspace{0.4em}
+  \begin{importanteq}
+    \[
+      \varepsilon \downarrow
+      \;\Rightarrow\;
+      X \uparrow,\; \frac{IM}{\varepsilon} \downarrow
+      \;\Rightarrow\;
+      NX \uparrow,\; ZZ \uparrow
+      \;\Rightarrow\;
+      Y \uparrow
+    \]
+  \end{importanteq}
+
+  \vspace{0.2em}
+  A real depreciation raises both domestic output \textbf{and} net exports.
+  But it may not be sufficient on its own to achieve a specific policy target
+  (e.g.\ eliminating a trade deficit without overheating).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=3]{Eliminating the Trade Deficit Without Changing Output}
+
+  \textbf{Policy problem:} output is at its natural level, but there is a
+  trade deficit.  The government wants to eliminate the deficit \emph{without}
+  changing $Y$.
+
+  \begin{columns}[T]
+  \begin{column}{0.54\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.60\textheight, keepaspectratio]%
+        {Fig18_5.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \small
+    \textbf{The two-instrument solution:}
+    \begin{enumerate}
+      \item \textbf{Depreciate} ($\varepsilon \downarrow$): shifts $ZZ$ up
+            and $NX$ up --- trade deficit shrinks.
+      \vspace{0.3em}
+      \item \textbf{Fiscal contraction} ($G \downarrow$): shifts $ZZ$ back
+            down to keep $Y$ unchanged.
+    \end{enumerate}
+    \vspace{0.3em}
+    Net result: \textbf{same $Y$, improved $NX$}.
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+\section{18.5 Saving, Investment, and the Current Account}
+% ==============================================================================
+
+\sectionframe{Section 18.5}{Saving, Investment, and the Current Account}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=32]{The Saving--Investment Identity}
+
+  The \textbf{current account} includes net exports plus net income ($NI$) and
+  net transfers ($NT$) from abroad:
+  \[
+    CA = NX + NI + NT
+  \]
+
+  Start from:
+ $Y  = C + I + G + NX$ \newline
+  $Y + NI + NT = C + I + G + NX + NI + NT$
+
+  \vspace{0.2em}
+  Subtract $C + T$ from both sides:
+  \[
+    Y + NI + NT - C - T = I + (G - T) + CA
+  \]
+
+  Define \emph{private saving} $S_{priv} = Y + NI + NT - T - C$,\;
+  \emph{public saving} $S_{pub} = T - G$:
+  \[
+    S_{priv} + S_{pub} = I + CA
+    \quad\Longrightarrow\quad
+    CA = S_{priv} + S_{pub} - I
+  \]
+
+  \begin{importanteq}
+    \[
+      CA
+        = \underbrace{(Y + NI + NT - T - C)}_{\text{private saving}}
+        + \underbrace{(T - G)}_{\text{public saving}}
+        - I
+    \]
+  \end{importanteq}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Implications of the Identity}
+
+  $CA = S_{priv} + S_{pub} - I$
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{A rise in investment} must be matched by higher private
+          saving, higher public saving, or a deterioration in the current
+          account.
+
+    \vspace{0.3em}
+    \item \textbf{A deterioration in the budget balance} ($S_{pub} \downarrow$)
+          must be matched by higher private saving, lower investment, or a
+          worsening current account.
+          \begin{itemize}
+            \item \emph{Twin deficits}: budget deficit and current account deficit
+                  often move together.
+          \end{itemize}
+
+    \vspace{0.3em}
+    \item \textbf{A country with a high saving rate} must have either a high
+          investment rate or a large current account surplus.
+          \begin{itemize}
+            \item E.g.\ China: high $S_{priv}$, high $I$, and historically
+                  large CA surpluses.
+          \end{itemize}
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \begin{thinkaboutit}
+    NZ has low private saving $\Rightarrow$
+    persistent current account deficits are a structural feature, not a
+    short-run aberration.
+  \end{thinkaboutit}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+ 
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Chapter 18 --- Key Takeaways}
+
+  \begin{enumerate}
+    \item \textbf{Open-economy IS relation}:
+          $Y = C + I + G - \frac{IM(Y,\varepsilon)}{\varepsilon} + X(Y^*,\varepsilon)$.
+          The multiplier is \emph{smaller} than in the closed economy.
+
+    \vspace{0.4em}
+    \item \textbf{Domestic demand expansion} raises $Y$ but worsens $NX$;
+          \textbf{foreign demand expansion} raises both $Y$ and $NX$.
+
+    \vspace{0.4em}
+    \item \textbf{Real depreciation} (if ML condition holds) raises $NX$ and $Y$.
+          Combining depreciation with fiscal contraction can fix the trade
+          balance without changing output.
+
+    \vspace{0.4em}
+    \item \textbf{Saving--investment identity}: $CA = S_{priv} + S_{pub} - I$.
+          Budget deficits, low saving, and high investment all tend to produce
+          current account deficits.
+  \end{enumerate}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

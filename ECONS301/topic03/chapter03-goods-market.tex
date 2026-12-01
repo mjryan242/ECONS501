@@ -1,0 +1,1048 @@
+% ECONS301: Macroeconomics
+% Chapter 3: The Goods Market
+% Based on Blanchard's Macroeconomics (8th edition)
+% Redesigned with NZ data, ECONS101 connections, and interactive elements
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{array}
+
+% Load custom template
+\usepackage{../econs301-template}
+
+% ============================================
+% DOCUMENT INFO
+% ============================================
+\title{The Goods Market}
+\subtitle{Chapter 3}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\chaptertitle{Chapter 3}{The Goods Market}
+
+% ============================================
+% CHAPTER OUTLINE
+% ============================================
+\begin{frame}{Chapter Outline}
+    \textbf{The Goods Market}
+    \vspace{0.5cm}
+
+    \begin{enumerate}
+        \item[\textcolor{secondary}{3.1}] The Composition of GDP
+        \item[\textcolor{secondary}{3.2}] The Demand for Goods
+        \item[\textcolor{secondary}{3.3}] The Determination of Equilibrium Output
+        \item[\textcolor{secondary}{3.4}] Investment Equals Saving: An Alternative Approach
+        \item[\textcolor{secondary}{3.5}] Is the Government Omnipotent? A Warning
+    \end{enumerate}
+\end{frame}
+
+% ============================================
+% LEARNING OBJECTIVES
+% ============================================
+\begin{frame}{Learning Objectives}
+    By the end of this chapter, you should be able to:
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Describe the components of aggregate demand
+        \item Derive the consumption function and understand the marginal propensity to consume
+        \item Determine equilibrium output in the goods market
+        \item Calculate and interpret the multiplier
+        \item Analyze the effects of fiscal policy on output
+        \item Explain the paradox of saving
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% THE CORE INSIGHT
+% ============================================
+\begin{frame}{The Goods Market: Core Insight}
+    \begin{keyconcept}
+        When economists think about year-to-year movements in economic activity, they focus on the interactions among \textbf{demand}, \textbf{production}, and \textbf{income}.  
+    \end{keyconcept}
+
+    \vspace{0.3cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85, node distance=2.5cm]
+        % Nodes
+        \node[draw, rounded corners, fill=lightgray, minimum width=2.2cm, minimum height=0.8cm] (demand) at (0,0) {\textbf{Demand}};
+        \node[draw, rounded corners, fill=lightgray, minimum width=2.2cm, minimum height=0.8cm] (production) at (4.5,0) {\textbf{Production}};
+        \node[draw, rounded corners, fill=lightgray, minimum width=2.2cm, minimum height=0.8cm] (income) at (2.25,-2) {\textbf{Income}};
+
+        % Arrows
+        \draw[->, thick, secondary] (demand) -- (production) node[midway, above, font=\scriptsize] {leads to};
+        \draw[->, thick, secondary] (production) -- (income) node[midway, right, font=\scriptsize] {leads to};
+        \draw[->, thick, secondary] (income) -- (demand) node[midway, left, font=\scriptsize] {leads to};
+    \end{tikzpicture}
+    \end{center}
+
+    \centering
+    \textit{ In the short-run, demand determines output}
+\end{frame}
+
+% ============================================
+% SECTION 3.1: COMPOSITION OF GDP
+% ============================================
+\begin{frame}{}
+    \vfill
+    \centering
+    \textcolor{primary}{\Large\textbf{3.1 The Composition of GDP}}
+    \vfill
+\end{frame}
+
+% ============================================
+% GDP COMPONENTS DEFINITIONS
+% ============================================
+\begin{frame}{The Components of Demand}
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[
+        Z \equiv C + I + G + X - IM
+        \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \small
+    \begin{tabular}{ll}
+        \textcolor{secondary}{\textbf{$C$}} & \textbf{Consumption}: Goods and services purchased by households \\[0.1cm]
+        \textcolor{secondary}{\textbf{$I$}} & \textbf{Investment}: Nonresidential + residential investment \\[0.1cm]
+        \textcolor{secondary}{\textbf{$G$}} & \textbf{Government spending}: Purchases of goods and services \\
+        & \quad by central and local government (not transfers) \\[0.1cm]
+        \textcolor{secondary}{\textbf{$X$}} & \textbf{Exports}: Foreign purchases of domestic goods \\[0.1cm]
+        \textcolor{secondary}{\textbf{$IM$}} & \textbf{Imports}: Domestic purchases of foreign goods \\
+    \end{tabular}
+    \normalsize
+
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \textbf{Net exports} (trade balance): $X - IM$
+        \item $X > IM \Rightarrow$ trade surplus \quad $X < IM \Rightarrow$ trade deficit
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% NZ GDP COMPOSITION - TABLE
+% ============================================
+\begin{frame}{The Composition of GDP: New Zealand}
+    \centering
+    \scriptsize
+    \begin{tabular}{l r r}
+        \toprule
+        \textbf{Component} & \textbf{\$NZ million} & \textbf{\% of GDP} \\
+        \midrule
+        Private consumption & 163,544 & \textcolor{secondary}{\textbf{62\%}} \\
+        \quad Household consumption & 160,763 & \\
+        \quad Non-profit organisations & 2,772 & \\
+        \midrule
+        Government expenditure & 50,021 & \textcolor{secondary}{\textbf{19\%}} \\
+        \quad Central government & 44,061 & \\
+        \quad Local government & 5,959 & \\
+        \midrule
+        Gross fixed capital formation & 65,719 & \textcolor{secondary}{\textbf{25\%}} \\
+        Change in inventories & $-96$ & 0\% \\
+        \midrule
+        Exports of goods \& services & 73,249 & \textcolor{secondary}{\textbf{28\%}} \\
+        Less: Imports of goods \& services & $-88,738$ & \textcolor{accent}{\textbf{$-34\%$}} \\
+        \midrule
+        \textbf{GDP} & \textbf{262,866} & \textbf{100\%} \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \textit{\scriptsize Source: Stats NZ, Year ended March 2020}
+\end{frame}
+
+% ============================================
+% NZ vs US COMPARISON
+% ============================================
+\begin{frame}{NZ vs US: GDP Composition Comparison}
+    \small
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ Y = C + I + G + NX + \Delta\text{S}   \equiv Y = Z +  \Delta\text{S}   \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \textcolor{secondary}{\textbf{New Zealand (2020)}}
+            \begin{itemize}
+                \item Consumption: 62\%
+                \item Government: 19\%
+                \item Investment: 25\%
+                \item Net exports: $-6\%$
+                \item Change in stocks ($\Delta\text{S}$): $\approx 0\%$
+            \end{itemize}
+            
+        \end{column}
+
+        \begin{column}{0.46\textwidth}
+            \textcolor{accent}{\textbf{United States (2018)}}
+            \begin{itemize}
+                \item Consumption: 68\%
+                \item Government: 17\%
+                \item Investment: 18\%
+                \item Net exports: $-3\%$
+                \item Change in stocks: $\approx 0\%$
+            \end{itemize}
+           
+        \end{column}
+    \end{columns}
+    \normalsize
+
+    \vspace{0.15cm}
+  
+\end{frame}
+
+% ============================================
+% ECONS101 REVIEW - KEYNESIAN CROSS
+% ============================================
+\begin{frame}{Remember This from ECONS101?}
+    \begin{center}
+        \includegraphics[width=0.55\textwidth, height=0.55\textheight, keepaspectratio]{fig1_chpt3.jpg}
+    \end{center}
+
+    \vspace{-0.3cm}
+    \begin{keyconcept}
+        The \textbf{Keynesian Cross}: Equilibrium where aggregate demand crosses the 45° line ($Y = AD$).
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% ECONS101 REVIEW - MULTIPLIER PROCESS
+% ============================================
+\begin{frame}{And This... The Multiplier Process}
+    \small
+
+
+    \vspace{0.2cm}
+    \begin{center}
+        \includegraphics[width=0.70\textwidth, height=0.42\textheight, keepaspectratio]{fig2_chpt3.jpg}
+    \end{center}
+
+    \vspace{0.1cm}
+    \begin{thinkaboutit}
+        If each person spends 80\% of their extra income, how much total spending results from an initial \$100 injection?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% SECTION 3.2: DEMAND FOR GOODS
+% ============================================
+\begin{frame}{}
+    \vfill
+    \centering
+    \textcolor{primary}{\Large\textbf{3.2 The Demand for Goods}}
+    \vfill
+\end{frame}
+
+% ============================================
+% SIMPLIFYING TO CLOSED ECONOMY
+% ============================================
+\begin{frame}{Simplifying Assumptions}
+    \small
+    To build our first model, we assume a \textbf{closed economy}:
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ Z \equiv C + I + G \quad \text{(since } X = IM = 0 \text{)} \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \textbf{Why start with a closed economy?}
+    \begin{itemize}
+        \item Simpler to understand the core mechanisms
+        \item We'll add trade later (Chapters 18--20)
+    \end{itemize}
+
+ 
+\end{frame}
+
+% ============================================
+% CONSUMPTION FUNCTION
+% ============================================
+\begin{frame}{Consumption: The Behavioral Equation}
+    \small
+    \begin{keyconcept}
+        Consumption ($C$) depends on \textbf{disposable income} ($Y_D$)---income after taxes.
+    \end{keyconcept}
+
+    General form: $C = C(Y_D)$ where $\frac{\partial C}{\partial Y_D} > 0$.  This is called the consumption function.
+
+We assume a \textbf{linear} form:
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ C = c_0 + c_1 Y_D = c_0 + c_1(Y - T) \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \begin{tabular}{@{}ll@{}}
+        \textcolor{secondary}{$c_0 > 0$} & Autonomous consumption (consumption that doesn't depend on current income)\\
+        \textcolor{secondary}{$0 < c_1 < 1$} & Marginal propensity to consume (MPC) \\
+        \textcolor{secondary}{$Y - T$} & Disposable income \\
+    \end{tabular}
+\end{frame}
+
+% ============================================
+% MPC EXPLAINED
+% ============================================
+\begin{frame}{The Marginal Propensity to Consume (MPC)}
+    \small
+    \begin{definition}
+        The \textbf{MPC} ($c_1$) is the fraction of an additional dollar of income consumed.
+    \end{definition}
+
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ c_1 = \frac{\Delta C}{\Delta Y_D} \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \textbf{Why is $0 < c_1 < 1$?} \; $c_1 > 0$: Higher income $\Rightarrow$ more consumption; $c_1 < 1$: Some saved.
+
+    \vspace{0.1cm}
+    \textbf{Example:} If $c_1 = 0.8$, then \$100 extra $\Rightarrow$ \$80 consumption, \$20 saving. MPS $= 0.2$
+\end{frame}
+
+% ============================================
+% CONSUMPTION FUNCTION GRAPH
+% ============================================
+\begin{frame}{The Consumption Function: Graphically}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.6]
+        % Axes
+        \draw[axis] (-0.5,0) -- (6,0) node[right] {$Y_D$};
+        \draw[axis] (0,-0.5) -- (0,4) node[above] {$C$};
+
+        % 45-degree line (for reference)
+        \draw[mutedtext, dashed, thin] (0,0) -- (3.5,3.5) node[right, font=\scriptsize] {45°};
+
+        % Consumption function: C = 1 + 0.5*Y_D
+        \draw[curve, very thick] (0,1) -- (5,3.5);
+        \node[right, secondary, font=\scriptsize] at (5,3.5) {$C = c_0 + c_1 Y_D$};
+
+        % Labels
+        \node[left, secondary, font=\scriptsize] at (0,1) {$c_0$};
+
+        % Slope triangle
+        \draw[thick, accent] (3,2.5) -- (4,2.5) -- (4,3);
+        \node[below, font=\tiny] at (3.5,2.5) {$\Delta Y_D$};
+        \node[right, font=\tiny, accent] at (4,2.75) {$\Delta C$};
+    \end{tikzpicture}
+    \end{center}
+
+    \vspace{-0.3cm}
+    \small
+    \begin{itemize}
+        \item \textbf{Intercept} ($c_0$): Consumption when $Y_D = 0$
+        \item \textbf{Slope} ($c_1$): Extra consumption per extra dollar of income
+        \item Below 45° line: Positive saving
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% WHAT SHIFTS c0?
+% ============================================
+\begin{frame}{What Affects Autonomous Consumption ($c_0$)?}
+    \small
+    Changes in $c_0$ shift the \textit{entire} consumption function up or down:
+
+    \vspace{0.15cm}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \textcolor{success}{\textbf{Increases in $c_0$:}}
+            \begin{itemize}
+               \item Increased neccessity consumption
+                \item Higher consumer confidence
+                \item Increase in expected life time income
+              
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.46\textwidth}
+            \textcolor{accent}{\textbf{Decreases in $c_0$:}}
+            \begin{itemize}
+             \item Decreased neccessity consumption
+                \item Lower consumer confidence
+                \item Decrease in expected life time income
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \normalsize
+
+    \vspace{0.2cm}
+   
+\end{frame}
+
+% ============================================
+% INVESTMENT AND GOVERNMENT
+% ============================================
+\begin{frame}{Investment and Government Spending}
+    \footnotesize
+    For now, we treat $I$ and $G$ as \textbf{exogenous} (we take as given). This is opposed to endogenous variables which are calculated/ determined inside the model (i.e. their values depend on other variables in the model).
+
+    \vspace{0.1cm}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \textcolor{secondary}{\textbf{Investment} ($I = \bar{I}$)}
+
+            Taken as given. \textit{Depends on:}
+            \begin{itemize}
+                \item Interest rates
+                \item Business confidence
+            \end{itemize}
+            $\Rightarrow$ Endogenized in Ch.\ 5
+        \end{column}
+
+        \begin{column}{0.46\textwidth}
+            \textcolor{secondary}{\textbf{Government} ($G = \bar{G}$, $T = \bar{T}$)}
+
+            Policy variables. \textit{Why exogenous?}
+            \begin{itemize}
+                \item Governments have many political considerations when setting fiscal policy
+         
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \normalsize
+
+    \vspace{0.1cm}
+    \begin{thinkaboutit}
+        Is consumption exogenous in our model?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% SECTION 3.3: EQUILIBRIUM
+% ============================================
+\begin{frame}{}
+    \vfill
+    \centering
+    \textcolor{primary}{\Large\textbf{3.3 The Determination of Equilibrium Output}}
+    \vfill
+\end{frame}
+
+% ============================================
+% BUILDING THE MODEL
+% ============================================
+\begin{frame}{Building the Model: Three Equations}
+    \small
+    \textbf{1. Demand equation:}
+    $Z = C + I + G = c_0 + c_1(Y - T) + \bar{I} + \bar{G}$
+
+    \vspace{0.1cm}
+    \textbf{2. The Goods Market Equilibrium condition:}
+    \begin{importanteq}
+        \vspace{-0.2cm}
+        \[ Y = Z \quad \text{(Production = Demand)} \]
+        \vspace{-0.3cm}
+    \end{importanteq}
+
+    \textbf{3. Substituting:} $Y = c_0 + c_1(Y - T) + \bar{I} + \bar{G}$
+
+    \vspace{0.1cm}
+    \begin{keyconcept}
+        ``Production depends on demand, which depends on income, which equals production.''
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% SOLVING FOR EQUILIBRIUM
+% ============================================
+\begin{frame}{Solving for Equilibrium Output}
+    \small
+    Starting from: $Y = c_0 + c_1(Y - T) + \bar{I} + \bar{G}$
+
+    \vspace{0.15cm}
+    \textbf{Step 1:} Expand \quad $Y = c_0 + c_1 Y - c_1 \bar{T} + \bar{I} + \bar{G}$
+
+    \vspace{0.1cm}
+    \textbf{Step 2:} Collect $Y$ terms \quad $Y - c_1 Y = c_0 + \bar{I} + \bar{G} - c_1 \bar{T}$
+
+    \vspace{0.1cm}
+    \textbf{Step 3:} Factor and solve \quad $(1 - c_1)Y = c_0 + \bar{I} + \bar{G} - c_1 \bar{T}$
+
+    \vspace{0.15cm}
+    \begin{importanteq}
+        \vspace{-0.15cm}
+        \[
+        Y^* = \frac{1}{1 - c_1} \underbrace{(c_0 + \bar{I} + \bar{G} - c_1 \bar{T})}_{\text{Autonomous spending}}
+        \]
+        \vspace{-0.25cm}
+    \end{importanteq}
+\end{frame}
+
+% ============================================
+% THE MULTIPLIER
+% ============================================
+\begin{frame}{The Multiplier}
+    \small
+    The equilibrium equation has two key parts:
+
+    \vspace{0.1cm}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \textcolor{secondary}{\textbf{Autonomous Spending}}
+            \[ A = c_0 + \bar{I} + \bar{G} - c_1 \bar{T} \]
+            Demand independent of current income.
+    NB:  \[ A > 0 \text{~as~} c_0 + \bar{I} + \bar{G} > c_1 \bar{T} \]
+        \end{column}
+
+        \begin{column}{0.46\textwidth}
+            \textcolor{accent}{\textbf{The Multiplier}}
+            \[ \text{Mult} = \frac{1}{1 - c_1} \]
+            How much $Y$ rises per \$1 of $A$. Always $> 1$.
+        \end{column}
+    \end{columns}
+
+    \vspace{0.1cm}
+    \begin{importanteq}
+        \vspace{-0.15cm}
+        \[ Y^* = \frac{1}{1-c_1} \times A \]
+        \vspace{-0.25cm}
+    \end{importanteq}
+\end{frame}
+
+% ============================================
+% MULTIPLIER VALUES
+% ============================================
+\begin{frame}{How Big is the Multiplier?}
+    \small The multiplier depends on the MPC ($c_1$):
+
+    \vspace{0.15cm}
+    \centering
+    \scriptsize
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{MPC} ($c_1$) & \textbf{Multiplier} & \textbf{Effect of \$1} \\
+        \midrule
+        0.5 & 2.0 & $Y \uparrow$ \$2 \\
+        0.75 & 4.0 & $Y \uparrow$ \$4 \\
+        0.8 & 5.0 & $Y \uparrow$ \$5 \\
+        0.9 & 10.0 & $Y \uparrow$ \$10 \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+
+    \vspace{0.2cm}
+    \begin{discussion}
+        Why does a higher MPC lead to a larger multiplier?
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% MULTIPLIER INTUITION - ROUNDS
+% ============================================
+\begin{frame}{Why is the Multiplier Greater Than 1?}
+    Suppose $G$ increases by \$1 billion and $c_1 = 0.8$:
+
+    \vspace{0.15cm}
+    \centering
+    \scriptsize
+    \begin{tabular}{clr}
+        \toprule
+        \textbf{Round} & \textbf{What Happens} & \textbf{Spending} \\
+        \midrule
+        1 & Government spends \$1B & \$1.000B \\
+        2 & Recipients spend 80\% & \$0.800B \\
+        3 & Their recipients spend 80\% & \$0.640B \\
+        4 & And so on\ldots & \$0.512B \\
+        \midrule
+        \multicolumn{2}{l}{\textbf{Total}} & \textbf{\$5.000B} \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+
+    \vspace{0.2cm}
+    \begin{importanteq}
+        \vspace{-0.15cm}
+        Total $= 1 + 0.8 + 0.8^2 + 0.8^3 + \cdots = \frac{1}{1 - 0.8} = 5$ \quad (geometric series)
+        \vspace{-0.15cm}
+    \end{importanteq}
+\end{frame}
+
+% ============================================
+% EQUILIBRIUM GRAPH
+% ============================================
+\begin{frame}{Equilibrium in the Goods Market: Graphically}
+    \begin{center}
+        \includegraphics[width=0.50\textwidth, height=0.52\textheight, keepaspectratio]{fig3_chpt3.jpg}
+    \end{center}
+
+    \vspace{-0.3cm}
+    \begin{itemize}
+        \item Equilibrium where \textbf{ZZ line} crosses \textbf{45° line}
+        \item At this point: production = demand
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% INCREASE IN G - GRAPHICAL
+% ============================================
+\begin{frame}{Effect of an Increase in Government Spending}
+    \begin{center}
+        \includegraphics[width=0.50\textwidth, height=0.52\textheight, keepaspectratio]{fig4_chpt3.jpg}
+    \end{center}
+
+    \vspace{-0.4cm}
+    \small
+   
+        \vspace{-0.3cm}
+        \[ \Delta Y = \frac{1}{1-c_1} \times \Delta G \quad \Rightarrow \quad \Delta Y > \Delta G \]
+        \vspace{-0.4cm}
+  
+\end{frame}
+
+% ============================================
+% STEP-BY-STEP ADJUSTMENT
+% ============================================
+\begin{frame}{The Adjustment Process: Step by Step}
+    \small
+    To summarize our findings using words:
+    \vspace{0.15cm}
+    \begin{itemize}
+        \item Production depends on demand, which depends on income, which is itself equal to production.
+        \item An increase in demand leads to an increase in production and income, which in turn leads to a further increase in demand.
+        \item The increase in output is larger than the initial shift in demand, by a factor equal to the multiplier.
+        \item The multiplier depends on the propensity to consume, which can be estimated using econometrics---the set of statistical methods used in economics.
+    \end{itemize}
+
+\end{frame}
+
+% ============================================
+% FISCAL POLICY: TAXES
+% ============================================
+\begin{frame}{Fiscal Policy: The Effect of Taxes}
+    What if taxes \textit{decrease} by $\Delta T$?
+
+    \vspace{0.15cm}
+    \small
+    From equilibrium: $Y^* = \frac{1}{1-c_1}(c_0 + \bar{I} + \bar{G} - c_1 \bar{T})$
+    \normalsize
+
+    \begin{importanteq}
+        \vspace{-0.15cm}
+        \textbf{Tax multiplier:} \quad $\dfrac{\Delta Y}{\Delta T} = \dfrac{-c_1}{1-c_1}$
+        \vspace{-0.15cm}
+    \end{importanteq}
+
+    \vspace{0.1cm}
+    \textbf{Key insight:} Tax multiplier is \textit{smaller} than spending multiplier:
+    $\left|\frac{c_1}{1-c_1}\right| < \left|\frac{1}{1-c_1}\right|$
+
+    \vspace{0.1cm}
+   
+\end{frame}
+
+% ============================================
+% COMPARING MULTIPLIERS
+% ============================================
+\begin{frame}{Comparing Fiscal Policy Multipliers}
+    With $c_1 = 0.8$:
+
+    \vspace{0.15cm}
+    \centering
+    \scriptsize
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Policy} & \textbf{Multiplier} & \textbf{\$100 change} \\
+        \midrule
+        Increase $G$ by \$100 & $\frac{1}{1-0.8} = 5$ & $Y \uparrow$ \$500 \\[0.15cm]
+        Decrease $T$ by \$100 & $\frac{0.8}{1-0.8} = 4$ & $Y \uparrow$ \$400 \\[0.15cm]
+        Increase both by \$100 & $5 - 4 = 1$ & $Y \uparrow$ \$100 \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+
+    \vspace{0.2cm}
+ 
+\end{frame}
+
+% ============================================
+% NZ FISCAL POLICY EXAMPLE
+% ============================================
+\begin{frame}{Real-World Application: NZ COVID-19 Response}
+    \small
+    \begin{realworld}
+        \textbf{New Zealand's COVID-19 Fiscal Response (2020)}
+
+        \vspace{0.1cm}
+        The NZ Government announced a \$50 billion response: wage subsidies, business loans, increased benefits, and infrastructure investment.
+    \end{realworld}
+
+    \vspace{0.2cm}
+    \begin{discussion}
+        \begin{enumerate}
+            \item Which parts would have the largest multiplier effect?
+            \item Why might the multiplier be smaller during a lockdown?
+            \item What happened to household saving during COVID-19?
+        \end{enumerate}
+    \end{discussion}
+\end{frame}
+
+% ============================================
+% SECTION 3.4: I = S
+% ============================================
+\begin{frame}{}
+    \vfill
+    \centering
+    \textcolor{primary}{\Large\textbf{3.4 Investment Equals Saving:}}\\[0.3cm]
+    \textcolor{primary}{\Large\textbf{An Alternative Approach}}
+    \vfill
+\end{frame}
+
+% ============================================
+% SAVING DEFINITIONS
+% ============================================
+\begin{frame}{Private and Public Saving}
+    \begin{definition}
+        \textbf{Private saving} ($S$): $S \equiv Y_D - C = Y - T - C$
+    \end{definition}
+
+    \begin{definition}
+        \textbf{Public saving}: $T - G$
+    \end{definition}
+
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item If $T > G$: Budget \textbf{surplus} (positive public saving)
+        \item If $T < G$: Budget \textbf{deficit} (government dissaving)
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% IS RELATION DERIVATION
+% ============================================
+\begin{frame}{Deriving the IS Relation}
+    \small
+    Start from equilibrium: $Y = C + I + G$. Subtract $T$ and rearrange:
+    \begin{align*}
+    Y - T &= C + I + G - T \\
+    Y - T - C &= I + G - T \\
+    S &= I + (G - T)
+    \end{align*}
+
+    Rearranging:
+    \begin{importanteq}
+        \vspace{-0.15cm}
+        \[ I = S + (T - G) \]
+        \centering Investment = Private Saving + Public Saving
+        \vspace{-0.15cm}
+    \end{importanteq}
+
+    This is the \textbf{IS relation}: ``\textbf{I}nvestment equals \textbf{S}aving''
+\end{frame}
+
+% ============================================
+% IS INTERPRETATION
+% ============================================
+\begin{frame}{Two Ways to Think About Equilibrium}
+    \small
+    \begin{keyconcept}
+        Two equivalent conditions for goods market equilibrium:
+
+        \vspace{0.1cm}
+        \begin{center}
+        \begin{tabular}{c}
+            \textbf{Production = Demand}: $Y = Z$ \\[0.15cm]
+            \textit{is equivalent to} \\[0.15cm]
+            \textbf{Investment = Saving}: $I = S + (T - G)$
+        \end{tabular}
+        \end{center}
+    \end{keyconcept}
+
+    \vspace{0.1cm}
+    \begin{thinkaboutit}
+        If the government runs a larger deficit, what must happen to private saving or investment?
+    \end{thinkaboutit}
+\end{frame}
+
+% ============================================
+% PARADOX OF SAVING
+% ============================================
+\begin{frame}{The Paradox of Saving}
+    \small
+    \begin{keyconcept}
+        Saving is a virtue. But what if \textit{everyone} tries to save more?
+    \end{keyconcept}
+
+    \vspace{0.1cm}
+    Suppose consumers decide to save more $\Rightarrow$ $c_0$ decreases
+
+    \vspace{0.15cm}
+    From $Y^* = \frac{1}{1-c_1}(c_0 + \bar{I} + \bar{G} - c_1 \bar{T})$:
+    \begin{itemize}
+        \item Lower $c_0$ $\Rightarrow$ lower equilibrium output $Y^*$
+        \item Lower $Y^*$ $\Rightarrow$ lower income $\Rightarrow$ lower saving!
+    \end{itemize}
+    \normalsize
+
+    \vspace{0.15cm}
+    \begin{alertblock}{\textbf{The Paradox}}
+        When everyone tries to save more, the economy contracts and total saving may not increase!
+    \end{alertblock}
+\end{frame}
+
+% ============================================
+% PARADOX - NZ EXAMPLE
+% ============================================
+\begin{frame}{The Paradox of Saving: NZ During Recessions}
+    \small
+    \begin{realworld}
+        \textbf{GFC (2008--09) and COVID-19 (2020)}
+
+        \vspace{0.1cm}
+        During both crises, NZ households sharply increased saving: fear $\Rightarrow$ precautionary saving $\uparrow$ $\Rightarrow$ consumption $\downarrow$ $\Rightarrow$ output $\downarrow$. Government responded with fiscal stimulus.
+    \end{realworld}
+
+    \vspace{0.15cm}
+    \begin{center}
+        \includegraphics[width=0.60\textwidth, height=0.45\textheight, keepaspectratio]{fig5_chpt3.jpg}
+    \end{center}
+\end{frame}
+
+% ============================================
+% SECTION 3.5: GOVERNMENT LIMITATIONS
+% ============================================
+\begin{frame}{}
+    \vfill
+    \centering
+    \textcolor{primary}{\Large\textbf{3.5 Is the Government Omnipotent?}}\\[0.3cm]
+    \textcolor{primary}{\Large\textbf{A Warning}}
+    \vfill
+\end{frame}
+
+% ============================================
+% LIMITATIONS OF FISCAL POLICY
+% ============================================
+\begin{frame}{Limitations of Fiscal Policy}
+    \small
+    Our model suggests government can achieve any output level. \textbf{Reality is more complicated:}
+
+    \vspace{0.15cm}
+    \begin{enumerate}
+        \item \textcolor{secondary}{\textbf{Time lags}}: Recognition, decision, implementation delays
+        \item \textcolor{secondary}{\textbf{Uncertainty}}: True multiplier size is hard to estimate
+        \item \textcolor{secondary}{\textbf{Endogenous responses}}: Investment and imports change (Ch.\ 5, 18--20)
+        \item \textcolor{secondary}{\textbf{Expectations}}: Consumers may anticipate future taxes (Ch.\ 14--16)
+        \item \textcolor{secondary}{\textbf{Medium-run effects}}: Stimulus may cause inflation (Ch.\ 9)
+        \item \textcolor{secondary}{\textbf{Debt sustainability}}: Persistent deficits increase debt (Ch.\ 11, 22)
+    \end{enumerate}
+\end{frame}
+
+% ============================================
+% NZ FISCAL CONSTRAINTS
+% ============================================
+ 
+
+% ============================================
+% PRACTICE PROBLEM 1
+% ============================================
+\begin{frame}{Practice Problem 1: Basic Equilibrium}
+    \small
+    \begin{practice}
+        Consider an economy with: $C = 200 + 0.75(Y - T)$, $I = 150$, $G = 250$, $T = 200$
+
+        \vspace{0.2cm}
+        \textbf{Calculate:}
+        \begin{enumerate}
+            \item Equilibrium output ($Y^*$)
+            \item The multiplier
+            \item Consumption and saving in equilibrium
+        \end{enumerate}
+    \end{practice}
+
+    \pausefordiscussion
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEM 1 SOLUTION
+% ============================================
+\begin{frame}{Practice Problem 1: Solution}
+    \small
+    \textbf{1. Equilibrium output:}
+    $Y = 200 + 0.75(Y - 200) + 150 + 250$\\
+    $Y - 0.75Y = 450 \Rightarrow Y^* = \textcolor{secondary}{\mathbf{1800}}$
+
+    \vspace{0.15cm}
+    \textbf{2. Multiplier:} $\frac{1}{1-0.75} = \frac{1}{0.25} = \textcolor{secondary}{\mathbf{4}}$
+
+    \vspace{0.15cm}
+    \textbf{3. Consumption and Saving:}\\
+    $C = 200 + 0.75(1800 - 200) = \textcolor{secondary}{\mathbf{1400}}$\\
+    $S = Y - T - C = 1800 - 200 - 1400 = \textcolor{secondary}{\mathbf{200}}$
+
+    \vspace{0.1cm}
+    \textit{Check: $S + (T-G) = 200 + (200-250) = 150 = I$ \checkmark}
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEM 2
+% ============================================
+\begin{frame}{Practice Problem 2: Fiscal Policy}
+    \begin{practice}
+        Using the same economy ($c_1 = 0.75$, $Y^* = 1800$):
+
+        \vspace{0.3cm}
+        \textbf{Scenario A:} Government spending increases by \$100
+
+        \textbf{Scenario B:} Taxes decrease by \$100
+
+        \textbf{Scenario C:} Both $G$ and $T$ increase by \$100
+
+        \vspace{0.3cm}
+        For each scenario, calculate:
+        \begin{enumerate}
+            \item The change in equilibrium output
+            \item The new equilibrium output
+        \end{enumerate}
+    \end{practice}
+
+    \pausefordiscussion
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEM 2 SOLUTION
+% ============================================
+\begin{frame}{Practice Problem 2: Solution}
+    \small
+    \textbf{Scenario A: $\Delta G = +100$}\\
+    $\Delta Y = \frac{1}{1-0.75} \times 100 = \textcolor{secondary}{\mathbf{400}}$ \quad New $Y^* = \textcolor{secondary}{\mathbf{2200}}$
+
+    \vspace{0.2cm}
+    \textbf{Scenario B: $\Delta T = -100$}\\
+    $\Delta Y = \frac{0.75}{1-0.75} \times 100 = \textcolor{secondary}{\mathbf{300}}$ \quad New $Y^* = \textcolor{secondary}{\mathbf{2100}}$
+
+    \vspace{0.2cm}
+    \textbf{Scenario C: $\Delta G = \Delta T = +100$}\\
+    $\Delta Y = 4 \times 100 - 3 \times 100 = \textcolor{secondary}{\mathbf{100}}$ \quad New $Y^* = \textcolor{secondary}{\mathbf{1900}}$
+
+    \vspace{0.1cm}
+    
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEM 3 - NZ CONTEXT
+% ============================================
+\begin{frame}{Practice Problem 3: NZ Application}
+    \small
+    \begin{practice}
+        \textbf{NZ Fiscal Stimulus Scenario}
+
+        NZ government announces a \$5B infrastructure package. Assume $c_1 = 0.6$, current GDP = \$300B.
+
+        \vspace{0.15cm}
+        \textbf{Questions:}
+        \begin{enumerate}
+            \item What is the spending multiplier?
+            \item What is the predicted increase in GDP?
+            \item What percentage increase in GDP does this represent?
+            \item Why might actual impact differ from your calculation?
+        \end{enumerate}
+    \end{practice}
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEM 3 SOLUTION
+% ============================================
+\begin{frame}{Practice Problem 3: Solution}
+    \small
+    \textbf{1. Spending multiplier:}
+    $\frac{1}{1-0.6} = \frac{1}{0.4} = \textcolor{secondary}{\mathbf{2.5}}$
+
+    \vspace{0.15cm}
+    \textbf{2. Predicted GDP increase:}
+    $\Delta Y = 2.5 \times \$5\text{B} = \textcolor{secondary}{\mathbf{\$12.5\text{ billion}}}$
+
+    \vspace{0.15cm}
+    \textbf{3. Percentage increase:}
+    $\frac{12.5}{300} \times 100\% = \textcolor{secondary}{\mathbf{4.2\%}}$
+
+    \vspace{0.2cm}
+    \textbf{4. Why actual impact may differ:}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{Reduces impact:}
+            \begin{itemize}
+                \item Imports leak spending abroad
+                \item Implementation delays
+                \item May crowd out private $I$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{success}{Increases impact:}
+            \begin{itemize}
+                \item Long-term productivity gains
+                \item Confidence effects
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% CHAPTER SUMMARY
+% ============================================
+\begin{frame}{Chapter Summary}
+    \small
+    \begin{itemize}
+      %  \item \textbf{GDP composition}: $Z = C + I + G + (X - IM)$;  
+
+        \item \textbf{Consumption function}: $C = c_0 + c_1(Y-T)$ where $c_1$ is the MPC
+
+        \item \textbf{Equilibrium}: $Y = Z$ (production = demand)
+
+        \item \textbf{Equilibrium output}: $Y^* = \frac{1}{1-c_1}(c_0 + \bar{I} + \bar{G} - c_1\bar{T})$
+
+        \item \textbf{Multiplier}: $\frac{1}{1-c_1} > 1$ amplifies autonomous spending changes
+
+        \item \textbf{Fiscal policy}: $G$ multiplier $> T$ multiplier; 
+
+        \item \textbf{IS relation}: $I = S + (T - G)$
+
+        \item \textbf{Paradox of saving}: More saving $\Rightarrow$ lower output
+
+        \item \textbf{Limitations}: Lags, uncertainty, expectations, inflation, debt
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% KEY EQUATIONS
+% ============================================
+\begin{frame}{Key Equations to Remember}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Concept} & \textbf{Equation} \\
+        \midrule
+        Consumption function & $C = c_0 + c_1(Y - T)$ \\
+        Aggregate demand & $Z = C + I + G$ \\
+        Equilibrium condition & $Y = Z$ \\
+        Equilibrium output & $Y^* = \frac{1}{1-c_1}(c_0 + \bar{I} + \bar{G} - c_1\bar{T})$ \\
+        Spending multiplier & $\frac{\Delta Y}{\Delta G} = \frac{1}{1-c_1}$ \\
+        Tax multiplier & $\frac{\Delta Y}{\Delta T} = \frac{-c_1}{1-c_1}$ \\
+        IS relation & $I = S + (T - G)$ \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+ 
+
+\end{document}

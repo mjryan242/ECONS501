@@ -1,0 +1,598 @@
+% ==============================================================================
+% Lecture10_FactsGrowth.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 10
+% The Facts of Growth
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Figure placeholders: add JPEGs to this folder and rename to match
+%   Fig10_1a.jpg  -- US GDP since 1890 (log scale)
+%   Fig10_1b.jpg  -- US GDP per person since 1890 (log scale)
+%   Fig10_2.jpg   -- OECD convergence scatter (growth rate vs 1950 GDP/person)
+%   Fig10_3.jpg   -- 85-country scatter (growth rate vs 1960 GDP/person)
+%   Fig10_4.jpg   -- Output per worker vs capital per worker (production fn)
+%   Fig10_5.jpg   -- Technology shift in production function
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture10_FactsGrowth.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{\end{block}}
+
+% Figure command
+\newcommand{\figplaceholder}[2]{%
+  \begin{center}
+    \includegraphics[width=0.92\textwidth, height=0.62\textheight,
+                     keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\textcolor{mutedtext}{#2}}
+  \end{center}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{The Facts of Growth}
+\subtitle{Chapter 10}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 10}{The Facts of Growth}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Part I: Measuring Growth}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              Why output \emph{per person} is the right measure
+        \item[\textcolor{secondary}{\textbullet}]
+              Purchasing power parity (PPP)
+        \item[\textcolor{secondary}{\textbullet}]
+              New Zealand's growth record since 1950
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{Part II: Patterns of Growth}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              Convergence among rich countries since 1950
+        \item[\textcolor{secondary}{\textbullet}]
+              A broader look: 85 countries since 1960
+        \item[\textcolor{secondary}{\textbullet}]
+              Asian tigers, African divergence, and New Zealand
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Part III: Growth Theory Primer}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              The aggregate production function
+        \item[\textcolor{secondary}{\textbullet}]
+              Capital accumulation and technological progress
+      \end{itemize}
+      \vspace{0.5em}
+      \begin{block}{Key question}
+        What drives the long-run improvement in living standards ---
+        and why do some countries grow much faster than others?
+      \end{block}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Facts of Growth}
+
+  \begin{itemize}
+    \item Our perceptions of how the economy is doing are often dominated
+          by \textbf{year-to-year fluctuations} --- recessions bring gloom,
+          expansions bring optimism. We focus a lot on the output gap
+    \vspace{0.4em}
+    \item But if we step back over many decades, fluctuations fade and
+          \textbf{potential growth} dominates the picture.
+    \vspace{0.4em}
+    \item  Potential growth is the long term trend (although not always linear) in growth that the business cycle fluctuates around
+    \vspace{0.4em}
+    \item We now shift our focus from economic fluctuations and the
+          determination of output in the short and medium run to
+          \textbf{growth and the determination of output in the long run}.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{New Zealand's Potential Growth}
+
+  \figplaceholder{fig_nz_potential_output.pdf}{%
+    New Zealand's potential output and actual GDP.
+    The gap between actual and potential output captures the business cycle;
+    the long-run trend in potential output reflects the economy's
+    productive capacity.}
+
+\end{frame}
+
+% ==============================================================================
+\section{Measuring the Standard of Living}
+% ==============================================================================
+
+\sectionframe{Measuring the Standard of Living}{GDP per Person and Purchasing Power Parity}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{New Zealand: Real GDP since 1950}
+
+  \figplaceholder{Fig10_1a_NZL.jpg}{%
+    New Zealand real GDP (output-side), 1950--2023 (2017 USD PPP, log scale).
+    Total output has increased by a factor of roughly 10 over 73 years.
+    \textit{Source: Penn World Tables Version~11.0 (rgdpo).}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{New Zealand: Real GDP per Person since 1950}
+
+  \figplaceholder{Fig10_1b_NZL.jpg}{%
+    New Zealand real GDP per person, 1950--2023 (2017 USD PPP, log scale).
+    GDP per person rose from approximately \$13,700 in 1950 to \$47,200 in
+    2023 --- a 3.4-fold increase, or 1.7\% per year.
+    \textit{Source: Penn World Tables Version~11.0 (rgdpo/pop).}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Measuring the Standard of Living}
+
+  \begin{itemize}
+    \item We care about growth because we care about the
+          \textbf{standard of living}.
+    \vspace{0.3em}
+    \item \textbf{Output per person}, rather than output itself, is the
+          variable we compare over time or across countries.
+    \vspace{0.3em}
+    \item When comparing the standard of living across countries, we need
+          to correct for \textbf{variations in exchange rates} and
+          \textbf{systematic differences in prices} across countries.
+    \vspace{0.3em}
+    \item We use \textbf{purchasing power parity (PPP)} numbers, which
+          adjust for the purchasing power of different currencies.
+    \vspace{0.3em}
+    \item To compare productivity we look at
+          \textbf{output per worker} or \textbf{output per hour worked}.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+ 
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{PPP exchange rate}
+
+  \begin{itemize}
+    \item The \textbf{PPP exchange rate} is the exchange rate at which one
+          nation's currency would be converted into another to purchase the
+          same bundle of goods.
+   \item It accounts for the fact that in some countries (particularly emerging countries) prices are lower and therefore nominal exchange rates are misleading.
+    \vspace{0.3em}
+    \item PPP estimates are generated by the \textbf{International
+          Comparison Programme (ICP)}: in each round, participating
+          countries (around 147) provide national average prices for
+          roughly 1,000 closely specified products.
+    \vspace{0.3em}
+    \item There is a \textbf{large gap} between market-based and PPP-based
+          rates in emerging market and developing countries; much smaller
+          for advanced economies.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{exampleblock}{The Big Mac Index}
+The Big Mac Index  published by The Economist as an informal way of measuring the purchasing power parity (PPP) and comparing the over or under valuation of exchange rates.
+  \href{https://www.youtube.com/watch?v=L9hfLTW9vZQ}{https://www.youtube.com/watch?v=L9hfLTW9vZQ}
+  \end{exampleblock}
+
+\end{frame}
+
+\begin{frame}{PPP exchange rate: an example}
+
+  \begin{itemize}
+    \item In the US, \$100 buys two cokes, a T-shirt, and three pairs of shorts.
+    \vspace{0.3em}
+    \item The same basket costs \textbf{450,000 VND} in Vietnam.
+    \vspace{0.3em}
+    \item The implied PPP exchange rate:
+          \[
+            \frac{450{,}000}{100} = 4{,}500 \text{ VND per USD}
+          \]
+          4,500 VND in Vietnam buys exactly what \$1 buys in the US.
+    \vspace{0.3em}
+    \item The \textbf{market} exchange rate is 26,348 VND per USD ---
+          nearly \textbf{6 times} higher than the PPP rate.
+    \vspace{0.3em}
+    \item At the market rate, converting \$100 gives 2,634,800 VND ---
+          a gross \textbf{overestimate} of what it costs to buy that basket in Vietnam.
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{Growth in Rich Countries since 1950}
+% ==============================================================================
+
+\sectionframe{Growth in Rich Countries since 1950}{The Force of Compounding and Convergence}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Table 10.1: Output per Person, 1950--2023}
+
+  \begin{center}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Country}
+      & \textbf{Annual growth} & \multicolumn{2}{c}{\textbf{GDP per person (2017 USD)}}
+      & \textbf{Ratio} \\
+      & \textbf{rate (\%)} & \textbf{1950} & \textbf{2023} & \textbf{2023/1950} \\
+    \midrule
+    France         & 2.5 & 8,408  & 51,466 & 6.1 \\
+    Japan          & 3.7 & 3,138  & 44,266 & 14.1 \\
+    United Kingdom & 2.0 & 11,618 & 50,690 & 4.4 \\
+    United States  & 2.0 & 17,662 & 72,887 & 4.1 \\
+    New Zealand    & 1.7 & 13,698 & 47,161 & 3.4 \\
+    \midrule
+    \textbf{Average} & \textbf{2.2} & \textbf{10,905} & \textbf{53,294} & \textbf{4.9} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.3em}
+  \footnotesize \textit{Source:} Penn World Tables Version~11.0 (rgdpo/pop, 2017 USD PPP).
+  The average is a simple unweighted average.
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Two Conclusions from Table 10.1}
+
+  \begin{enumerate}
+    \item \textbf{Large increase in output per person}, driven by the
+          \textbf{force of compounding.}
+          \begin{itemize}
+            \item Even a modest 2\% annual growth rate compounds to a
+                  near-quadrupling over 73 years.
+            \item Japan's 3.7\% rate produced a \emph{14-fold} increase
+                  --- from \$3,138 to \$44,266.
+          \end{itemize}
+    \vspace{0.4em}
+    \item \textbf{Convergence of output per person across countries.}
+          \begin{itemize}
+            \item Countries with lower initial output tended to grow
+                  \emph{faster}, at least among OECD countries.
+            \item Japan started far behind the US; by 2023 it had nearly
+                  caught up.
+          \end{itemize}
+  \end{enumerate}
+
+  \vspace{0.3em}
+ 
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 10.2: Convergence among OECD Countries}
+
+  \figplaceholder{Fig10_2.jpg}{%
+    Figure 10.2: Average annual growth rate of GDP per person, 1950--2023,
+    vs.\ GDP per person in 1950 (2017 USD PPP), for 23 OECD countries.
+    New Zealand highlighted in blue.
+    Countries with lower output per person in 1950 have typically grown faster.
+    \textit{Source: Penn World Tables Version~11.0.}}
+
+\end{frame}
+
+% ==============================================================================
+\section{A Broader Look across Time and Space}
+% ==============================================================================
+
+\sectionframe{A Broader Look across Time and Space}{Long-Run History and 85 Countries}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Growth over the Very Long Run}
+
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item From the end of the Roman Empire to roughly \textbf{year 1500},
+              Europe was in a \textbf{Malthusian trap}: most workers were in
+              agriculture with little technological progress.  Output per
+              person was roughly stagnant.
+        \vspace{0.3em}
+        \item After 1500, growth of output per person turned positive but
+              remained \textbf{very small}.
+        \vspace{0.3em}
+        \item Between 1820 and 1950, US growth averaged around
+              \textbf{1.5\% per year}.
+        \vspace{0.3em}
+        \item \textbf{Sustained high growth rates are only a recent
+              development} --- essentially the post-WWII era.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth, height=0.72\textheight,
+                       keepaspectratio]{core_fig.jpg}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 10.3: Growth since 1960, 85 Countries}
+
+  \figplaceholder{Fig_10_3.jpg}{%
+    Figure 10.3: Average annual growth rate of GDP per person, 1960--2017,
+    vs.\ GDP per person in 1960, for 85 countries (OECD, Africa, Asia).
+    There is \textbf{no clear relation} overall --- convergence is
+    not a universal law.
+    \textit{Source: Penn World Tables Version~9.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{Patterns: Tigers, Divergence, and New Zealand}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Asian catch-up}
+      \begin{itemize}
+        \item Convergence is visible for many \textbf{Asian countries},
+              especially the \textbf{four tigers}: Singapore, Taiwan,
+              Hong Kong, and South Korea.
+        \item These countries combined high saving, heavy investment in
+              education, and export-led growth strategies.
+      \end{itemize}
+      \vspace{0.3em}
+      \textbf{African divergence}
+      \begin{itemize}
+        \item Most African countries were very poor in 1960.
+        \item Some had \textbf{negative} growth due to conflict,
+              institutional weakness, or disease.
+        \item Convergence is not guaranteed.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{New Zealand: an OECD outlier}
+        The convergence scatter for OECD countries (Figure 10.2) shows
+        \textbf{New Zealand} as a notable outlier: despite a
+        \emph{relatively low} GDP per person in 1950 (\$12,500),
+        NZ grew at only \textbf{1.6\% per year} --- among the
+        slowest in the OECD.\\[0.4em]
+     
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\section{Thinking about Growth: A Primer}
+% ==============================================================================
+
+\sectionframe{Thinking about Growth: A Primer}{The Aggregate Production Function}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Aggregate Production Function}
+
+  The starting point for any theory of growth is an
+  \textbf{aggregate production function}:
+  \[
+    Y = F(K,\, N)
+  \]
+  where $Y$ is aggregate output, $K$ is capital, and $N$ is labour.
+  The function $F$ depends on the \textbf{state of technology}.
+
+  \vspace{0.4em}
+  \textbf{Key properties:}
+
+  \begin{itemize}
+    \item \textbf{Constant returns to scale:}
+          $F(xK,\, xN) = x\,F(K,\, N)$ for any $x > 0$.
+          Doubling both inputs exactly doubles output.
+    \vspace{0.3em}
+    \item \textbf{Decreasing returns to capital:}
+          Increases in capital, holding labour fixed, lead to smaller
+          and smaller increases in output.
+    \vspace{0.3em}
+    \item \textbf{Decreasing returns to labour:}
+          Increases in labour, holding capital fixed, lead to smaller
+          and smaller increases in output.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Output per Worker and Capital per Worker}
+
+  Constant returns to scale imply (set $x = 1/N$):
+  \[
+    \frac{Y}{N} \;=\; F\!\left(\frac{K}{N},\;1\right)
+                \;\equiv\; f\!\left(\frac{K}{N}\right)
+  \]
+
+  Output per worker depends only on \textbf{capital per worker}.
+
+  \vspace{0.4em}
+  \textbf{Two sources of growth in living standards:}
+
+  \begin{enumerate}
+    \item \textbf{Capital accumulation:} an increase in $K/N$ moves the
+          economy \emph{along} the production function --- but with
+          decreasing returns, the gains shrink as $K/N$ rises.
+    \vspace{0.3em}
+    \item \textbf{Technological progress:} improvements in the state of
+          technology \emph{shift} the production function upward ---
+          more output for every level of $K/N$.
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \begin{block}{}
+    Growth comes from \textbf{capital accumulation} (a higher saving rate)
+    and \textbf{technological progress} (improvement in the state of
+    technology).
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 10.4: Output per Worker and Capital per Worker}
+
+  \figplaceholder{Fig_10_4.jpg}{%
+    Figure 10.4: The production function $Y/N = f(K/N)$.
+    Output per worker rises with capital per worker, but with
+    \textbf{decreasing returns}: each additional unit of $K/N$ adds
+    less output than the last.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 10-4.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 10.5: The Effects of Technological Progress}
+
+  \figplaceholder{Fig_10_5.jpg}{%
+    Figure 10.5: An improvement in technology shifts the production
+    function \textbf{upward} from $f(K/N,\,1)$ to $f'(K/N,\,1)$.
+    For a given level of $K/N$, output per worker rises from $A'$ to $B'$.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 10-5.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=22]{Summary: Two Engines of Growth}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Capital Accumulation}
+        \begin{itemize}
+          \item Higher saving rate $\Rightarrow$ more investment
+                $\Rightarrow$ higher $K/N$
+          \item Moves economy \emph{along} production function
+          \item Subject to \textbf{diminishing returns} ---
+                cannot sustain growth indefinitely on its own
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Technological Progress}
+        \begin{itemize}
+          \item Better technology $\Rightarrow$ more output from
+                same $K$ and $N$
+          \item \emph{Shifts} production function upward
+          \item The only source of \textbf{sustained} long-run
+                growth in output per worker
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4em}
+  \begin{exampleblock}{New Zealand example}
+    NZ's post-1984 reforms (liberalising trade, privatisation, Reserve
+    Bank Act 1989) were intended in part to raise \emph{productivity}
+    --- i.e.\ to shift the production function upward --- not merely to
+    accumulate more capital.  Whether they succeeded is an active research
+    question.
+  \end{exampleblock}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

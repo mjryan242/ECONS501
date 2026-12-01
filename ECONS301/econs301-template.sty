@@ -1,0 +1,225 @@
+% ECONS301 Macroeconomics - Beamer Style Template
+% Clean minimal design with interactive elements
+% Based on Blanchard's Macroeconomics (8th edition)
+
+\ProvidesPackage{econs301-template}
+
+% ============================================
+% COLOR SCHEME - Clean Minimal Palette
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}        % Dark blue-gray
+\definecolor{secondary}{RGB}{52, 152, 219}    % Bright blue
+\definecolor{accent}{RGB}{231, 76, 60}        % Coral red for emphasis
+\definecolor{success}{RGB}{46, 204, 113}      % Green for positive
+\definecolor{lightgray}{RGB}{245, 245, 245}   % Background accent
+\definecolor{darktext}{RGB}{44, 62, 80}       % Main text
+\definecolor{mutedtext}{RGB}{127, 140, 141}   % Secondary text
+
+% ============================================
+% BEAMER THEME SETTINGS
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Clean frame title
+\setbeamertemplate{frametitle}{
+    \vspace{0.5cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+% Itemize styling
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+
+% Enumerate styling
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+% Block styling
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+% Footer with slide numbers
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}
+    \vspace{0.3cm}
+}
+
+% ============================================
+% FONTS
+% ============================================
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small}
+
+% ============================================
+% CUSTOM ENVIRONMENTS FOR INTERACTIVITY
+% ============================================
+
+% Discussion Question Box
+\newenvironment{discussion}{
+    \begin{alertblock}{\textbf{Discussion Question}}
+}{
+    \end{alertblock}
+}
+
+% Think About It Box
+\newenvironment{thinkaboutit}{
+    \begin{block}{\textbf{Think About It}}
+}{
+    \end{block}
+}
+
+% Real World Application Box
+\newenvironment{realworld}{
+    \begin{exampleblock}{\textbf{Real-World Application}}
+}{
+    \end{exampleblock}
+}
+
+% Practice Problem Box
+\newenvironment{practice}{
+    \begin{block}{\textbf{Practice Problem}}
+}{
+    \end{block}
+}
+
+% Key Concept Box
+\newenvironment{keyconcept}{
+    \begin{block}{\textbf{Key Concept}}
+}{
+    \end{block}
+}
+
+% Definition Box (named 'econdef' to avoid conflict with Beamer's built-in)
+\newenvironment{econdef}{
+    \begin{block}{\textbf{Definition}}
+}{
+    \end{block}
+}
+
+% Important Equation Box
+\newenvironment{importanteq}{
+    \begin{alertblock}{\textbf{Important Equation}}
+}{
+    \end{alertblock}
+}
+
+% ============================================
+% CUSTOM COMMANDS
+% ============================================
+
+% Pause for discussion
+\newcommand{\pausefordiscussion}{
+    \vfill
+    \centering
+    \textcolor{accent}{\Large\textbf{Pause for Discussion}}
+    \vfill
+}
+
+% Learning objectives frame
+\newcommand{\learningobjectives}[1]{
+    \begin{frame}{Learning Objectives}
+        \begin{itemize}
+            #1
+        \end{itemize}
+    \end{frame}
+}
+
+% Chapter title slide
+\newcommand{\chaptertitle}[2]{
+    \begin{frame}[plain]
+        \vfill
+        \centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}
+}
+
+% Summary slide
+\newcommand{\summaryslide}[1]{
+    \begin{frame}{Summary}
+        \begin{itemize}
+            #1
+        \end{itemize}
+    \end{frame}
+}
+
+% Equation highlight
+\newcommand{\eqhighlight}[1]{
+    \colorbox{lightgray}{$\displaystyle #1$}
+}
+
+% Variable definition
+\newcommand{\vardef}[2]{\textcolor{secondary}{#1} = #2}
+
+% ============================================
+% TIKZ SETTINGS FOR GRAPHS
+% ============================================
+\usetikzlibrary{arrows.meta, positioning, calc, shapes, decorations.pathreplacing}
+
+\tikzset{
+    axis/.style={-{Stealth}, thick, primary},
+    curve/.style={thick, secondary},
+    curve2/.style={thick, accent},
+    shift arrow/.style={-{Stealth}, thick, success, dashed},
+    equilibrium/.style={fill=accent, circle, inner sep=2pt},
+    label/.style={font=\small},
+}
+
+% ============================================
+% MATH SHORTCUTS FOR MACROECONOMICS
+% ============================================
+\newcommand{\gdp}{\text{GDP}}
+\newcommand{\cpi}{\text{CPI}}
+\newcommand{\ngdp}{\text{Nominal GDP}}
+\newcommand{\rgdp}{\text{Real GDP}}
+\newcommand{\infl}{\pi}
+\newcommand{\unemp}{u}
+\newcommand{\nairu}{u_n}
+\newcommand{\expinfl}{\pi^e}
+\newcommand{\outp}{Y}
+\newcommand{\potoutput}{\bar{Y}}
+\newcommand{\cons}{C}
+\newcommand{\invest}{I}
+\newcommand{\govt}{G}
+\newcommand{\netex}{NX}
+\newcommand{\mps}{s}
+\newcommand{\mpc}{c}
+\newcommand{\multiplier}{\frac{1}{1-c}}
+\newcommand{\moneydem}{M^d}
+\newcommand{\moneysup}{M^s}
+\newcommand{\intrate}{i}
+\newcommand{\realrate}{r}
+\newcommand{\pricelvl}{P}
+\newcommand{\wage}{W}
+\newcommand{\realwage}{\frac{W}{P}}
+\newcommand{\laborsup}{L^s}
+\newcommand{\labordem}{L^d}
+\newcommand{\employ}{N}
+\newcommand{\kapital}{K}
+\newcommand{\tech}{A}
+\newcommand{\growth}{g}
+\newcommand{\deprec}{\delta}
+\newcommand{\saverate}{s}
+
+\endinput

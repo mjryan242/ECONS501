@@ -1,0 +1,324 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{parskip}
+
+\title{ECONS301: Topic 4 --- Tutorial Answer Key}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+%% ============================================================
+\section*{Section A: Multiple Choice}
+%% ============================================================
+
+\begin{enumerate}
+
+%% --- Q1 ---
+\item \textbf{Answer: A} \quad \textit{GNP will be larger than GDP.}
+
+Saudi Arabia earns large net factor income from abroad ($NI > 0$) through interest and dividends on its foreign asset holdings. Since $\text{GNP} = \text{GDP} + NI + NT$, GNP exceeds GDP. The other options are unrelated to the mechanism described.
+
+\vspace{6pt}
+%% --- Q2 ---
+\item \textbf{Answer: A} \quad $C + I + G + X - IM/\varepsilon$.
+
+In an open economy, domestic demand ($C+I+G$) must be adjusted for trade. Imports are subtracted (domestic residents spend on foreign goods) and exports are added (foreigners demand domestic goods). Imports $IM$ are measured in units of foreign goods; dividing by the real exchange rate $\varepsilon$ converts them to domestic goods, yielding:
+\[
+  Z = C + I + G + X - \frac{IM}{\varepsilon}
+\]
+Option E omits exports; options B--D are incorrect formulations.
+
+\vspace{6pt}
+%% --- Q3 ---
+\item \textbf{Answer: A} \quad \textit{A reduction in domestic output.}
+
+When $Y$ falls, imports $IM(Y,\varepsilon)$ fall (since $\partial IM/\partial Y > 0$), while exports $X(Y^*,\varepsilon)$ are unaffected (they depend on foreign output and the real exchange rate, not domestic $Y$). Therefore $NX = X - IM/\varepsilon$ rises unambiguously --- this holds \emph{always} without any additional conditions.
+
+Option B is wrong: $G\uparrow$ raises $Y$, which raises $IM$, worsening $NX$. Option C (higher real exchange rate $\varepsilon\uparrow$) also raises $NX$ under the Marshall--Lerner condition, but ``always'' applies most cleanly to option A.
+
+\vspace{6pt}
+%% --- Q4 ---
+\item \textbf{Answer: A} \quad \textit{The pound is expected to depreciate by 2\%.}
+
+Applying the interest parity condition from the UK perspective:
+\[
+  i_{UK} \approx i_{US} + \underbrace{(E_t - E^e_{t+1})/E_t}_{\text{expected \% depreciation of GBP}}
+\]
+\[
+  8\% \approx 6\% + \text{expected depreciation of GBP}
+  \implies \text{expected depreciation} = 2\%
+\]
+The pound must be expected to depreciate by 2\% so that UK and US bonds offer the same expected return.
+
+\vspace{6pt}
+%% --- Q5 ---
+\item \textbf{Answer: A} \quad \textit{The exchange rate $E$ falls.}
+
+Under the course convention ($E =$ units of foreign currency per unit of domestic currency, so $E\uparrow =$ appreciation), a reduction in $i$ makes domestic assets less attractive. Capital flows out, demand for domestic currency falls, and $E$ \emph{falls} (domestic currency depreciates). By contrast:
+\begin{itemize}[noitemsep]
+  \item Net exports \emph{rise}: depreciation ($E\downarrow$) makes domestic goods cheaper abroad and imports more expensive, so $NX\uparrow$.
+  \item Investment \emph{rises}: lower $i$ reduces the cost of borrowing, so $I\uparrow$.
+\end{itemize}
+Only $E$ falls; B and C are wrong.
+
+\vspace{6pt}
+%% --- Q6 ---
+\item \textbf{Answer: C} \quad \textit{A reduction in the domestic currency (depreciation).}
+
+Expansionary monetary policy raises $M^s$, lowering $i$. The lower domestic interest rate triggers capital outflow. Under a flexible exchange rate, the domestic currency depreciates ($E\downarrow$). This is a standard Mundell--Fleming result.
+
+\vspace{6pt}
+%% --- Q7 ---
+\item \textbf{Answer: D} \quad \textit{All of the above.}
+
+When a country refuses to devalue despite market expectations of devaluation:
+\begin{itemize}[noitemsep, topsep=4pt]
+  \item \textbf{Higher interest rates (C):} From the IP condition, if $E^e_{t+1} < E_t$ (markets expect $E$ to fall), the domestic rate must exceed the foreign rate to compensate investors. The central bank raises $i$ to defend the peg.
+  \item \textbf{Real appreciation (B):} With a fixed nominal exchange rate and the domestic economy remaining more expensive than trading partners (or partner currencies depreciating), $\varepsilon = EP/P^*$ rises --- a real appreciation that erodes export competitiveness.
+  \item \textbf{Default risk (A):} Sustained high interest rates raise debt-servicing costs. A contracting economy and rising debt burden can push the country toward sovereign default.
+\end{itemize}
+
+\end{enumerate}
+
+\newpage
+%% ============================================================
+\section*{Section B: Short Answer}
+%% ============================================================
+
+\begin{enumerate}[start=8]
+
+%% ============================================================
+\item \textbf{Effect of an increase in taxes ($T\uparrow$) on output, exports, imports, and net exports.}
+%% ============================================================
+
+\textbf{Mechanism.} Higher taxes reduce disposable income $(Y-T)$, so consumption falls: $\Delta C = -c_1 \Delta T < 0$. This shifts the $ZZ$ curve \emph{downward}. The new equilibrium has lower output $Y'$. The open-economy multiplier is smaller than its closed-economy counterpart because additional spending leaks into imports:
+\[
+  \Delta Y = \frac{-c_1\,\Delta T}{1 - c_1(1-t) + m_1}
+\]
+where $m_1 = \partial IM/\partial Y$ is the marginal propensity to import.
+
+\textbf{Effects on trade.}
+\begin{itemize}[noitemsep, topsep=4pt]
+  \item \textbf{Exports $X$:} Unchanged. $X$ depends on $Y^*$ and $\varepsilon$, not on domestic $Y$ or $T$.
+  \item \textbf{Imports $IM$:} Fall. Lower $Y$ reduces spending on all goods including foreign goods ($IM = IM(Y,\varepsilon)$, so $Y\downarrow \Rightarrow IM\downarrow$).
+  \item \textbf{Net exports $NX = X - IM/\varepsilon$:} Improve. $X$ is unchanged; $IM$ falls; so $NX$ rises.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small, scale=1.05]
+
+  %% --- ZZ/Y panel ---
+  \begin{scope}
+    % Axes
+    \draw[->] (0,0) -- (5.8,0) node[right] {$Y$};
+    \draw[->] (0,0) -- (0,5.2) node[above] {$Z$};
+    % 45-degree line
+    \draw[gray, thin] (0,0) -- (5,5) node[right, gray] {$45^\circ$};
+    % ZZ (original) -- slope < 1, intercept positive
+    \draw[blue!70!black, thick] (0.2,2.0) -- (5.0,4.6) node[right] {$ZZ$};
+    % ZZ' (shifted down by Delta_T * c1)
+    \draw[blue!70!black, thick, dashed] (0.2,1.1) -- (5.0,3.7) node[right] {$ZZ'$};
+    % Equilibrium points
+    \coordinate (A) at (3.1,3.1);
+    \coordinate (Ap) at (2.35,2.35);
+    \fill[red!70!black] (A) circle (2.5pt) node[above right] {$A$};
+    \fill[red!70!black] (Ap) circle (2.5pt) node[above right] {$A'$};
+    % Drop lines
+    \draw[dashed, gray!60] (A) -- (3.1,0) node[below] {$Y$};
+    \draw[dashed, gray!60] (Ap) -- (2.35,0) node[below] {$Y'$};
+    % Arrow
+    \draw[->, thick, red!70!black] (0.8,1.7) -- (0.8,0.9) node[midway, left] {$c_1\Delta T$};
+    % Label
+    \node at (2.8,-0.6) {(a) Goods market};
+  \end{scope}
+
+  %% --- NX/Y panel ---
+  \begin{scope}[xshift=7.5cm]
+    % Axes
+    \draw[->] (0,-1.6) -- (5.8,-1.6) node[right] {$Y$};
+    \draw[->] (0,-2.1) -- (0,1.8) node[above] {$NX$};
+    % NX = 0 line
+    \draw[gray!40, thin] (0,-1.6) -- (5.6,-1.6);
+    % NX line (downward sloping)
+    \draw[green!50!black, thick] (0.3,1.3) -- (5.2,-1.5) node[right] {$NX$};
+    % Equilibrium points on NX curve
+    \coordinate (B)  at (3.1,-0.60);
+    \coordinate (Bp) at (2.35,-0.22);
+    \fill[red!70!black] (B)  circle (2.5pt) node[right] {$B$};
+    \fill[red!70!black] (Bp) circle (2.5pt) node[right] {$B'$};
+    % Drop lines to x-axis
+    \draw[dashed, gray!60] (3.1,-1.6) -- (3.1,-0.60);
+    \draw[dashed, gray!60] (2.35,-1.6) -- (2.35,-0.22);
+    \node[below] at (3.1,-1.6) {$Y$};
+    \node[below] at (2.35,-1.6) {$Y'$};
+    % Zero NX reference
+    \node[left] at (0,-1.6) {$0$};
+    % Label
+    \node at (2.8,-2.3) {(b) Net exports};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Effect of a tax increase ($T\uparrow$). The $ZZ$ curve shifts down; output falls from $Y$ to $Y'$. In panel (b), the economy moves left along the unchanged $NX$ curve from $B$ to $B'$, where $NX$ is higher.}
+\end{figure}
+
+\textbf{Summary.} A tax increase reduces output and imports, leaves exports unchanged, and \emph{improves} net exports. The economy accepts a short-run recession in exchange for a better trade balance.
+
+\newpage
+%% ============================================================
+\item \textbf{Effect of a reduction in foreign output ($Y^*\downarrow$) under a flexible exchange rate.}
+%% ============================================================
+
+\textbf{Initial impact.} Lower foreign output reduces demand for domestic exports:
+\[
+  Y^*\downarrow \;\Rightarrow\; X\downarrow \;\Rightarrow\; ZZ\text{ shifts down} \;\Rightarrow\; \text{IS shifts left}
+\]
+
+\textbf{Exchange rate response.} With a flexible exchange rate, the fall in output reduces money demand, putting downward pressure on $i$. Lower $i$ triggers capital outflow and a depreciation of the domestic currency ($E\downarrow$). Depreciation raises $\varepsilon = P^*/(EP)$ (real depreciation), boosting net exports --- the IS curve partially shifts back:
+\[
+  i\downarrow \;\Rightarrow\; E\downarrow \;\Rightarrow\; \varepsilon\uparrow \;\Rightarrow\; NX\uparrow \;\Rightarrow\; \text{IS shifts right (partial)}
+\]
+
+\textbf{Diagram (IS-LM):}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small, scale=1.1]
+  % Axes
+  \draw[->] (0,0) -- (6.5,0) node[right] {$Y$};
+  \draw[->] (0,0) -- (0,4.5) node[above] {$i$};
+
+  % LM curves
+  \draw[orange!80!black, thick] (0.5,0.6) -- (5.5,4.0) node[right] {$LM$};
+  \draw[orange!80!black, thick, dashed] (0.5,0.1) -- (5.5,3.5) node[right] {$LM'$ \small(scenario ii)};
+
+  % IS curves
+  \draw[blue!70!black, thick] (1.0,4.0) -- (5.8,0.4) node[below] {$IS$};
+  \draw[blue!70!black, thick, dashed] (0.3,4.0) -- (5.1,0.4) node[below] {$IS'$};
+  \draw[blue!70!black, thick, dotted] (0.65,4.0) -- (5.45,0.4) node[below right] {$IS''$};
+
+  % Equilibria
+  \coordinate (E0)  at (3.35,2.25); % IS ∩ LM
+  \coordinate (Ei)  at (2.72,1.77); % IS' ∩ LM
+  \coordinate (Eii) at (3.35,1.75); % IS'' ∩ LM'
+
+  \fill[red!70!black]   (E0)  circle (2.5pt) node[above right] {$A$};
+  \fill[red!70!black]   (Ei)  circle (2.5pt) node[above left]  {$A'$ \small(i)};
+  \fill[green!50!black] (Eii) circle (2.5pt) node[below right] {$A''$ \small(ii)};
+
+  % Drop lines
+  \draw[dashed, gray!50] (E0)  -- (3.35,0)  node[below] {$Y_n$};
+  \draw[dashed, gray!50] (Ei)  -- (2.72,0)  node[below] {$Y'$};
+  \draw[dashed, gray!50] (Eii) -- (3.35,0);
+
+  % Annotations
+  \node[blue!70!black, font=\scriptsize] at (0.5,3.2)  {$Y^*\downarrow$: IS shifts left};
+  \node[blue!70!black, font=\scriptsize] at (0.5,2.8)  {IS$\to$IS$'$, then ER};
+  \node[blue!70!black, font=\scriptsize] at (0.5,2.4)  {depreciation shifts};
+  \node[blue!70!black, font=\scriptsize] at (0.5,2.0)  {IS$'\to$IS$''$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Scenario (i): Central bank does NOT respond to the fall in inflation.}
+
+The CB holds policy unchanged. The economy moves to $A'$: output falls to $Y' < Y_n$ and $i$ falls. The exchange rate depreciates ($E\downarrow$), which partially restores net exports (IS$\to$IS$''$ in the diagram), but output remains \emph{below} potential. The negative output gap puts downward pressure on inflation. Without CB action, adjustment occurs slowly through falling prices, which gradually raises real money supply, shifting LM right, until $Y$ returns to $Y_n$ over the medium run.
+
+\textbf{Scenario (ii): Central bank responds by cutting the interest rate.}
+
+The CB cuts $i$ (LM shifts right to $LM'$). This stimulates investment \emph{and} triggers a larger depreciation ($E\downarrow$ further), boosting net exports. The combined effect restores output toward $Y_n$ (point $A''$). The exchange rate depreciation does much of the stabilising work: $E\downarrow \Rightarrow \varepsilon\uparrow \Rightarrow NX\uparrow$.
+
+\textbf{Key insight.} Under flexible exchange rates, the exchange rate acts as an \emph{automatic stabiliser}: even without CB action (scenario i), the fall in $i$ depreciates the currency, partially offsetting the export shock. Active monetary easing (scenario ii) amplifies this channel and achieves a faster return to potential.
+
+\newpage
+%% ============================================================
+\item \textbf{Effects of US tariffs on the US economy (no retaliation).}
+%% ============================================================
+
+\textbf{Mechanism.} Tariffs impose a tax on imported goods, making them more expensive. At any level of domestic income $Y$, the volume of imports $IM$ falls. Since $Z = C + I + G + X - IM/\varepsilon$, a fall in $IM$ at every $Y$ shifts the $ZZ$ curve \emph{upward}. Exports $X$ are unchanged by assumption (no retaliation). The $NX$ line also shifts \emph{upward} (higher net exports at every $Y$).
+
+\textbf{Effects:}
+\begin{itemize}[noitemsep, topsep=4pt]
+  \item \textbf{Output $Y$:} Rises. The upward shift in $ZZ$ raises the equilibrium from $Y$ to $Y'$.
+  \item \textbf{Imports $IM$:} Fall. The tariff directly reduces import demand at every $Y$; even though higher $Y'$ partially raises $IM$ back up (along the new import function), the direct tariff effect dominates.
+  \item \textbf{Exports $X$:} Unchanged (no retaliation assumed).
+  \item \textbf{Net exports $NX$:} Improve. Moving from $Y$ to $Y'$ along the shifted $NX'$ curve, $NX$ is higher at $B'$ than at $B$.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small, scale=1.05]
+
+  %% --- ZZ/Y panel ---
+  \begin{scope}
+    \draw[->] (0,0) -- (5.8,0) node[right] {$Y$};
+    \draw[->] (0,0) -- (0,5.2) node[above] {$Z$};
+    \draw[gray, thin] (0,0) -- (5,5) node[right, gray] {$45^\circ$};
+    % ZZ (original)
+    \draw[blue!70!black, thick] (0.2,1.6) -- (5.0,4.2) node[right] {$ZZ$};
+    % ZZ' (shifted up -- tariff reduces IM at every Y)
+    \draw[blue!70!black, thick, dashed] (0.2,2.4) -- (5.0,5.0) node[right] {$ZZ'$};
+    % Equilibria
+    \coordinate (A)  at (2.75,2.75);
+    \coordinate (Ap) at (3.45,3.45);
+    \fill[red!70!black] (A)  circle (2.5pt) node[above left] {$A$};
+    \fill[red!70!black] (Ap) circle (2.5pt) node[above left] {$A'$};
+    \draw[dashed, gray!60] (A)  -- (2.75,0) node[below] {$Y$};
+    \draw[dashed, gray!60] (Ap) -- (3.45,0) node[below] {$Y'$};
+    % Arrow showing shift
+    \draw[->, thick, red!70!black] (1.0,1.96) -- (1.0,2.76)
+      node[midway, left, font=\scriptsize] {$\uparrow IM\downarrow$};
+    \node at (2.8,-0.6) {(a) Goods market};
+  \end{scope}
+
+  %% --- NX/Y panel ---
+  \begin{scope}[xshift=7.5cm]
+    \draw[->] (0,-2.0) -- (5.8,-2.0) node[right] {$Y$};
+    \draw[->] (0,-2.5) -- (0,2.0) node[above] {$NX$};
+    % NX (original)
+    \draw[green!50!black, thick] (0.3,1.5) -- (5.0,-1.8) node[right] {$NX$};
+    % NX' (shifted up)
+    \draw[green!50!black, thick, dashed] (0.3,2.0) -- (5.0,-1.3) node[right] {$NX'$};
+    % Equilibrium points
+    \coordinate (B)  at (2.75,-0.48);
+    \coordinate (Bp) at (3.45,-0.20);
+    \fill[red!70!black] (B)  circle (2.5pt) node[right] {$B$};
+    \fill[red!70!black] (Bp) circle (2.5pt) node[right] {$B'$};
+    \draw[dashed, gray!60] (2.75,-2.0) -- (2.75,-0.48);
+    \draw[dashed, gray!60] (3.45,-2.0) -- (3.45,-0.20);
+    \node[below] at (2.75,-2.0) {$Y$};
+    \node[below] at (3.45,-2.0) {$Y'$};
+    \node[left] at (0,-2.0) {$0$};
+    % Arrow showing NX shift
+    \draw[->, thick, red!70!black] (1.0,0.62) -- (1.0,1.12)
+      node[midway, left, font=\scriptsize] {$\uparrow$};
+    \node at (2.8,-2.8) {(b) Net exports};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Effect of US tariffs (no retaliation). Both $ZZ$ and $NX$ shift upward. Output rises from $Y$ to $Y'$ and net exports improve from $B$ to $B'$.}
+\end{figure}
+
+\textbf{Caveats.} This analysis assumes:
+\begin{itemize}[noitemsep, topsep=4pt]
+  \item No retaliation by trading partners (a strong assumption given recent trade disputes).
+  \item No exchange rate response --- in practice, higher US output and potentially higher US interest rates may cause the dollar to appreciate, partially offsetting the NX improvement (the so-called ``exchange rate offset'').
+  \item No supply-side effects --- tariffs also raise input costs for US firms that use imported intermediates, which could shift $ZZ$ \emph{down} for those industries.
+\end{itemize}
+In reality, tariffs trigger retaliation, exchange rate appreciation, and supply disruptions, so the net effect on US output and $NX$ is likely much smaller --- and potentially negative.
+
+\end{enumerate}
+
+\vspace{1cm}
+\begin{center}
+\textit{--- End of Answer Key ---}
+\end{center}
+
+\end{document}

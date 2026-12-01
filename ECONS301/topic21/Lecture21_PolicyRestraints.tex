@@ -1,0 +1,749 @@
+% ==============================================================================
+% Lecture21_PolicyRestraints.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 21
+% Should Policymakers Be Restrained?
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Figures in this folder:
+%   Fig21_2_models.jpg   -- Response of output to 1% interest rate cut (10 models)
+%   Fig21_3_CBind.jpg    -- Inflation vs central bank independence, OECD
+%   Fig21_4_debt.jpg     -- US debt-to-GDP ratio since 1900
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture21_PolicyRestraints.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+
+% Figure command
+\newcommand{\fig}[2]{%
+  \begin{center}
+    \includegraphics[width=0.92\textwidth, height=0.62\textheight,
+                     keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\textcolor{mutedtext}{#2}}
+  \end{center}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Should Policymakers Be Restrained?}
+\subtitle{Chapter 21}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 21}{Should Policymakers Be Restrained?}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Uncertainty and Policy}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Model uncertainty
+        \item[\textcolor{secondary}{\textbullet}] The case against fine-tuning
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{Expectations, Games, and Credibility}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Policy as a game
+        \item[\textcolor{secondary}{\textbullet}] Time inconsistency
+        \item[\textcolor{secondary}{\textbullet}] Independent central banks
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Politics and Policy}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Political business cycles
+        \item[\textcolor{secondary}{\textbullet}] Fiscal prisoner's dilemma
+        \item[\textcolor{secondary}{\textbullet}] Rules vs.\ discretion
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{New Zealand Application}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Principles-based fiscal framework
+        \item[\textcolor{secondary}{\textbullet}] Budget Policy Statement 2025
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Should Policymakers Be Restrained?}
+
+  \begin{itemize}
+    \item We have seen how the right mix of fiscal and monetary policies
+          could potentially help an economy.
+    \vspace{0.4em}
+    \item This conclusion appears to be at odds with frequent demands that
+          policymakers be \textbf{tightly restrained}.
+    \vspace{0.4em}
+    \item This chapter looks at the case for such restraints, which rests
+          on three arguments:
+          \begin{enumerate}
+            \item \textbf{Uncertainty:} policymakers know less than they
+                  think
+            \item \textbf{Expectations:} the game between policymakers and
+                  the private sector can produce bad outcomes
+            \item \textbf{Politics:} electoral incentives distort policy
+          \end{enumerate}
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{Uncertainty and Policy}
+% ==============================================================================
+
+\sectionframe{Uncertainty and Policy}{Why Knowing Little Should Mean Doing Little}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{How Large Are the Effects of Policy?}
+
+  \begin{itemize}
+    \item There is \textbf{substantial uncertainty} about the effects of
+          macroeconomic policies --- even about the sign, timing, and
+          magnitude.
+    \vspace{0.3em}
+    \item This uncertainty arises because:
+          \begin{itemize}
+            \item The economy is complex and constantly changing
+            \item Different macroeconomic models give \textbf{very
+                  different answers}
+            \item Policy affects \textbf{expectations}, which in turn
+                  affect outcomes
+          \end{itemize}
+    \vspace{0.3em}
+    \item The figure on the next slide illustrates model uncertainty
+          starkly: 10 reputable models give widely varying predictions for
+          the same policy shock.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Response of Output to a 1\% Cut in Interest Rates}
+
+  \fig{Fig21_2_actual.jpg}{%
+    Predictions from 10 major macroeconomic models for the output response
+    to a 1\% cut in interest rates.
+    All models predict output rises for some time, but the \textbf{size}
+    and \textbf{duration} of the response vary enormously across models.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure~21.2.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{Lessons from Uncertainty}
+
+  \begin{itemize}
+    \item \textbf{Uncertainty should not lead to inaction} --- but it
+          should lead to \textbf{caution} and a \textbf{limited use of
+          active policies}.
+    \vspace{0.4em}
+    \item Policies should be broadly aimed at:
+          \begin{itemize}
+            \item Avoiding \textbf{large, prolonged recessions}
+            \item Slowing down \textbf{booms} before they overheat
+            \item Avoiding \textbf{inflationary pressure}
+          \end{itemize}
+    \vspace{0.4em}
+    \item The \textbf{larger the deviation} from normal --- higher
+          unemployment or higher inflation --- the more active policy
+          should be.
+    \vspace{0.4em}
+    \item In \textbf{normal times}, macroeconomic policies should stop
+          well short of \textbf{fine-tuning}: trying to achieve constant
+          unemployment or constant output growth is a fool's errand.
+  \end{itemize}
+
+  \vspace{0.3em}
+ 
+
+\end{frame}
+
+% ==============================================================================
+\section{Expectations, Games, and Credibility}
+% ==============================================================================
+
+\sectionframe{Expectations, Games, and Credibility}{Time Inconsistency and the Case for Independent Central Banks}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Policy as a Game}
+
+  \begin{itemize}
+    \item Another source of policy uncertainty: the \textbf{interaction of
+          policy and expectations}.
+    \vspace{0.3em}
+    \item How a policy works --- and sometimes \textit{whether} it works
+          at all --- depends not only on how it affects current variables
+          but also on how it \textbf{shapes expectations about the
+          future}.
+    \vspace{0.3em}
+    \item This moves us from \textbf{optimal control theory} (the
+          policymaker choosing the best lever) to \textbf{game theory}
+          (strategic interaction between players).
+    \vspace{0.3em}
+    \item In macroeconomics, the key game is between the
+          \textbf{central bank} and \textbf{wage- and price-setters} in
+          the economy.
+  \end{itemize}
+
+  \begin{exampleblock}{Game theory}
+    \small Strategic interactions in which the outcome for each player
+    depends on the actions of all players.
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{The Inflation--Unemployment Game}
+
+  Recall the Phillips curve relation (Chapter 8):
+  \[
+    \pi = \pi^e - \alpha\,(u - u_n)
+  \]
+
+  \vspace{0.3em}
+  Suppose the central bank \textbf{announces} a monetary policy
+  consistent with zero inflation.
+  \begin{itemize}
+    \item If the announcement is believed: $\pi^e = 0$, so the curve
+          becomes
+          \[
+            \pi \;=\; -\alpha\,(u - u_n)
+          \]
+    \item If the central bank \textbf{follows through}, setting monetary policy so that
+          $u = u_n$, the outcome is $\pi = 0$ and $u = u_n$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[shrink=32]{The Inflation--Unemployment Game}
+  \vspace{0.2em}
+  \begin{alertblock}{But can the announcement be trusted?}
+    \small Given that wage-setters have already set $\pi^e = 0$, the
+    central bank faces a temptation: it could now \textbf{expand output}
+    by pushing $u < u_n$, accepting a little inflation.
+  \end{alertblock}
+
+\begin{itemize}
+    \item Recall from Chapter 8 that $\alpha$ is roughly equal to $0.5$, i.e., the Fed can accept just $1\%$ inflation if it achieves an unemployment rate of $2\%$ below the natural rate of unemployment:
+    \[
+        \pi = -\alpha (u - u_n)
+    \]
+    \[
+      \pi  = -0.5(-2\%) = 1\% 
+    \]
+
+    \item But then $\pi^e$ no longer equals zero ( $\pi^e$ = 1):
+    \[
+        \pi =   \pi^e - \alpha\,(u - u_n) = 1\% - 0.5(-2\%) = 2\%
+    \]
+    This leads to a further upward revision of inflation expectations.
+
+    \item It is like the prisoner's dilemma: the Central Bank has an incentive to deviate from cooperating, that is, sticking to its word, but this is ultimately to the detriment of the economy.
+\end{itemize}
+
+\end{frame}
+
+
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Time Inconsistency}
+
+  \begin{alertblock}{Time inconsistency of  policy}
+    \small  The \textbf{incentive for policymakers to deviate} from the announced
+    plan in the future.
+  \end{alertblock}
+
+  \vspace{0.4em}
+  In the inflation game:
+  \begin{enumerate}
+    \item Central bank announces zero inflation; workers set
+          $\pi^e = 0$.
+    \item Central bank is tempted to lower $u$ below $u_n$ by
+          cutting interest rates.
+    \item Workers \textbf{anticipate this} and raise $\pi^e$.
+    \item In equilibrium: $u = u_n$ as before, but
+          \textbf{inflation is higher}.
+  \end{enumerate}
+
+  \vspace{0.3em}
+  
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Achieving Credibility: Independent Central Banks}
+
+  How can a central bank \textbf{credibly commit} to its announced
+  policy?
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{Institutional independence.}
+          Set up a central bank that makes interest rate decisions
+          \textit{independent} of the government --- removing the
+          temptation to use monetary policy for electoral gain.
+    \vspace{0.3em}
+    \item \textbf{Long, non-renewable terms.}
+          Give central bankers long terms and ensure they are not up for
+          reappointment around elections, insulating them from political
+          pressure.
+    \vspace{0.3em}
+    \item \textbf{Conservative appointment.}
+          Appoint a ``conservative'' central banker who has a strong
+          personal aversion to inflation, making deviations from the
+          announced path less tempting.
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \begin{exampleblock}{New Zealand}
+    \small The Reserve Bank of New Zealand Act (1989) was one of the
+    world's first to enshrine central bank independence and an explicit
+    inflation target, serving as a template for reforms worldwide.
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Inflation and Central Bank Independence}
+
+  \fig{Fig21_3_CBind.jpg}{%
+    Across OECD countries, \textbf{higher central bank independence is
+    associated with lower inflation} (average 1960--1990).
+    New Zealand appears near the low-independence, high-inflation corner
+    --- consistent with the pre-1989 regime.
+    \textit{Source: Grilli, Masciandaro, and Tabellini (1991),
+    \textit{Economic Policy}.}}
+
+\end{frame}
+
+% ==============================================================================
+\section{Politics and Policy}
+% ==============================================================================
+
+\sectionframe{Politics and Policy}{Political Business Cycles, Deficits, and Fiscal Rules}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Political Business Cycle}
+
+  \begin{itemize}
+    \item In Chapters 3--9 we assumed policymakers used fiscal policy to
+          \textbf{smooth the cycle} --- they cared about output and
+          unemployment.
+    \vspace{0.4em}
+    \item What if politicians' main goal is to \textbf{please voters and
+          get re-elected}?
+    \vspace{0.4em}
+    \item What better policy than to \textbf{expand aggregate demand
+          before an election} --- higher growth, lower unemployment,
+          possibly lower taxes?
+  \end{itemize}
+
+  \begin{alertblock}{Political business cycle}
+    \small Economic fluctuations \textbf{induced by electoral timing},
+    resulting in higher growth on average before elections than after.
+  \end{alertblock}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item An \textbf{independent central bank} can remove this possibility
+          from monetary policy --- but governments still control
+          \textbf{spending and taxes}.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=25]{The case against the political business cycle: Events not elections have driven the large increases in debt}
+
+  \fig{Fig21_4_debt_new.jpg}{%
+    US federal debt held by the public as a share of GDP, 1900--2023.
+    Shaded bands: \textcolor{accent}{\textbf{World War I}} and
+    \textcolor{accent}{\textbf{World War II}};
+    \textcolor{secondary}{\textbf{Great Depression}} (1929--33).
+    Events --- not elections --- have driven the large increases in debt.
+    \textit{Sources: Historical Statistics of the United States (pre-1940);
+    FRED GFDGDPA188S (1940 onward).}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The case for the political business cycle: }
+
+  \begin{center}
+  {\small\textbf{Average US real GDP growth by year of administration,
+  1948--2018}}
+
+  \vspace{0.6em}
+  \begin{tabular}{lccccc}
+    \toprule
+    & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3}
+    & \textbf{Year 4} & \textbf{Average} \\
+    \midrule
+    \textbf{Democratic} & 2.4\% & 5.1\% & 3.8\% & 3.4\% & 3.7\% \\
+    \textbf{Republican} & 3.3\% & 0.9\% & 3.3\% & 3.8\% & 2.8\% \\
+    \midrule
+    \textbf{All}        & 2.8\% & 3.0\% & 3.5\% & 3.6\% & 3.2\% \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item Growth is \textbf{highest in the last year} of an administration
+          (3.6\%) --- consistent with pre-election stimulus.
+    \item Democratic administrations averaged \textbf{0.9 pp higher}
+          growth than Republican ones over this period.
+  \end{itemize}
+
+  {\tiny\textcolor{mutedtext}{Source: FRED Series GDPCA. Blanchard,
+  Macroeconomics, 8th ed., Table~21.1.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{How Politics Distorts Fiscal Policy}
+
+  Beyond election-cycle manipulation, two deeper political problems:
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{Tying the hands of your opponent.}
+          A party that prefers small government cuts taxes and creates
+          deficits.  The next government then \textit{must} cut spending
+          to restore fiscal balance --- regardless of its own preferences.
+    \vspace{0.4em}
+    \item \textbf{Wars of attrition.}
+          When a deficit needs fixing, both sides hope the \textit{other}
+          side will bear the political cost of spending cuts or tax
+          increases.  Wars of attrition are a prisoner’s dilemma --- government doesn’t co-operate and keep debt under control.  Rather they cheat and look good (cut taxes, spend money) but at a long term cost to society
+  \end{enumerate}
+
+ 
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Solving the Fiscal Prisoner's Dilemma}
+
+  Two broad approaches:
+
+  \vspace{0.4em}
+  \begin{block}{Rules-based approach}
+    \small Bind future governments with hard fiscal targets enforced by
+    law or treaty.  Reduces time-inconsistency but risks rigidity in
+    recessions.
+    \begin{itemize}
+      \item \textbf{EU Maastricht Treaty (1991):} budget deficit $<3\%$
+            of GDP; government debt $<60\%$ of GDP.
+            Fines for breach; later modified for flexibility.
+      \item \textbf{US Budget Enforcement Act (1990):} spending caps on
+            discretionary outlays; PAYGO rule for new entitlements.
+    \end{itemize}
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{exampleblock}{Principles-based approach}
+    \small Set overarching fiscal objectives and let governments define
+    their own  targets.
+    New Zealand is the leading example of this approach.
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{The US Budget Enforcement Act (1990)}
+
+  The Act introduced two main rules:
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{Spending caps.}
+          Constraints on the growth in \textit{discretionary} (non-transfer)
+          spending.
+    \vspace{0.3em}
+    \item \textbf{PAYGO rule (pay-as-you-go).}
+          Any new programme could only be adopted if it was
+          shown \textbf{not to increase deficits in the future} --- either
+          by raising revenue or cutting another programme.
+  \end{enumerate}
+
+  \vspace{0.4em}
+  \begin{block}{Key design feature}
+    \small By focusing on spending rather than the deficit itself, the
+    rules \textbf{allowed the deficit to rise automatically in a
+    recession} (falling revenues, not rising spending, caused the
+    increase).  This preserved automatic stabilisers while limiting
+    discretionary expansion.
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item By 1998 all deficits were gone.  But since then Congress
+          repeatedly violated the caps, and PAYGO was allowed to expire
+          in 2002.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Euro Area Fiscal Rules: A Short History}
+
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item \textbf{Stability and Growth Pact (1997):} committed to
+              deficit $<3\%$ GDP, debt $<60\%$ GDP.
+        \vspace{0.3em}
+        \item  It succeeded for a while but post GFC (2010) 23 out of 27 EU countries were in violation of the 3\% deficit requirement.
+        \vspace{0.3em}
+        \item There as been a series of changes post the GFC, with new criteria added. Now perception that rules are too complicated.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \includegraphics[width=\linewidth, height=0.65\textheight,
+                       keepaspectratio]{Fig21_euro_deficit.jpg}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\section{New Zealand Application}
+% ==============================================================================
+
+\sectionframe{New Zealand Application}{A Principles-Based Fiscal Framework}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{New Zealand's Fiscal Framework}
+
+  \begin{itemize}
+    \item New Zealand does \textbf{not} rely on formal numerical rules
+          --- it uses a \textbf{principles-based framework} that major
+          parties have agreed to.
+    \vspace{0.3em}
+    \item The framework is governed by:
+          \begin{itemize}
+            \item \textbf{Public Finance Act (1989)} --- fiscal
+                  transparency and reporting obligations
+            \item \textbf{Fiscal Responsibility Act (1994)} --- principles
+                  of responsible fiscal management
+          \end{itemize}
+    \vspace{0.3em}
+    \item Key principles:
+          \begin{itemize}
+            \item Achieve and maintain \textbf{prudent public debt levels}
+            \item Run \textbf{budget surpluses on average} over the cycle
+          \end{itemize}
+    \vspace{0.3em}
+    \item The government sets its own fiscal goals and states them in a
+          \textbf{Budget Policy Statement} each year.
+    \vspace{0.3em}
+    \item The legislation has been described as
+          ``\textbf{world-leading}'' and the ``best framework for fiscal
+          policies of anywhere in the world.''
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Has It Worked?}
+
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Net core Crown debt was over \textbf{55\% of GDP in 1992};
+              it has since fallen substantially.
+        \vspace{0.3em}
+        \item At the \textbf{2023 election}, both major parties were at
+              pains to demonstrate credible fiscal plans --- the framework
+              has shifted the political conversation.
+        \vspace{0.3em}
+        \item \textbf{Contrast with the pre-reform era:} Finance Minister
+              \textbf{Muldoon} reportedly said of government spending on
+              the eve of a general election:
+              \textit{``I have spent it all for them.''}
+        \vspace{0.3em}
+        \item The shift from discretion to principles has changed
+              \textbf{political incentives} --- even without hard rules.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \vspace{1em}
+      \begin{block}{NZ Economic Data, 1850--present}
+        \small Explore long-run New Zealand macroeconomic data ---
+        GDP, debt, inflation, and more --- interactively:
+      \end{block}
+      \vspace{0.8em}
+      \begin{center}
+        \href{https://nzier.shinyapps.io/data1850/}{%
+          \textcolor{white}{\rule{0pt}{2em}}%
+          \colorbox{secondary}{%
+            \textcolor{white}{\textbf{\large\ \ NZIER Data 1850\ \ }}%
+          }%
+        }\\[0.5em]
+        {\footnotesize\textcolor{mutedtext}%
+          {\url{nzier.shinyapps.io/data1850}}}
+      \end{center}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Budget Policy Statement 2025: Fiscal Objectives}
+
+  The government sets \textbf{long-term fiscal objectives}. The current government's goals are:
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{Debt.}
+          Maintain total debt at prudent levels. Once net core Crown debt
+          is below 40\% of GDP, maintain it within
+          \textbf{20\%--40\% of GDP}, subject to economic shocks.
+    \vspace{0.2em}
+    \item \textbf{Operating balance.}
+          Maintain operating surpluses sufficient to meet the debt
+          objective --- on average, expenses funded from revenues, not
+          debt.
+    \vspace{0.2em}
+    \item \textbf{Expenses.}
+          Control spending so that core Crown expenses reduce towards
+          \textbf{30\% of GDP} over time.
+    \vspace{0.2em}
+    \item \textbf{Revenue.}
+          Ensure revenue supports the operating balance objective and
+          \textbf{long-term productive growth}.
+    \vspace{0.2em}
+    \item \textbf{Net worth.}
+          Maintain net worth at a level sufficient to \textbf{absorb
+          economic shocks}.
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+ 
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Key Takeaways}
+
+  \begin{enumerate}
+    \item \textbf{Uncertainty} argues for caution --- policymakers should
+          avoid fine-tuning and focus on avoiding extreme outcomes.
+    \vspace{0.3em}
+    \item \textbf{Time inconsistency} means good intentions are not
+          enough: without credible commitment, optimal plans unravel.
+          Independent central banks are one solution.
+    \vspace{0.3em}
+    \item \textbf{Political incentives} can bias both monetary and fiscal
+          policy --- towards pre-election expansions and away from
+          necessary consolidations.
+    \vspace{0.3em}
+    \item \textbf{Rules vs.\ discretion} involves a trade-off between
+          commitment (rules) and flexibility (discretion).  Hard rules
+          can be too rigid; principles require institutional trust.
+    \vspace{0.3em}
+    \item \textbf{New Zealand} pioneered both approaches --- central bank
+          independence (1989) and principles-based fiscal management
+          (1994) --- and both have generally delivered.
+  \end{enumerate}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

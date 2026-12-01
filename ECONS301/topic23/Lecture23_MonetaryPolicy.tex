@@ -1,0 +1,789 @@
+% ==============================================================================
+% Lecture23_MonetaryPolicy.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 23
+% Monetary Policy: A Summing Up
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Figures in this folder:
+%   Fig23_1_m1_inflation.jpg    -- M1 growth vs inflation, 10-yr averages, updated 2024
+%   Fig23_2_monetary_base.jpg   -- US monetary base & reserves 2005-2024, updated
+%   QE_explained_diagram.jpg    -- QE mechanism diagram (pre-existing)
+%   rba_settlement_cash.jpg     -- RBA settlement cash / policy rate diagram (pre-existing)
+%   LTVratios.jpg               -- LTV ratios vs house price increases 2000-2007 (pre-existing)
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture23_MonetaryPolicy.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary,
+            citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% CUSTOM COMMANDS
+% ============================================
+\newcommand{\fig}[2]{%
+  \begin{center}
+    \includegraphics[width=0.92\textwidth, height=0.62\textheight,
+                     keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\textcolor{mutedtext}{#2}}
+  \end{center}}
+
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Monetary Policy: A Summing Up}
+\subtitle{Chapter 23}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 23}{Monetary Policy: A Summing Up}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{From Money to Inflation Targeting}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Why money targeting failed
+        \item[\textcolor{secondary}{\textbullet}] The Phillips curve and divine coincidence
+        \item[\textcolor{secondary}{\textbullet}] The Taylor rule
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{\textcolor{primary}{The Optimal Inflation Rate}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Costs: shoe-leather, tax, money illusion
+        \item[\textcolor{secondary}{\textbullet}] Benefits: wage flexibility, ZLB buffer
+        \item[\textcolor{secondary}{\textbullet}] The 2\% debate
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Unconventional Monetary Policy}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Quantitative easing (QE1--QE3, COVID)
+        \item[\textcolor{secondary}{\textbullet}] RBNZ and settlement cash
+        \item[\textcolor{secondary}{\textbullet}] Problems created by QE
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{\textcolor{primary}{Monetary Policy and Financial Stability}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Lender of last resort
+        \item[\textcolor{secondary}{\textbullet}] Bubbles and macroprudential tools
+        \item[\textcolor{secondary}{\textbullet}] LTV restrictions: NZ evidence
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Monetary Policy: A Summing Up}
+
+  \begin{itemize}
+    \item For the two decades before the Global Financial Crisis --- the
+          \textbf{Great Moderation} --- most central banks had converged
+          toward a framework called \textbf{inflation targeting}.
+    \vspace{0.4em}
+    \item Inflation targeting means central banks keep inflation \textbf{stable and low} via adjusting policy interest rates
+    \vspace{0.4em}
+    \item Since the GFC, central banks have been forced to develop
+          \textbf{unconventional} tools..
+ \item Post-COVID we got levels of inflation not seen for a long time. The question now is what cost has that had on central bank credibility? 
+Why were central banks too slow in retrospect in tightening monetary policy? Did they misread the economy?
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{From Money Targeting to Inflation Targeting}
+% ==============================================================================
+
+\sectionframe{From Money Targeting to Inflation Targeting}{Why Rules Based on Money Supply Failed}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Why Money Targeting Failed}
+
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item Until the 1980s, central banks targeted a rate of
+              \textbf{money growth}.
+        \vspace{0.3em}
+        \item The rationale: the quantity equation
+              \[MV = PY\]
+              If $Y$ and velocity $V$ are stable, low $\Delta M$
+              $\Rightarrow$ low $\pi$.
+        \vspace{0.3em}
+        \item But in the 1980s, $V$ became \textbf{highly unstable}
+              owing to financial deregulation and innovation.
+        \vspace{0.3em}
+        \item The relationship between money growth and inflation
+              \textbf{broke down}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \includegraphics[width=\linewidth, height=0.65\textheight,
+                       keepaspectratio]{Fig23_1_m1_inflation.jpg}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Inflation Targeting and the Divine Coincidence}
+
+  Recall the Phillips curve (Chapter 8):
+  \[
+    \pi_t \;=\; \pi_t^e - \alpha(u_t - u_n)
+  \]
+
+  Let the \textbf{inflation target} $\pi^*$ be fully credible, so
+  $\pi_t^e = \pi^*$.  The curve becomes:
+  \[
+    \pi_t - \pi^* \;=\; -\alpha(u_t - u_n)
+  \]
+
+  If the central bank \textbf{hits its target} ($\pi_t = \pi^*$), then
+  $u_t = u_n$: unemployment equals its natural rate.
+
+  \vspace{0.4em}
+  \begin{exampleblock}{The Divine Coincidence}
+    \small By keeping inflation \textbf{stable} at the target, the central
+    bank \textit{simultaneously} keeps output at potential and unemployment
+    at the natural rate (in the absence of cost-push inflation).
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Flexible Inflation Targeting}
+
+  \begin{itemize}
+    \item But $\pi = \pi^e$ in each quarter is too hard a goal, given
+          uncertainty about:
+          \begin{enumerate}
+            \item how the policy rate impacts the economy
+            \item where the economy is at a given point in time
+            \item the values of key coefficients
+          \end{enumerate}
+    \vspace{0.5em}
+    \item \textbf{Flexible inflation targeting:} Central banks adjust the
+          interest rate to return to the target inflation rate
+          \textbf{over time}, rather than right away.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=22]{The Taylor Rule}
+
+  John Taylor (1993) proposed a simple rule for the policy rate $i_t$:
+  \[
+    i_t \;=\; \underbrace{i^*}_{\text{neutral rate}}
+            + \underbrace{a(\pi_t - \pi^*)}_{\text{inflation gap}}
+            - \underbrace{b(u_t - u_n)}_{\text{unemployment gap}}
+  \]
+  where $i^* = r_n + \pi^*$ (neutral real rate $+$ inflation target).
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item If $\pi_t = \pi^*$: set $i_t = i^*$ (hold rates steady).
+    \vspace{0.2em}
+    \item If $\pi_t > \pi^*$: \textbf{raise} $i_t$ to cool demand.
+    \vspace{0.2em}
+    \item If $u_t > u_n$: \textbf{lower} $i_t$ to stimulate activity.
+    \vspace{0.2em}
+    \item The coefficient $b$ reflects how much the central bank cares
+          about \textbf{unemployment} relative to inflation.
+  \end{itemize}
+
+ 
+ 
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Should the RBNZ Use the Taylor Rule?}
+
+  \begin{block}{}
+    \small
+    ``The Taylor rule is a useful part of the Reserve Bank's analytical
+    toolbox. It provides a framework for checking our thinking on the
+    appropriate level for the OCR\@. As the subject of much recent research,
+    the Taylor rule seems to be a robust way of setting monetary policy,
+    though it is unlikely to be optimal in all circumstances. Where the
+    interest rate suggested by the Taylor rule departs significantly from
+    the interest rate that the Bank has arrived at through its forecasting
+    process and judgement, this causes the Bank to reflect on what factors
+    might justify the difference between the two interest rates.
+
+    A number of factors can justify a difference between the OCR and the
+    interest rate suggested by the Taylor rule. These include differences
+    between the current output gap and the forecast output gap, changing
+    relationships between the output gap and inflationary pressures,
+    changes in the neutral real interest rate, one-off effects on
+    inflation, the expected effects of the world economy on New Zealand
+    and exchange rate developments. All these factors require cautious
+    evaluation of the messages the Taylor rule gives.
+
+    Measurement difficulties surrounding the neutral real rate and the
+    output gap, and the selection of the appropriate inflation rate, also
+    place constraints on the use of the Taylor rule.''
+  \end{block}
+
+  \vfill
+  {\tiny\textcolor{mutedtext}{Plantier, C.\ \& Scrimgeour, D.\ (2002).
+  The Taylor rule and its relevance to New Zealand monetary policy.
+  \textit{RBNZ Bulletin}, 65(1).}}
+
+\end{frame}
+
+% ==============================================================================
+\section{The Optimal Inflation Rate}
+% ==============================================================================
+
+\sectionframe{The Optimal Inflation Rate}{Costs, Benefits, and the 2\% Debate}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{OECD Inflation: A Success Story}
+
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Inflation fell dramatically across OECD countries from
+              the early 1980s onward:
+        \vspace{0.3em}
+      \end{itemize}
+
+      \begin{center}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        & \textbf{OECD avg.} & \textbf{Below 5\%} \\
+        \midrule
+        1981 & 10.5\% & 2/24 \\
+        1990 &  6.2\% & 15/24 \\
+        2000 &  2.8\% & 24/27 \\
+        2010 &  1.2\% & 27/30 \\
+        2018 &  2.3\% & 35/36 \\
+        2023 &  5.7\% & 10/38 \\
+        \bottomrule
+      \end{tabular}
+      \end{center}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \vspace{0.5em}
+      \begin{alertblock}{Post-COVID reversal}
+        \small Inflation surged in 2021--23 across all OECD economies,
+        driven by supply chain disruptions, energy prices, and
+        post-pandemic demand.
+        Most central banks raised rates aggressively; inflation returned
+        toward target in 2023--24.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Costs of Inflation}
+ 
+\begin{itemize}
+    \item \textbf{Shoe-leather costs}
+    \begin{itemize}
+        \item \textbf{Traditionally:} Costs associated with more trips to the bank as people reduce their money balances.
+        \item \textbf{Now:} Time spent and costs involved in divesting investments to get cash for day-to-day needs.
+    \end{itemize}
+
+    \item \textbf{Tax distortions}
+    \begin{itemize}
+        \item High inflation leads to higher capital gains taxes and higher income tax.
+        \item Higher nominal interest rates mean more tax on savings income.
+        \item Bracket creep pushes people into higher tax brackets even if real income is unchanged.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+\begin{frame}[shrink=8]{Costs of Inflation}
+
+    \begin{itemize}
+        \item People appear to make systematic mistakes in assessing nominal versus real changes in incomes and interest rates \textbf{(Money illusion)}.
+
+    \item Inflation hurts those with \textbf{fixed nominal incomes.}
+    \item Price review costs.
+    \item Absolute vs relative price confusion.
+    \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+ 
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Benefits of Inflation}
+
+  Inflation is not all bad.  Two important benefits:
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{Facilitating real wage adjustment.}
+     
+          A positive inflation rate allows real wages to fall even when
+          nominal wages are sticky --- reducing unemployment after
+          adverse shocks.
+    \vspace{0.4em}
+    \item \textbf{Buffer against the zero lower bound (ZLB).}
+          The real interest rate $r = i - \pi$.
+          Higher inflation creates room for \textbf{negative real rates}
+          even when the nominal rate cannot go below zero.
+          \begin{itemize}
+            \item At 2\% inflation: real rate can only reach $-2\%$.
+            \item At 4\% inflation: real rate can reach $-4\%$.
+          \end{itemize}
+          The ZLB bit hard after 2008 and again in 2020.
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Optimal Target: The 2\% Debate}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Case for 0\%}
+        \small
+        \begin{itemize}
+          \item Minimises shoe-leather costs
+          \item Eliminates money illusion entirely
+          \item Simple to communicate: ``stable prices''
+          \item Reduces tax distortions to near zero
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Case for 4\%}
+        \small
+        \begin{itemize}
+          \item More room for negative real rates before hitting ZLB
+          \item Better greases wage adjustment
+          \item Larger buffer against deflationary spirals
+       
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4em}
+  \begin{block}{Current consensus: around 2\%}
+    \small Most central banks --- including the Fed, the ECB, and the
+    \textbf{Reserve Bank of New Zealand} --- target 2\% (or a band of
+    1--3\%).   
+  \end{block}
+
+\end{frame}
+
+% ==============================================================================
+\section{Unconventional Monetary Policy}
+% ==============================================================================
+
+\sectionframe{Unconventional Monetary Policy}{Quantitative Easing and Its Consequences}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{What Is Quantitative Easing?}
+
+  \begin{itemize}
+    \item When the policy rate hits the \textbf{zero lower bound},
+          conventional monetary policy loses traction.
+    \vspace{0.3em}
+    \item \textbf{Quantitative easing (QE):} the central bank buys
+          assets \textit{other than} short-term government bonds ---
+          typically long-term bonds or mortgage-backed securities ---
+          with the aim of reducing their yields.
+    \vspace{0.3em}
+    \item Purchases are financed by \textbf{creating new bank reserves}
+          (``money creation''), expanding the monetary base.
+    \vspace{0.3em}
+    \item Mechanism:
+          \begin{itemize}
+            \item CB buys long bonds $\Rightarrow$ drives down
+                  long-term yields (term premium $\downarrow$)
+            \item CB buys MBS $\Rightarrow$ drives down mortgage rates
+                  (risk premium $\downarrow$)
+            \item Lower borrowing costs $\Rightarrow$ stimulates
+                  investment and consumption
+          \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{How QE Works}
+
+  \fig{QE_explained_diagram.jpg}{%
+    The QE mechanism: the central bank buys assets, creating bank reserves.}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=17]{The Three Rounds of US QE}
+
+  \begin{enumerate}
+    \item \textbf{QE1 (November 2008):}
+          The Fed began buying \textbf{mortgage-backed securities} to
+          unfreeze the housing market.
+          The interest rate on MBS exceeded the policy rate due to a
+          risk premium; Fed purchases compressed this premium.
+    \vspace{0.3em}
+    \item \textbf{QE2 (November 2010):}
+          The Fed bought \textbf{longer-term Treasury bonds} to reduce
+          the \textbf{term premium} and lower long-term borrowing costs.
+    \vspace{0.3em}
+    \item \textbf{QE3 (September 2012):}
+          Further purchases of MBS to reduce mortgage costs.
+          Continued until October 2014.
+ \item \textbf{COVID QE (15 March 2020):} Fed announced approximately \$700 billion in new quantitative easing via asset purchases
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \begin{exampleblock}{RBNZ during COVID}
+    \small The RBNZ launched its own QE programme in 2020 --- the
+    \textbf{Large Scale Asset Purchase (LSAP)} programme.
+    Unlike the Fed, the RBNZ purchased only \textbf{government bonds}
+    (not MBS), buying up to \$100bn of NZ Government Securities.
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{The US Monetary Base During QE}
+
+  \fig{Fig23_2_monetary_base.jpg}{%
+    US monetary base and bank reserve balances, 2005--2024.
+    Shaded regions: QE1--3 (blue, GFC era) and COVID QE (green, 2020--22).
+    The monetary base rose from \$0.9 trillion (2008) to \$9 trillion
+    (2021) before the Fed began shrinking its balance sheet.
+    \textit{Source: FRED BOGMBASE, RESBALNS.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=17]{Problems Created by QE}
+
+  \begin{itemize}
+    \item Pre-2015: central banks paid \textbf{zero (or near-zero)
+          interest} on settlement cash (reserves).
+    \vspace{0.3em}
+    \item There is an \textbf{interbank cash market} where commercial
+          banks lend reserves to each other; the rate on this market
+          should equal the official policy rate.
+    \vspace{0.3em}
+    \item With vast QE-created reserves flooding the system and no
+          interest paid on them, banks dumped cash into the interbank
+          market $\Rightarrow$ the market rate \textbf{fell below the
+          policy rate}, towards zero.
+    \vspace{0.3em}
+    \item Central banks responded by paying
+          \textbf{Interest on Excess Reserves (IOER)} to maintain
+          control of the short rate.
+    \vspace{0.3em}
+    \item But as policy rates \textbf{rose} (2022--23) to fight
+          inflation, central banks faced large \textbf{interest
+          expenses} on reserves --- while their asset portfolios
+          (long-term bonds bought at low rates) lost value.
+  \end{itemize}
+
+  \vspace{0.3em}
+  {\small\textcolor{mutedtext}{This interest rate mismatch caused
+  book losses at the Fed, RBNZ, RBA, and others in 2022--23.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Settlement Cash and the Policy Rate}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{rba_settlement_cash.jpg}{%
+        The RBA's corridor system for implementing the cash rate.
+        The policy rate sits between the deposit rate (floor) and the
+        lending rate (ceiling), incentivising interbank lending.
+        \textit{Source: RBA.}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \vspace{0.5em}
+      \begin{itemize}
+        \item The \textbf{corridor system} keeps the interback market rate on
+              target:
+              \begin{itemize}
+                \item Banks can \textit{deposit} surplus cash at the CB
+                      below the policy rate $\Rightarrow$ floor
+                \item Banks can \textit{borrow} from CB above the
+                      policy rate $\Rightarrow$ ceiling
+              \end{itemize}
+        \vspace{0.3em}
+        \item Incentive: trade with \textit{each other} near the
+              policy rate rather than using CB facilities.
+        \vspace{0.3em}
+        \item \textbf{Post-QE problem:} reserves so abundant that
+              all banks are net suppliers --- interbank rate
+              collapses to the floor.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\section{Monetary Policy and Financial Stability}
+% ==============================================================================
+
+\sectionframe{Monetary Policy and Financial Stability}{Lender of Last Resort and Macroprudential Tools}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Lender of Last Resort}
+
+  \begin{itemize}
+    \item Banks have a fundamental mismatch:
+          \begin{itemize}
+            \item \textbf{Liabilities} (deposits) are short-term and
+                  liquid
+            \item \textbf{Assets} (loans) are long-term and illiquid
+          \end{itemize}
+    \vspace{0.3em}
+    \item If many depositors demand their money simultaneously
+          (\textbf{bank run}), a bank cannot sell its assets quickly
+          enough --- and at crisis prices, it may be insolvent.
+    \vspace{0.3em}
+    \item The central bank acts as \textbf{lender of last resort}:
+          it lends to solvent banks against their illiquid assets,
+          providing the liquidity needed to pay depositors without
+          fire-sale losses.
+    \vspace{0.3em}
+    \item Used alongside \textbf{deposit insurance} --- which removes
+          the incentive to run in the first place.
+  \end{itemize}
+
+  \begin{block}{}
+    \small During the GFC (2008--09) and COVID (2020), central banks
+    used emergency lending facilities extensively to prevent liquidity
+    crises becoming solvency crises.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Should the Central Bank Deal with Bubbles?}
+
+  \begin{itemize}
+    \item Asset price bubbles --- in housing or financial markets ---
+          can build up and burst, causing severe recessions.
+    \vspace{0.3em}
+    \item \textbf{The interest rate is the wrong tool} for dealing with
+          bubbles:
+          \begin{itemize}
+            \item It is too \textbf{blunt} --- it affects the entire
+                  economy, not just the overheating sector.
+            \item Raising rates enough to deflate a housing bubble may
+                  push the whole economy into recession.
+          \end{itemize}
+    \vspace{0.3em}
+    \item Consensus view: \textbf{lean against} bubbles but use
+          \textbf{macroprudential tools} rather than the interest rate.
+  \end{itemize}
+
+  \begin{alertblock}{Key lesson from the GFC}
+    \small Waiting for a bubble to build up and burst --- ``mopping up
+    after'' --- is costly.  Better to use targeted tools early to
+    limit dangerous behaviour in the financial system.
+  \end{alertblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Macroprudential Tools}
+
+  \textbf{Macroprudential tools} target specific vulnerabilities rather
+  than the whole economy:
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{Tools aimed at borrowers:}
+          \begin{itemize}
+            \item \textbf{Loan-to-value (LTV) caps:} maximum loan size
+                  relative to the value of the asset.
+                  A lower LTV $\Rightarrow$ less credit-fuelled housing
+                  demand $\Rightarrow$ slower house price growth.
+            \item Debt-to-income (DTI) limits.
+          \end{itemize}
+    \vspace{0.3em}
+    \item \textbf{Tools aimed at lenders:}
+          \begin{itemize}
+            \item \textbf{Capital adequacy ratios} (Basel II/III):
+                  minimum capital-to-assets ratios limit bank leverage
+                  and reduce the risk of insolvency.
+            \item \textbf{Counter-cyclical capital buffers:}
+                  banks must hold extra capital in booms, which can be
+                  released in downturns.
+          \end{itemize}
+  \end{enumerate}
+
+\end{frame}
+\begin{frame}[shrink=8]{Macroprudential Tools: NZ settings}
+\begin{itemize}
+ \item For owner occupiers, the limit on the share of new lending allowed with an LVR above 80\% is 25\% (up from 20\%).
+ \item For investors, the limit on the share of new lending allowed with an LVR above 70\% is to 10\% (up from 5\%).
+The DTI rules allow banks to lend up to:
+
+ \item 20\% of owner-occupier lending to borrowers with a DTI ratio greater than 6
+ \item 20\% of investor loans to investors with a DTI ratio greater than 7.
+    \end{itemize}
+
+\end{frame}
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{LTV Ratios and House Price Growth, 2000--2007}
+
+  \fig{LTVratios.jpg}{%
+    Countries with \textbf{tighter LTV restrictions} experienced
+    \textbf{smaller} house price increases 2000--2007.
+    New Zealand (LTV = 100\%, price increase $\approx 123\%$) sits near
+    the top-right: high LTV, high price growth.
+    \textit{Source: Crowe, Dell'Ariccia, Igan, and Rabanal,
+    IMF Staff Discussion Note, 2011.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{LTV Restrictions in New Zealand: Did They Work?}
+
+  \begin{columns}[T]
+    \begin{column}{0.99\textwidth}
+     
+        \small  Abstract
+This paper contributes to the international policy debate on the effect of macroprudential policy on housing-market dynamics. We use detailed New Zealand housing market data to evaluate the effect of loan-to-value ratio (LTV) restrictions on house prices. Our identification relies on the exemption for new builds from the LTV restrictions implemented during 2013–16 by the Reserve Bank of New Zealand. The empirical findings suggest that the LTV policy is effective at reducing house price inflation by limiting the credit-fuelled housing demand channel. The magnitude and duration of the policy effect depend crucially on the rate of house price growth at the time when the policy is implemented. When house prices are increasing quickly, the effect of LTV on house prices tends to be muted and short-lived.
+
+Source: Armstrong, J., Skilling, H., \& Yao, F. (2019). Loan-to-value ratio restrictions and house prices: Micro evidence from New Zealand. Journal of Housing Economics, 44, 88-98.
+ 
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Key Takeaways}
+
+  \begin{enumerate}
+    \item \textbf{Money targeting failed} because velocity was unstable;
+          \textbf{inflation targeting} works because it anchors
+          expectations and exploits the divine coincidence.
+    \vspace{0.2em}
+    \item The \textbf{Taylor rule} provides a practical guide: raise
+          rates when inflation exceeds the target; lower them when
+          unemployment is above the natural rate.
+    \vspace{0.2em}
+    \item The \textbf{optimal inflation rate} involves a trade-off:
+          higher targets buffer the ZLB but carry costs.
+          Most central banks converge on approximately 2\%.
+    \vspace{0.2em}
+    \item \textbf{QE} can stimulate the economy beyond the ZLB, but
+          it creates complications --- including interest rate mismatch
+          losses when rates normalise.
+    \vspace{0.2em}
+    \item \textbf{Interest rates are too blunt} for dealing with asset
+          price bubbles; \textbf{macroprudential tools} (LTV caps,
+          capital buffers) are the preferred instruments.
+    \vspace{0.2em}
+    \item New Zealand has been a \textbf{pioneer}: inflation targeting
+          (1989), LTV restrictions (2013), and LSAP QE (2020) were
+          all implemented early and studied closely.
+  \end{enumerate}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

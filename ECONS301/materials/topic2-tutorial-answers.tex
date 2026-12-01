@@ -1,0 +1,291 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mdframed}
+\usepackage{booktabs}
+
+\geometry{a4paper, margin=2.5cm}
+
+% Colour for answer boxes
+\definecolor{answerblue}{RGB}{235,243,254}
+\definecolor{answerborder}{RGB}{45,62,80}
+
+\newmdenv[
+    backgroundcolor=answerblue,
+    linecolor=answerborder,
+    linewidth=1.2pt,
+    roundcorner=4pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+]{answerbox}
+
+\title{\textbf{Topic 2 Tutorial --- Suggested Answers}}
+\author{ECONS301: Macroeconomics}
+\date{2025}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section{True, False or Uncertain?}
+% ============================================================
+
+\begin{enumerate}
+
+% ---- Q1 ----
+\item \textit{Fiscal policy describes the choice of government spending and taxes and is treated as exogenous in our goods market model.}
+
+\begin{answerbox}
+\textbf{True.} Fiscal policy refers to choices about government spending ($G$) and taxes ($T$). In the Chapter~3 goods market model both are treated as \emph{exogenous} --- set by the government outside the model. Because they are not determined by income or other endogenous variables, we can use them as policy levers to shift the equilibrium.
+\end{answerbox}
+
+% ---- Q2 ----
+\item \textit{The equilibrium condition for the goods market states that consumption equals output.}
+
+\begin{answerbox}
+\textbf{False.} The equilibrium condition is that \emph{output equals aggregate demand} (also called planned expenditure, $Z$):
+\[
+Y = Z = C + I + G
+\]
+Consumption is only one component of aggregate demand. Setting $Y = C$ would ignore investment and government spending entirely.
+\end{answerbox}
+
+% ---- Q3 ----
+\item \textit{An increase of one unit in government spending leads to an increase of one unit in equilibrium output.}
+
+\begin{answerbox}
+\textbf{False.} Because of the \emph{multiplier effect}, a \$1 rise in $G$ raises equilibrium output by $\frac{1}{1-c_1} > 1$ dollars. For example, if $c_1 = 0.5$ the multiplier is 2, so $\Delta Y = 2$. The initial spending creates income, which generates further rounds of consumption, amplifying the original impulse.
+\end{answerbox}
+
+% ---- Q4 ----
+\item \textit{An increase in the propensity to consume leads to a decrease in output.}
+
+\begin{answerbox}
+\textbf{False.} A higher marginal propensity to consume $c_1$ \emph{increases} the multiplier $\frac{1}{1-c_1}$, so equilibrium output rises (for any given level of autonomous spending). The ZZ curve becomes steeper, and the same autonomous-spending shock produces a larger change in output.
+\end{answerbox}
+
+% ---- Q5 ----
+\item \textit{The LM curve is horizontal at the central bank's policy interest rate.}
+
+\begin{answerbox}
+\textbf{True.} In the modern treatment (Chapter~4/5), the central bank sets the policy interest rate directly --- it supplies whatever money the public demands at that rate. The LM curve is therefore \emph{horizontal} at the chosen rate $\bar{i}$. This contrasts with the old fixed-money-supply LM, which was upward sloping.
+\end{answerbox}
+
+% ---- Q6 ----
+\item \textit{When expected inflation increases, the real interest rate falls.}
+
+\begin{answerbox}
+\textbf{True (given a fixed nominal rate).} The Fisher equation is:
+\[
+r_t \approx i_t - \pi^e_{t+1}
+\]
+Holding the nominal interest rate $i_t$ constant (e.g.\ the central bank does not respond), a rise in expected inflation $\pi^e$ directly reduces the real rate $r$. In practice, central banks often \emph{raise} $i$ in response to higher inflation expectations, so the net effect on $r$ depends on the policy response --- making this somewhat uncertain in a richer setting.
+\end{answerbox}
+
+% ---- Q7 ----
+\item \textit{The nominal interest rate is measured in terms of goods and services; the real interest rate is measured in terms of money.}
+
+\begin{answerbox}
+\textbf{False.} This statement has it backwards:
+\begin{itemize}
+    \item The \textbf{nominal} interest rate is measured in \emph{money} terms --- it tells you how many extra dollars you receive per dollar lent.
+    \item The \textbf{real} interest rate is measured in \emph{goods} terms --- it tells you how much extra purchasing power (command over goods) you receive, adjusting for inflation: $r \approx i - \pi^e$.
+\end{itemize}
+\end{answerbox}
+
+\end{enumerate}
+
+% ============================================================
+\section{A Small Exercise}
+% ============================================================
+
+\textbf{Given:}
+\[
+C = 480 + 0.5\,Y_D, \quad I = 110, \quad T = 70, \quad G = 250
+\]
+
+\begin{enumerate}
+
+\item \textbf{Solve for the goods market equilibrium.}
+
+\begin{answerbox}
+Disposable income: $Y_D = Y - T = Y - 70$.
+
+Substitute into the consumption function:
+\[
+C = 480 + 0.5(Y - 70) = 480 + 0.5Y - 35 = 445 + 0.5Y
+\]
+
+Equilibrium condition $Y = C + I + G$:
+\[
+Y = (445 + 0.5Y) + 110 + 250
+\]
+\[
+Y = 805 + 0.5Y
+\]
+\[
+0.5Y = 805
+\]
+\[
+\boxed{Y^* = 1{,}610 \text{ billion NZD}}
+\]
+
+\textit{Check:} $C = 445 + 0.5(1610) = 445 + 805 = 1250$. Then $C + I + G = 1250 + 110 + 250 = 1610$ \checkmark
+\end{answerbox}
+
+\item \textbf{Find equilibrium disposable income ($Y_D$).}
+
+\begin{answerbox}
+\[
+Y_D = Y^* - T = 1{,}610 - 70 = \boxed{1{,}540 \text{ billion NZD}}
+\]
+\end{answerbox}
+
+\item \textbf{Find equilibrium consumption ($C$).}
+
+\begin{answerbox}
+\[
+C = 480 + 0.5 \times Y_D = 480 + 0.5 \times 1{,}540 = 480 + 770 = \boxed{1{,}250 \text{ billion NZD}}
+\]
+\end{answerbox}
+
+\end{enumerate}
+
+% ============================================================
+\section{Multiple Choice}
+% ============================================================
+
+\begin{enumerate}
+
+\item \textbf{Which of the following is an endogenous variable in our model of the goods market in Chapter 3?}
+
+\begin{answerbox}
+\textbf{Answer: E) All of the above.}
+
+An \emph{endogenous} variable is one determined \emph{within} the model. In the Chapter~3 goods market:
+\begin{itemize}
+    \item $Y$ (output/income) --- determined by the equilibrium condition.
+    \item $Y_D = Y - T$ --- determined once $Y$ is known (given exogenous $T$).
+    \item $C = c_0 + c_1 Y_D$ --- determined once $Y_D$ is known.
+    \item $S = Y_D - C$ --- determined residually.
+\end{itemize}
+All four are solved for inside the model; none are set externally.
+\end{answerbox}
+
+\item \textbf{Suppose $C = 250 + 0.75 Y_D$. The multiplier in this economy is:}
+
+\begin{answerbox}
+\textbf{Answer: D) 4.}
+
+With $c_1 = 0.75$:
+\[
+\text{Multiplier} = \frac{1}{1 - c_1} = \frac{1}{1 - 0.75} = \frac{1}{0.25} = 4
+\]
+A \$1 increase in autonomous spending (e.g.\ $G$ or $c_0$) raises equilibrium output by \$4.
+\end{answerbox}
+
+\item \textbf{If the nominal interest rate is 8\% and expected inflation is 3\%, the expected real interest rate is approximately:}
+
+\begin{answerbox}
+\textbf{Answer: A) 5\%.}
+
+Using the Fisher equation:
+\[
+r \approx i - \pi^e = 8\% - 3\% = 5\%
+\]
+The real interest rate measures the return in terms of purchasing power, net of inflation.
+\end{answerbox}
+
+\item \textbf{A reduction in $c_1$ (where $C = c_0 + c_1 Y_D$) will cause:}
+
+\begin{answerbox}
+\textbf{Answer: C) The ZZ line becomes flatter and a given change in $c_0$ has a smaller effect on output.}
+
+\begin{itemize}
+    \item The ZZ curve has slope $c_1$ in the $(Y, Z)$ diagram. Reducing $c_1$ makes ZZ \emph{flatter}.
+    \item The multiplier $\frac{1}{1-c_1}$ falls when $c_1$ falls, so any autonomous spending shock (including a change in $c_0$) has a \emph{smaller} effect on equilibrium output.
+\end{itemize}
+\end{answerbox}
+
+\item \textbf{The money demand curve will shift to the left when:}
+
+\begin{answerbox}
+\textbf{Answer: B) A decrease in income.}
+
+Money demand is $M^d = \$Y \cdot L(i)$, where $L$ is a decreasing function of the interest rate. A fall in real income $Y$ reduces the value of transactions people need to make, so they demand \emph{less} money at every interest rate --- the demand curve shifts \emph{left}.
+
+Note: Options C and D (open market operations) change the \emph{supply} of money, not the demand curve.
+\end{answerbox}
+
+\end{enumerate}
+
+% ============================================================
+\section{Long Answer: IS--LM Analysis}
+% ============================================================
+
+Use the IS--LM model to predict what happens to output ($Y$) and the interest rate ($i$) in each case. We use the modern, horizontal LM curve (central bank sets $\bar{i}$), except where otherwise noted.
+
+\bigskip
+
+\begin{enumerate}
+
+\item \textbf{The government cuts business taxes.}
+
+\begin{answerbox}
+\textbf{Mechanism:} Lower business taxes raise the after-tax return on investment, increasing firms' desired investment spending $I$ at any given interest rate.
+
+\textbf{IS--LM effect:}
+\begin{itemize}
+    \item The IS curve shifts \textbf{right} (higher investment raises aggregate demand at every $i$).
+    \item With a horizontal LM at $\bar{i}$, the interest rate is \emph{unchanged} (the RBNZ holds its rate).
+    \item Equilibrium output \textbf{rises}: $\Delta Y > 0$.
+\end{itemize}
+
+\textbf{Intuition:} Cheaper capital raises investment, which multiplies through the economy via the goods-market multiplier. Because the central bank does not tighten, there is no crowding-out of private spending.
+
+\textit{(With an upward-sloping LM, the interest rate would also rise, partially crowding out the investment stimulus.)}
+\end{answerbox}
+
+\item \textbf{The RBNZ cuts interest rates.}
+
+\begin{answerbox}
+\textbf{Mechanism:} The RBNZ lowers the Official Cash Rate (OCR), reducing the cost of borrowing throughout the economy.
+
+\textbf{IS--LM effect:}
+\begin{itemize}
+    \item The LM curve shifts \textbf{down} (or equivalently, the horizontal LM drops to a lower $\bar{i}$).
+    \item A lower interest rate stimulates investment (and interest-sensitive consumption), so output \textbf{rises}: $\Delta Y > 0$.
+    \item The interest rate \textbf{falls}: $\Delta i < 0$.
+\end{itemize}
+
+\textbf{Intuition:} This is \emph{expansionary monetary policy}. Lower borrowing costs boost investment demand, shifting the economy along the IS curve to a new equilibrium with higher output.
+\end{answerbox}
+
+\item \textbf{Global economic uncertainty raises risk premiums.}
+
+\begin{answerbox}
+\textbf{Mechanism:} A risk premium $x$ drives a wedge between the RBNZ's policy rate $\bar{i}$ and the rate that firms and households actually face when borrowing:
+\[
+i_{\text{borrowing}} = \bar{i} + x
+\]
+A higher $x$ raises the effective borrowing rate even if the OCR is unchanged, reducing investment.
+
+\textbf{IS--LM effect:}
+\begin{itemize}
+    \item The IS curve shifts \textbf{left}: at every policy rate, higher borrowing costs reduce investment and aggregate demand.
+    \item With the RBNZ holding $\bar{i}$ constant, equilibrium output \textbf{falls}: $\Delta Y < 0$.
+    \item The policy rate is unchanged, but the effective rate faced by borrowers \textbf{rises}.
+\end{itemize}
+
+\textbf{Policy implication:} To offset the contraction, the RBNZ would need to \emph{cut} $\bar{i}$ by enough to reduce the effective borrowing rate back toward its original level. This is precisely the kind of situation that prompted RBNZ rate cuts during the COVID-19 uncertainty shock of 2020 and during the post-pandemic global slowdown.
+\end{answerbox}
+
+\end{enumerate}
+
+\end{document}

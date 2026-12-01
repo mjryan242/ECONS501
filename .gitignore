@@ -53,6 +53,18 @@ Topic 1 Slides for ECONS501.pptx
 Jappelli and Pistaferri.pdf
 ECONS301_paperoutline.pdf
 
+# ---- ECONS301 (same conventions as topic1) ----------------------
+# FRED API key — never commit (comment on its own line; inline # is literal)
+.Renviron
+ECONS301/.Renviron
+# Compiled deck PDFs (pdflatex/Overleaf regenerate them). Figure PDFs
+# are named fig*/Fig* and stay tracked; data/raw is tracked on purpose
+# (guarantees figures rebuild even if an upstream series is withdrawn).
+ECONS301/**/chapter*.pdf
+ECONS301/**/Lecture*.pdf
+ECONS301/topic00/topic00-course-introduction.pdf
+ECONS301/materials/*.pdf
+
 # ---- OS ---------------------------------------------------------
 Thumbs.db
 .DS_Store

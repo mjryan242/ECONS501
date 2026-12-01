@@ -1,0 +1,819 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+\geometry{a4paper, margin=2.2cm}
+
+% Colour definitions
+\definecolor{primary}{HTML}{2D3E50}
+\definecolor{secondary}{HTML}{3498DB}
+\definecolor{accent}{HTML}{E74C3C}
+\definecolor{success}{HTML}{2ECC71}
+
+% Question box
+\newmdenv[
+    backgroundcolor=secondary!8,
+    linecolor=secondary,
+    linewidth=1.2pt,
+    roundcorner=4pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+    skipabove=6pt,
+    skipbelow=4pt
+]{questionbox}
+
+% Answer box
+\newmdenv[
+    backgroundcolor=success!10,
+    linecolor=success!60,
+    linewidth=1pt,
+    roundcorner=4pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=6pt,
+    innerbottommargin=6pt,
+    skipabove=4pt,
+    skipbelow=8pt
+]{answerbox}
+
+% Header style
+\newmdenv[
+    backgroundcolor=primary,
+    linewidth=0pt,
+    roundcorner=4pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=7pt,
+    innerbottommargin=7pt,
+    skipabove=8pt,
+    skipbelow=4pt
+]{headerbox}
+
+\newcommand{\sectionhead}[1]{%
+    \begin{headerbox}
+    \color{white}\textbf{#1}
+    \end{headerbox}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% -----------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{\color{primary}ECONS301 Macroeconomics}}\\[4pt]
+    {\large\textbf{Practice Calculation Questions --- Topics 1--6}}\\[2pt]
+    {\small University of Waikato \quad|\quad Based on Blanchard, \textit{Macroeconomics} (8th ed.)}
+\end{center}
+
+\medskip
+\hrule height 1.2pt
+\medskip
+
+\textit{Show all working. Marks are awarded for method, not just the final answer.}
+
+\bigskip
+
+% -----------------------------------------------------------------------
+\sectionhead{Topic 2 -- National Accounts and Key Aggregates}
+
+% Q1
+\begin{questionbox}
+\textbf{Question 1: GDP from Expenditure Approach} \hfill \textit{[8 marks]}
+
+\smallskip
+An economy in a given year records the following data (\$NZD billions):
+
+\smallskip
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Component} & \textbf{\$bn} \\
+\midrule
+Household consumption & 180 \\
+Gross fixed capital formation (investment) & 65 \\
+Government consumption \& investment & 80 \\
+Exports of goods \& services & 90 \\
+Imports of goods \& services & 75 \\
+Change in inventories & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate nominal GDP using the expenditure approach. \hfill \textit{[2]}
+    \item Net exports (NX) equal exports minus imports. What does a positive NX imply about this economy's current account? \hfill \textit{[2]}
+    \item If nominal GDP was \$320bn last year and the GDP deflator this year is 109 (last year = 100), calculate real GDP this year in last-year prices. \hfill \textit{[4]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 1}
+
+\smallskip
+(a) $GDP = C + I + G + NX = 180 + (65+5) + 80 + (90-75) = 180 + 70 + 80 + 15 = \mathbf{\$345\text{bn}}$
+
+\smallskip
+(b) $NX = 90 - 75 = +\$15\text{bn}$. A positive NX means the country exports more than it imports --- it is a \textbf{net lender} to the rest of the world (current account surplus).
+
+\smallskip
+(c) GDP deflator $= \dfrac{\text{Nominal GDP}}{\text{Real GDP}} \times 100$, so:
+\[
+    \text{Real GDP} = \frac{\text{Nominal GDP}}{\text{GDP deflator}/100} = \frac{345}{1.09} \approx \mathbf{\$316.5\text{bn}}
+\]
+Real GDP fell slightly despite nominal GDP rising, because some of the nominal increase was due to higher prices.
+\end{answerbox}
+
+\bigskip
+
+% Q2
+\begin{questionbox}
+\textbf{Question 2: Unemployment and Participation} \hfill \textit{[6 marks]}
+
+\smallskip
+New Zealand's labour market data for a given quarter:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Working-age population ($15+$) & 4{,}000{,}000 \\
+Employed (full-time + part-time) & 2{,}640{,}000 \\
+Unemployed (actively seeking work) & 120{,}000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the labour force participation rate. \hfill \textit{[2]}
+    \item Calculate the unemployment rate. \hfill \textit{[2]}
+    \item If 40{,}000 discouraged workers re-enter the labour force and remain unemployed, recalculate the unemployment rate. Explain the direction of change. \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 2}
+
+\smallskip
+(a) Labour force $= 2{,}640{,}000 + 120{,}000 = 2{,}760{,}000$
+
+\[
+    \text{LFPR} = \frac{2{,}760{,}000}{4{,}000{,}000} \times 100 = \mathbf{69.0\%}
+\]
+
+(b) $u = \dfrac{120{,}000}{2{,}760{,}000} \times 100 \approx \mathbf{4.35\%}$
+
+\smallskip
+(c) New labour force $= 2{,}760{,}000 + 40{,}000 = 2{,}800{,}000$; new unemployed $= 160{,}000$
+\[
+    u = \frac{160{,}000}{2{,}800{,}000} \approx \mathbf{5.71\%}
+\]
+The unemployment rate \textbf{rises} because the newly re-entering workers are counted as unemployed, expanding both numerator and denominator, but the numerator grows proportionally more.
+\end{answerbox}
+
+\bigskip
+
+% -----------------------------------------------------------------------
+\sectionhead{Topic 3 -- The Goods Market}
+
+% Q3
+\begin{questionbox}
+\textbf{Question 3: Equilibrium Output and the Multiplier} \hfill \textit{[10 marks]}
+
+\smallskip
+Consider a closed economy with the following behavioural equations:
+\[
+    C = 80 + 0.75(Y - T), \qquad I = 120, \qquad G = 200, \qquad T = 160
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Write down the goods market equilibrium condition and solve for equilibrium output $Y^*$. \hfill \textit{[4]}
+    \item Calculate the value of the multiplier. \hfill \textit{[2]}
+    \item Government spending rises by $\Delta G = 40$. Calculate the new equilibrium output $Y^{**}$ and verify using the multiplier. \hfill \textit{[4]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 3}
+
+\smallskip
+(a) Equilibrium requires $Y = C + I + G$:
+\[
+    Y = 80 + 0.75(Y - 160) + 120 + 200
+\]
+\[
+    Y = 80 + 0.75Y - 120 + 120 + 200 = 280 + 0.75Y
+\]
+\[
+    0.25Y = 280 \implies \mathbf{Y^* = 1{,}120}
+\]
+
+(b) Multiplier $= \dfrac{1}{1-c_1} = \dfrac{1}{1-0.75} = \mathbf{4}$
+
+\smallskip
+(c) New equilibrium: $Y^{**} = Y^* + \text{multiplier} \times \Delta G = 1{,}120 + 4 \times 40 = \mathbf{1{,}280}$
+
+\textit{Verification:} $Y = 280 + 40 + 0.75Y \Rightarrow 0.25Y = 320 \Rightarrow Y = 1{,}280$ \checkmark
+\end{answerbox}
+
+\bigskip
+
+% Q4
+\begin{questionbox}
+\textbf{Question 4: Balanced Budget Multiplier} \hfill \textit{[6 marks]}
+
+\smallskip
+Using the same economy as Question 3 (with $c_1 = 0.75$, $Y^* = 1{,}120$):
+
+\begin{enumerate}[label=(\alph*)]
+    \item The government increases both $G$ and $T$ by \$40 each (a balanced budget expansion). Derive the new equilibrium output. \hfill \textit{[4]}
+    \item What is the balanced budget multiplier? Is this result consistent with the standard theorem? \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 4}
+
+\smallskip
+(a) New values: $G = 240$, $T = 200$.
+\[
+    Y = 80 + 0.75(Y - 200) + 120 + 240 = 80 + 0.75Y - 150 + 120 + 240 = 290 + 0.75Y
+\]
+\[
+    0.25Y = 290 \implies \mathbf{Y^{**} = 1{,}160}
+\]
+
+(b) $\Delta Y = 1{,}160 - 1{,}120 = 40$; $\Delta G = \Delta T = 40$
+
+Balanced budget multiplier $= \dfrac{\Delta Y}{\Delta G}\bigg|_{\Delta G = \Delta T} = \dfrac{40}{40} = \mathbf{1}$
+
+Yes, consistent with the \textbf{Balanced Budget Multiplier Theorem}: a simultaneous equal increase in $G$ and $T$ raises output by exactly the same amount as the spending increase ($\Delta Y = \Delta G$).
+\end{answerbox}
+
+\bigskip
+
+% Q5
+\begin{questionbox}
+\textbf{Question 5: The Paradox of Thrift} \hfill \textit{[6 marks]}
+
+\smallskip
+In a closed economy: $C = 60 + 0.8(Y-T)$, $I = 150$, $G = 180$, $T = 100$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate equilibrium output $Y^*$ and private saving $S^* = (Y^* - T) - C^*$. \hfill \textit{[3]}
+    \item Suppose consumers become more cautious and the autonomous consumption parameter falls from 60 to 40 (i.e.\ $c_0$ falls by 20). Calculate the new equilibrium output and new private saving. \hfill \textit{[3]}
+\end{enumerate}
+Explain the paradox: what happens to saving in aggregate when everyone tries to save more?
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 5}
+
+\smallskip
+(a) $Y = 60 + 0.8(Y - 100) + 150 + 180 = 60 + 0.8Y - 80 + 330 = 310 + 0.8Y$
+\[
+    0.2Y = 310 \implies Y^* = 1{,}550
+\]
+$C^* = 60 + 0.8(1{,}550 - 100) = 60 + 1{,}160 = 1{,}220$; \quad $S^* = (1{,}550 - 100) - 1{,}220 = \mathbf{230}$
+
+\smallskip
+(b) $Y = 40 + 0.8(Y-100) + 150 + 180 = 290 + 0.8Y \Rightarrow 0.2Y = 290 \Rightarrow Y^{**} = 1{,}450$
+
+$C^{**} = 40 + 0.8(1{,}450 - 100) = 40 + 1{,}080 = 1{,}120$; \quad $S^{**} = (1{,}450 - 100) - 1{,}120 = \mathbf{230}$
+
+\smallskip
+\textbf{Paradox:} Despite each household \textit{trying} to save more (lower $c_0$), \textbf{aggregate saving is unchanged at \$230}. The attempt to save more reduces consumption, which reduces income (multiplier effect), which reduces disposable income, until saving returns to the same level. Individual virtue does not translate to collective benefit --- this is the ``paradox of thrift.''
+\end{answerbox}
+
+\bigskip
+
+% -----------------------------------------------------------------------
+\sectionhead{Topic 2 (continued) -- Price Indices and Inflation}
+
+% Q6
+\begin{questionbox}
+\textbf{Question 6: Calculating the CPI and Inflation Rate} \hfill \textit{[8 marks]}
+
+\smallskip
+A typical household buys three goods. Prices and quantities are given below:
+
+\smallskip
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Base Year (2022)}} & \multicolumn{2}{c}{\textbf{Current Year (2024)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Good} & \textbf{Price} & \textbf{Quantity} & \textbf{Price} & \textbf{Quantity} \\
+\midrule
+Rent (weekly) & \$400 & 1 & \$480 & 1 \\
+Groceries (weekly) & \$200 & 1 & \$230 & 1 \\
+Petrol (litres/week) & \$2.50 & 40 & \$3.00 & 40 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the cost of the base-year basket in 2022 and in 2024. \hfill \textit{[2]}
+    \item Setting the base-year CPI = 100, calculate the CPI for 2024. \hfill \textit{[2]}
+    \item Calculate the two-year cumulative inflation rate and the approximate annual inflation rate. \hfill \textit{[2]}
+    \item Suppose a worker's nominal wage grew from \$1{,}200/week to \$1{,}290/week over the same period. Calculate the percentage change in their real wage and state whether they are better or worse off. \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 6}
+
+\smallskip
+(a) \quad 2022 basket cost: $400(1) + 200(1) + 2.50(40) = 400 + 200 + 100 = \mathbf{\$700}$
+
+\quad\;\; 2024 basket cost: $480(1) + 230(1) + 3.00(40) = 480 + 230 + 120 = \mathbf{\$830}$
+
+\smallskip
+(b) $\text{CPI}_{2024} = \dfrac{830}{700} \times 100 = \mathbf{118.57}$
+
+\smallskip
+(c) Cumulative inflation $= \dfrac{830 - 700}{700} \times 100 = 18.57\%$
+
+Annual rate $\approx \dfrac{18.57}{2} \approx \mathbf{9.3\%}$ p.a.\ (simple approximation; compound: $(1.1857)^{0.5}-1 \approx 8.9\%$)
+
+\smallskip
+(d) Real wage change $= \dfrac{\Delta W/W - \pi}{1} \approx \dfrac{(1{,}290/1{,}200 - 1) - 0.1857}{1}$
+
+Nominal wage growth $= (1{,}290 - 1{,}200)/1{,}200 = 7.5\%$
+
+Real wage growth $\approx 7.5\% - 18.57\% = \mathbf{-11.1\%}$ (over two years)
+
+The worker is \textbf{worse off in real terms} --- nominal wages rose but did not keep pace with inflation.
+\end{answerbox}
+
+\bigskip
+
+% Q7
+\begin{questionbox}
+\textbf{Question 7: The Investment--Saving Identity} \hfill \textit{[7 marks]}
+
+\smallskip
+A closed economy has the following data (\$bn):
+\[
+    Y = 1{,}200, \quad C = 720, \quad G = 200, \quad T = 160, \quad I = ?
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Using the national income identity $Y \equiv C + I + G$, calculate investment $I$. \hfill \textit{[2]}
+    \item Calculate private saving $S_{\text{priv}} = (Y - T) - C$ and public saving $S_{\text{pub}} = T - G$. \hfill \textit{[2]}
+    \item Verify that total saving equals investment: $S_{\text{priv}} + S_{\text{pub}} = I$. \hfill \textit{[1]}
+    \item The government increases spending to $G = 240$ (financed by borrowing, so $T$ unchanged). If $Y$ and $C$ stay the same, what must happen to $I$? What does this illustrate? \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 7}
+
+\smallskip
+(a) $I = Y - C - G = 1{,}200 - 720 - 200 = \mathbf{\$280\text{bn}}$
+
+\smallskip
+(b) $S_{\text{priv}} = (1{,}200 - 160) - 720 = 1{,}040 - 720 = \mathbf{\$320\text{bn}}$
+
+$S_{\text{pub}} = T - G = 160 - 200 = \mathbf{-\$40\text{bn}}$ \quad (government is running a \textbf{deficit})
+
+\smallskip
+(c) $S_{\text{priv}} + S_{\text{pub}} = 320 + (-40) = 280 = I$ \checkmark
+
+\smallskip
+(d) New $S_{\text{pub}} = 160 - 240 = -\$80\text{bn}$. Total saving $= 320 - 80 = \$240\text{bn}$.
+
+Since $S = I$ must hold, investment \textbf{falls} from \$280bn to \$240bn. This illustrates \textbf{crowding out}: increased government borrowing reduces the pool of national saving available for private investment.
+\end{answerbox}
+
+\bigskip
+
+% -----------------------------------------------------------------------
+\sectionhead{Topic 3 (continued) -- Goods Market Extensions}
+
+% Q8
+\begin{questionbox}
+\textbf{Question 8: Tax Multiplier and Comparing Policy Tools} \hfill \textit{[8 marks]}
+
+\smallskip
+An economy has $C = 50 + 0.75(Y - T)$, $I = 180$, $G = 220$, $T = 200$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate equilibrium output $Y^*$. \hfill \textit{[3]}
+    \item The government cuts taxes by $\Delta T = -40$ (i.e.\ $T$ falls to 160). Calculate the new equilibrium output and the \textbf{tax multiplier} $\Delta Y / \Delta T$. \hfill \textit{[3]}
+    \item Compare the tax multiplier to the government spending multiplier ($1/(1-c_1)$). Which is larger in absolute value and why? \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 8}
+
+\smallskip
+(a) $Y = 50 + 0.75(Y - 200) + 180 + 220 = 50 + 0.75Y - 150 + 400 = 300 + 0.75Y$
+\[
+    0.25Y = 300 \implies \mathbf{Y^* = 1{,}200}
+\]
+
+(b) New: $Y = 50 + 0.75(Y - 160) + 180 + 220 = 50 + 0.75Y - 120 + 400 = 330 + 0.75Y$
+\[
+    0.25Y = 330 \implies Y^{**} = 1{,}320
+\]
+$\Delta Y = 1{,}320 - 1{,}200 = 120$; \quad $\Delta T = -40$
+
+Tax multiplier $= \Delta Y / \Delta T = 120 / (-40) = \mathbf{-3}$
+
+\smallskip
+(c) Spending multiplier $= 1/(1 - 0.75) = 4$; tax multiplier $= -c_1/(1-c_1) = -0.75/0.25 = -3$
+
+The \textbf{spending multiplier is larger} in absolute value (4 vs.\ 3). A \$1 increase in $G$ adds \$1 directly to demand. A \$1 tax cut only adds $c_1 \times \$1 = \$0.75$ to demand (households save the fraction $1 - c_1 = 0.25$), so the first-round effect is smaller.
+\end{answerbox}
+
+\bigskip
+
+% Q10
+\begin{questionbox}
+\textbf{Question 10: The Government Budget Balance} \hfill \textit{[6 marks]}
+
+\smallskip
+An economy has a proportional income tax: $T = tY$ where $t = 0.25$. Autonomous government spending is $G = 300$. The consumption function is $C = 80 + 0.8(Y - T)$ and $I = 140$ (closed economy).
+
+\begin{enumerate}[label=(\alph*)]
+    \item Solve for equilibrium output $Y^*$. \hfill \textit{[3]}
+    \item Calculate the government's budget balance ($T^* - G$) at equilibrium. Is the budget in surplus or deficit? \hfill \textit{[2]}
+    \item Suppose a recession reduces $Y$ by 150 (to $Y' = Y^* - 150$). Calculate the new budget balance. By how much does it change? What does this illustrate about automatic stabilisers? \hfill \textit{[1]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 10}
+
+\smallskip
+(a) With $T = 0.25Y$: $C = 80 + 0.8(Y - 0.25Y) = 80 + 0.8(0.75Y) = 80 + 0.6Y$
+\[
+    Y = 80 + 0.6Y + 140 + 300 = 520 + 0.6Y \implies 0.4Y = 520 \implies \mathbf{Y^* = 1{,}300}
+\]
+
+(b) $T^* = 0.25 \times 1{,}300 = 325$; \quad Budget balance $= 325 - 300 = \mathbf{+\$25}$ (surplus)
+
+\smallskip
+(c) $Y' = 1{,}150$; \quad $T' = 0.25 \times 1{,}150 = 287.5$; \quad Balance $= 287.5 - 300 = \mathbf{-\$12.5}$ (deficit)
+
+The balance deteriorates by \$37.5 automatically --- no policy change required. This illustrates \textbf{automatic stabilisers}: tax revenue falls in a recession, injecting demand back into the economy and cushioning the downturn without any active fiscal decision.
+\end{answerbox}
+
+\bigskip
+
+% -----------------------------------------------------------------------
+\sectionhead{Topic 4 -- Financial Markets}
+
+% Q11
+\begin{questionbox}
+\textbf{Question 11: The Fisher Equation} \hfill \textit{[8 marks]}
+
+\smallskip
+The Fisher equation states:
+\[
+    i \approx r + \pi^e
+\]
+where $i$ is the \textbf{nominal} interest rate, $r$ is the \textbf{real} interest rate, and $\pi^e$ is \textbf{expected inflation}.
+
+\begin{enumerate}[label=(\alph*)]
+    \item The RBNZ sets the OCR (nominal rate) at $i = 5.5\%$. Survey evidence suggests $\pi^e = 2.5\%$. Calculate the ex-ante real interest rate. \hfill \textit{[2]}
+    \item Over the following year, actual inflation turns out to be $\pi = 4.0\%$ (higher than expected). Calculate the \textbf{ex-post} real interest rate and explain who benefits from this surprise --- borrowers or lenders? \hfill \textit{[3]}
+    \item The RBNZ wants to achieve a real interest rate of $r = 2\%$ to slow the economy. If inflation expectations are anchored at $\pi^e = 2\%$, what OCR should the RBNZ set? \hfill \textit{[1]}
+    \item Suppose the economy enters a recession and the RBNZ cuts the OCR to $i = 0\%$ (the zero lower bound). If $\pi^e = -1\%$ (deflation expected), what is the real interest rate? What problem does this create for monetary policy? \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 11}
+
+\smallskip
+(a) Ex-ante real rate: $r = i - \pi^e = 5.5\% - 2.5\% = \mathbf{3.0\%}$
+
+\smallskip
+(b) Ex-post real rate: $r_{\text{ex post}} = i - \pi = 5.5\% - 4.0\% = \mathbf{1.5\%}$
+
+The real return to lenders is \textbf{lower than expected}. \textbf{Borrowers benefit}: they repay loans in dollars that are worth less in real terms than anticipated. Lenders (e.g.\ bank depositors) are worse off because their real return is eroded by higher-than-expected inflation. This redistribution from creditors to debtors is a key cost of unanticipated inflation.
+
+\smallskip
+(c) $i = r + \pi^e = 2\% + 2\% = \mathbf{4.0\%}$
+
+\smallskip
+(d) $r = i - \pi^e = 0\% - (-1\%) = \mathbf{+1\%}$
+
+Even though the nominal rate is at zero, the real rate is \textit{positive} because of expected deflation. This is the \textbf{zero lower bound (ZLB) problem}: the central bank cannot cut nominal rates below zero (people would just hold cash), yet the economy may require a \textit{negative} real rate to stimulate demand. The Fisher equation shows that deflation expectations automatically raise the real rate, tightening monetary conditions at precisely the wrong time.
+\end{answerbox}
+
+\bigskip
+
+% Q12
+\begin{questionbox}
+\textbf{Question 12: Policy Rate, Risk Premium, and the Effective Borrowing Rate} \hfill \textit{[9 marks]}
+
+\smallskip
+In the extended IS--LM model, firms and households borrow at an \textbf{effective rate} that includes a risk premium $x$ above the central bank's policy rate $\bar{i}$:
+\[
+    i_{\text{borrow}} = \bar{i} + x
+\]
+Investment depends on $i_{\text{borrow}}$, not $\bar{i}$ directly. Suppose the economy begins with $\bar{i} = 4\%$ and $x = 1\%$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the initial effective borrowing rate $i_{\text{borrow}}$. \hfill \textit{[1]}
+    \item A global financial shock causes the risk premium to rise to $x = 4\%$, while the RBNZ holds the policy rate fixed at $\bar{i} = 4\%$. Calculate the new $i_{\text{borrow}}$ and the change $\Delta i_{\text{borrow}}$. \hfill \textit{[2]}
+    \item The RBNZ wants to fully offset the rise in the risk premium and restore $i_{\text{borrow}}$ to its original level. What must the RBNZ set $\bar{i}$ to? \hfill \textit{[2]}
+    \item Suppose the RBNZ is constrained by the zero lower bound ($\bar{i} \geq 0\%$). Starting again from $\bar{i} = 4\%$ and $x = 1\%$, the risk premium now surges to $x = 6\%$. What is the lowest $i_{\text{borrow}}$ the RBNZ can achieve? What is the residual increase in the borrowing rate that monetary policy \emph{cannot} offset? \hfill \textit{[4]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 12}
+
+\smallskip
+(a) $i_{\text{borrow}} = 4\% + 1\% = \mathbf{5\%}$
+
+\smallskip
+(b) $i_{\text{borrow}} = 4\% + 4\% = \mathbf{8\%}$; \quad $\Delta i_{\text{borrow}} = 8\% - 5\% = \mathbf{+3\%}$
+
+Despite no change in the policy rate, the effective cost of borrowing has risen by 3 percentage points, discouraging investment and reducing output.
+
+\smallskip
+(c) To restore $i_{\text{borrow}} = 5\%$ with $x = 4\%$:
+\[
+    \bar{i} = i_{\text{borrow}} - x = 5\% - 4\% = \mathbf{1\%}
+\]
+The RBNZ must cut the policy rate by 3 percentage points (from 4\% to 1\%) to fully offset the widening spread.
+
+\smallskip
+(d) New risk premium: $x = 6\%$. The RBNZ cuts $\bar{i}$ as far as possible: $\bar{i} = 0\%$ (ZLB).
+\[
+    i_{\text{borrow}}^{\min} = 0\% + 6\% = \mathbf{6\%}
+\]
+Residual increase $= 6\% - 5\% = \mathbf{+1\%}$
+
+To fully offset, the RBNZ would need $\bar{i} = 5\% - 6\% = -1\%$, which is impossible. The remaining 1 percentage point rise in borrowing costs cannot be addressed through conventional monetary policy. This illustrates why financial crises are particularly damaging: rising risk premia tighten credit conditions even as central banks cut rates, and the ZLB prevents a full monetary offset. Unconventional tools (e.g.\ quantitative easing) or fiscal stimulus may be needed.
+\end{answerbox}
+
+\bigskip
+
+% Q13
+\begin{questionbox}
+\textbf{Question 13: Real GDP Growth (Multiple Choice)} \hfill \textit{[4 marks]}
+
+\smallskip
+In 2022, New Zealand's nominal GDP was \$300 billion and the GDP price index stood at 108. In 2023, nominal GDP rose to \$318 billion and the price index rose to 112.
+
+\smallskip
+\textbf{Which of the following is closest to the real GDP growth rate from 2022 to 2023?}
+
+\bigskip
+\begin{tabular}{ll}
+\textbf{A)} & Approximately 6.0\% \\[4pt]
+\textbf{B)} & Approximately 3.7\% \\[4pt]
+\textbf{C)} & Approximately 2.2\% \\[4pt]
+\textbf{D)} & Approximately 0.5\% \\
+\end{tabular}
+
+\bigskip
+\textit{Show the calculations that support your answer.}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 13: C --- Approximately 2.2\%}
+
+\smallskip
+Deflate each year's nominal GDP by its price index to obtain real GDP (in constant prices):
+\[
+    \text{Real GDP}_{2022} = \frac{300}{108/100} = \frac{300}{1.08} = \$277.78\text{bn}
+\]
+\[
+    \text{Real GDP}_{2023} = \frac{318}{112/100} = \frac{318}{1.12} = \$283.93\text{bn}
+\]
+\[
+    \text{Real GDP growth} = \frac{283.93 - 277.78}{277.78} \times 100 = \frac{6.15}{277.78} \approx \mathbf{2.2\%}
+\]
+
+\smallskip
+\textbf{Why the other options are wrong:}
+\begin{itemize}
+    \item \textbf{A (6.0\%):} This is simply the \textit{nominal} GDP growth rate $(318-300)/300$. It does not adjust for the rise in prices and therefore overstates real growth.
+    \item \textbf{B (3.7\%):} This is the inflation rate $(112-108)/108$. Subtracting inflation from nominal growth gives an approximation ($6.0\% - 3.7\% = 2.3\%$), but the question asks for the exact figure derived from deflating.
+    \item \textbf{D (0.5\%):} This would result from incorrectly using the \textit{change} in the price index as a divisor (e.g.\ $6/112 \approx 5.4\%$, then further error) --- there is no standard method that produces this answer.
+\end{itemize}
+\end{answerbox}
+
+\end{document}
+
+\smallskip
+Money demand is given by:
+\[
+    M^d = \$Y \cdot L(i) = \$Y \cdot (0.4 - 2i)
+\]
+where $\$Y$ is nominal income and $i$ is the nominal interest rate (expressed as a decimal). The central bank sets the money supply at $M^s = 800$. Nominal income $\$Y = 2{,}500$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Find the equilibrium interest rate $i^*$. \hfill \textit{[3]}
+    \item Nominal income rises to $\$Y = 3{,}000$. Find the new equilibrium interest rate. \hfill \textit{[3]}
+    \item Interpret your results: why does an increase in income affect the interest rate in the money market? \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 6}
+
+\smallskip
+(a) Set $M^d = M^s$:
+\[
+    2{,}500(0.4 - 2i) = 800 \implies 1{,}000 - 5{,}000i = 800 \implies 5{,}000i = 200 \implies \mathbf{i^* = 0.04\ (4\%)}
+\]
+
+(b) $3{,}000(0.4 - 2i) = 800 \implies 1{,}200 - 6{,}000i = 800 \implies 6{,}000i = 400 \implies \mathbf{i^{**} \approx 0.0\overline{6}\ (6.7\%)}$
+
+\smallskip
+(c) Higher income raises the \textbf{transactions demand} for money --- people need more money to facilitate more spending. At the original interest rate, $M^d > M^s$, so people sell bonds to obtain money. Bond prices fall and interest rates \textbf{rise} until the money market clears again.
+\end{answerbox}
+
+\bigskip
+
+% -----------------------------------------------------------------------
+\sectionhead{Topics 5--6 -- The IS--LM Model}
+
+% Q7
+\begin{questionbox}
+\textbf{Question 7: Deriving the IS Curve} \hfill \textit{[8 marks]}
+
+\smallskip
+An economy has the following structure:
+\[
+    C = 100 + 0.6(Y - T), \qquad I = 200 - 800i, \qquad G = 250, \qquad T = 200
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Derive the IS curve as an equation relating $Y$ and $i$. \hfill \textit{[4]}
+    \item Calculate equilibrium output when $i = 0.05$ (5\%). \hfill \textit{[2]}
+    \item The interest rate rises to $i = 0.10$. Calculate the new output level. By how much does output fall and what is the intuition? \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 7}
+
+\smallskip
+(a) $Y = C + I + G = 100 + 0.6(Y - 200) + 200 - 800i + 250$
+\[
+    Y = 100 + 0.6Y - 120 + 200 - 800i + 250 = 430 - 800i + 0.6Y
+\]
+\[
+    0.4Y = 430 - 800i \implies \mathbf{Y = 1{,}075 - 2{,}000i} \quad \text{(IS curve)}
+\]
+
+(b) $Y = 1{,}075 - 2{,}000(0.05) = 1{,}075 - 100 = \mathbf{975}$
+
+\smallskip
+(c) $Y = 1{,}075 - 2{,}000(0.10) = 1{,}075 - 200 = \mathbf{875}$
+
+$\Delta Y = 875 - 975 = -100$. Higher interest rates \textbf{reduce investment} ($\Delta I = -800 \times 0.05 = -40$), and via the multiplier ($= 1/0.4 = 2.5$), output falls by $2.5 \times 40 = 100$.
+\end{answerbox}
+
+\bigskip
+
+% Q8
+\begin{questionbox}
+\textbf{Question 8: Deriving the LM Curve} \hfill \textit{[6 marks]}
+
+\smallskip
+The money market is characterised by:
+\[
+    M^d = Y(0.3 - 1.5i), \qquad M^s = 300
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Derive the LM curve as an equation relating $Y$ and $i$. \hfill \textit{[3]}
+    \item The central bank increases money supply to $M^s = 360$. Derive the new LM curve. Does the LM curve shift left or right, and why? \hfill \textit{[3]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 8}
+
+\smallskip
+(a) Set $M^d = M^s$: $Y(0.3 - 1.5i) = 300$
+\[
+    0.3Y - 1.5Yi = 300 \implies i = \frac{0.3Y - 300}{1.5Y} = 0.2 - \frac{200}{Y}
+\]
+Or equivalently, solving for $Y$: $\mathbf{Y = \dfrac{300}{0.3 - 1.5i} = \dfrac{1{,}000}{1 - 5i}}$ \quad (LM curve)
+
+\smallskip
+(b) $Y(0.3 - 1.5i) = 360 \implies \mathbf{Y = \dfrac{360}{0.3 - 1.5i} = \dfrac{1{,}200}{1 - 5i}}$
+
+The LM curve shifts \textbf{right} (or equivalently, downward). More money in the economy means lower interest rates at each level of income --- monetary expansion stimulates the economy by reducing the cost of borrowing.
+\end{answerbox}
+
+\bigskip
+
+% Q9
+\begin{questionbox}
+\textbf{Question 9: IS--LM Equilibrium} \hfill \textit{[10 marks]}
+
+\smallskip
+Using the IS curve from Question 7 and the money market from Question 8:
+\[
+    \text{IS: } Y = 1{,}075 - 2{,}000i \qquad \text{LM: } M^d = Y(0.3 - 1.5i),\quad M^s = 300
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Solve for the IS--LM equilibrium values of $Y^*$ and $i^*$. \hfill \textit{[5]}
+    \item Using $Y^*$ and $i^*$, verify that the goods market clears (i.e.\ $Y = C + I + G$ using the values from Q7's consumption and investment functions). \hfill \textit{[3]}
+    \item Government spending rises by $\Delta G = 50$. Without re-solving fully, use the IS shift to explain qualitatively what happens to $Y$ and $i$ in the new equilibrium. \hfill \textit{[2]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 9}
+
+\smallskip
+(a) From LM: $Y(0.3 - 1.5i) = 300$. Substitute IS into LM:
+\[
+    (1{,}075 - 2{,}000i)(0.3 - 1.5i) = 300
+\]
+\[
+    322.5 - 1{,}612.5i - 600i + 3{,}000i^2 = 300
+\]
+\[
+    3{,}000i^2 - 2{,}212.5i + 22.5 = 0
+\]
+Using the quadratic formula (or noting that at low values of $i$, the $3{,}000i^2$ term is small):
+
+Approximate linear solution: set $3{,}000i^2 \approx 0$:
+\[
+    2{,}212.5i \approx 22.5 \implies i^* \approx \mathbf{0.0102\ (\approx 1.0\%)}
+\]
+\[
+    Y^* = 1{,}075 - 2{,}000(0.0102) \approx 1{,}075 - 20.4 \approx \mathbf{1{,}054.6}
+\]
+
+\textit{(Full quadratic gives $i \approx 0.0102$ or $i \approx 0.727$; the economically relevant root is the low interest rate solution.)}
+
+\smallskip
+(b) $C = 100 + 0.6(1{,}054.6 - 200) = 100 + 512.8 = 612.8$
+
+$I = 200 - 800(0.0102) = 200 - 8.2 = 191.8$
+
+$C + I + G = 612.8 + 191.8 + 250 = 1{,}054.6 \approx Y^*$ \checkmark
+
+\smallskip
+(c) $\Delta G = 50$ shifts the IS curve \textbf{right} (IS$'$: $Y = 1{,}125 - 2{,}000i$). In the new equilibrium: \textbf{$Y$ rises} (fiscal expansion boosts demand) and \textbf{$i$ rises} (higher income increases money demand, pushing up interest rates). The interest rate rise partially \textbf{crowds out} private investment, so the output increase is smaller than the multiplier prediction from the goods market alone.
+\end{answerbox}
+
+\bigskip
+
+% Q10
+\begin{questionbox}
+\textbf{Question 10: Monetary Policy and the Liquidity Trap} \hfill \textit{[8 marks]}
+
+\smallskip
+Consider an economy at the zero lower bound (ZLB) where $i = 0$. The IS and LM curves are:
+\[
+    \text{IS: } Y = 900 - 1{,}500i \qquad \text{LM: } M^s = 400,\quad M^d = Y(0.4 - 2i)
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Confirm that at $i = 0$, the money market clears when $Y = 1{,}000$. \hfill \textit{[2]}
+    \item At $i = 0$, what does the IS curve predict for $Y$? Is there an output gap? \hfill \textit{[2]}
+    \item The central bank doubles money supply to $M^s = 800$ in an attempt to stimulate the economy. What happens to the IS--LM equilibrium and why is monetary policy ineffective at the ZLB? \hfill \textit{[4]}
+\end{enumerate}
+\end{questionbox}
+
+\begin{answerbox}
+\textbf{Answer 10}
+
+\smallskip
+(a) At $i = 0$: $M^d = 1{,}000(0.4 - 0) = 400 = M^s$ \checkmark. The money market clears at $Y = 1{,}000$.
+
+\smallskip
+(b) IS at $i = 0$: $Y = 900 - 1{,}500(0) = \mathbf{900}$
+
+The goods market implies $Y = 900$, but the LM curve (at $i=0$) is consistent with any $Y \leq 1{,}000$. The IS curve places output at 900, so there is an \textbf{output gap of 100} (the economy is 10\% below the level consistent with money market equilibrium at $i = 0$).
+
+\smallskip
+(c) At $i = 0$, money demand is $M^d = 0.4Y$. With $M^s = 800$: the LM now clears when $Y = 2{,}000$. However, the IS curve still gives $Y = 900$ at $i = 0$.
+
+\textbf{Monetary policy is ineffective} because the interest rate \textit{cannot fall below zero}. Additional money injected by the central bank is simply hoarded as cash (the ``liquidity trap'') --- people are indifferent between holding money and bonds when both earn zero return. Since $i$ cannot fall further, the investment stimulus mechanism is broken and the IS curve does not shift. \textbf{Fiscal policy} (shifting IS right) is the appropriate tool at the ZLB.
+\end{answerbox}
+
+\bigskip
+\hrule height 0.4pt
+\smallskip
+{\small \textit{End of practice questions. Suggested time: 90 minutes under exam conditions.}}
+
+\end{document}

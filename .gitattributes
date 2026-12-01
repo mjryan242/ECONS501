@@ -6,4 +6,6 @@
 *.pdf  binary
 *.png  binary
 *.jpg  binary
+*.JPG  binary
 *.pptx binary
+*.xlsx binary

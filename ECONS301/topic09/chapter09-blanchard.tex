@@ -1,0 +1,591 @@
+% ECONS301: Macroeconomics
+% Chapter 9: From the Short to the Medium Run: The IS-LM-PC Model
+% Faithful extraction from Blanchard Macroeconomics 8th edition PowerPoint
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{booktabs}
+\usepackage{../econs301-template}
+
+\graphicspath{{./figures/}{./}}
+
+\title{From the Short to the Medium Run: The IS-LM-PC Model}
+\subtitle{Chapter 9}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================================
+% TITLE
+% ============================================================
+\chaptertitle{Chapter 9}{From the Short to the Medium Run: The IS-LM-PC Model}
+
+% ============================================================
+% OUTLINE
+% ============================================================
+\begin{frame}{Chapter 9 Outline}
+\small
+\textbf{From the Short to the Medium Run: The IS-LM-PC Model}
+
+\bigskip
+\begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+    9.1 \quad The IS-LM-PC Model\\[0.3cm]
+    9.2 \quad From the Short to the Medium Run\\[0.3cm]
+    9.3 \quad Complications and How Things Can Go Wrong\\[0.3cm]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+    9.4 \quad Fiscal Consolidation Revisited\\[0.3cm]
+    9.5 \quad The Effects of an Increase in the Price of Oil\\[0.3cm]
+    9.6 \quad Conclusions
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% INTRODUCTION
+% ============================================================
+\begin{frame}{From the Short to the Medium Run: The IS-LM-PC Model}
+\small
+In Chapters 3 through 6, we looked at equilibrium in the goods and financial markets, and how output is determined in the short run.
+
+\medskip
+In Chapters 7 and 8, we looked at equilibrium in the labor market.
+
+\medskip
+We now put the two parts together and use this IS-LM-PC (PC for Phillips curve) model to characterize the behavior of output both in the short run and the medium run.
+
+
+\end{frame}
+
+% ============================================================
+% OUTPUT GAP DIAGRAM
+% ============================================================
+\begin{frame}{The Output Gap}
+\begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+    \small
+    \textbf{a:} Positive output gap and $u < u_n$
+
+    \bigskip
+    \textbf{b:} Negative output gap and $u > u_n$
+
+    \bigskip
+    \begin{definition}
+    \footnotesize
+    \textbf{Output gap} $= Y_t - Y_n$
+
+    \smallskip
+    Positive gap: output above potential, unemployment below natural rate.
+
+    Negative gap: output below potential, unemployment above natural rate.
+    \end{definition}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+    \centering
+ 
+\includegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]{fig_output_gap.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% 9.1 PART 1
+% ============================================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 9.1}}\\[0.2cm]
+    {\large\textcolor{secondary}{The IS-LM-PC Model}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+\begin{frame}{9.1 The IS-LM-PC Model}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\small
+In Chapter 6, output in the short run is determined by demand (IS curve):
+\begin{importanteq}
+\footnotesize\[ Y = C(Y - T) + I(Y,\, r + x) + G \]
+\end{importanteq}
+In Chapter 8, the relation between inflation and unemployment is called the Phillips curve:
+\begin{importanteq}
+\footnotesize\[ \pi_t - \pi^* = -\alpha(u_t - u_n) \]
+\end{importanteq}
+\footnotesize When output equals potential ($Y_t = Y_n$), unemployment equals the natural rate ($u_t = u_n$) and inflation equals the target ($\pi_t = \pi^*$).
+\end{frame}
+
+% ============================================================
+% 9.1 PART 2 — PRODUCTION FUNCTION
+% ============================================================
+\begin{frame}{9.1 The IS-LM-PC Model}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\small
+We assumed the production function $Y = N$.
+
+\medskip
+Since $Y = N$ and the labour force is $L$:
+\[
+    u_t  = \frac{L - N_t }{L} = 1 - \frac{N_t }{L} = 1 - \frac{Y_t }{L}
+\]
+Since $Y_n = N_n$ and the labour force is $L$:
+\[
+    u_n = \frac{L - N_n}{L} = 1 - \frac{N_n}{L} = 1 - \frac{Y_n}{L}
+\]
+
+\end{frame}
+
+\begin{frame}{9.1 The IS-LM-PC Model}
+
+\medskip
+Therefore the deviation of unemployment from its natural rate is:
+\[
+    u_t - u_n = (1 - \frac{Y_t }{L}) - (1 - \frac{Y_n}{L}) = -\frac{Y_t - Y_n}{L}
+\]
+
+\begin{keyconcept}
+\footnotesize
+This gives us a simple relation between the deviation of output from potential and the deviation of unemployment from its natural rate. The difference between output and potential output is called the \textbf{output gap}.
+\end{keyconcept}
+\end{frame}
+
+% ============================================================
+% 9.1 PART 3 — OUTPUT GAP & PC
+% ============================================================
+\begin{frame}{9.1 The IS-LM-PC Model}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\small
+\textbf{Output gap:}
+\[
+    \tilde{Y}_t = Y_t - Y_n
+\]
+
+Replacing $(u_t - u_n)$ with $-(Y_t - Y_n)/L$ in the Phillips curve:
+\begin{importanteq}
+\[ \pi_t - \pi^* = \frac{\alpha}{L}(Y_t - Y_n) \]
+\end{importanteq}
+
+Assume wage setters expect the central bank to hit its inflation target ($\pi^e_t = \pi^*$).
+
+\medskip
+When output is above potential (positive output gap), inflation increases, and vice versa.
+
+\medskip
+\begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+    \footnotesize
+    \textbf{If $Y_t > Y_n$:} $u_t < u_n$ $\Rightarrow$ $\pi_t > \pi^*$
+    \end{column}
+    \begin{column}{0.48\textwidth}
+    \footnotesize
+    \textbf{If $Y_t < Y_n$:} $u_t > u_n$ $\Rightarrow$ $\pi_t < \pi^*$
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FIGURE 9.1
+% ============================================================
+\begin{frame}{The IS-LM-PC Model: Output and Inflation}
+\begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+    \footnotesize
+    \textbf{Top panel:} IS curve --- a low policy rate leads to higher output.
+
+    \smallskip
+    \textbf{Bottom panel:} PC curve --- higher output leads to a larger change in inflation.
+
+    \smallskip
+    \textbf{Short-run equilibrium at point $A$:}\\
+    Given $r_t$, the IS curve determines $Y_t$.\\
+    Given $Y_t - Y_n$, the PC determines $\pi_t - \pi^*$.
+    \end{column}
+    \begin{column}{0.57\textwidth}
+    \centering
+   \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Fig9.1.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 9.2
+% ============================================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 9.2}}\\[0.2cm]
+    {\large\textcolor{secondary}{From the Short to the Medium Run}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+% ============================================================
+% FIGURE 9.2
+% ============================================================
+\begin{frame}{Medium-Run Output and Inflation}
+\begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+    \footnotesize
+    Over the medium run, the economy converges to the natural level of output and stable inflation.
+
+    \smallskip
+    At the medium-run equilibrium (point $A'$), $r_n$ is called the \textbf{natural, neutral, or Wicksellian rate of interest}: the rate of interest that achieves potential output/ inflation at the target. Potential output is the level of output consistent with inflation at its target.
+
+    \smallskip
+    If the central bank wants to achieve a constant level of inflation, then the initial boom must be followed by a slowdown in economic activity. 
+    \end{column}
+    \begin{column}{0.55\textwidth}
+    \centering
+  \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Fig9.2.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% NEUTRALITY OF MONEY
+% ============================================================
+\begin{frame}{9.2 Neutrality of Money}
+\small
+\begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    In the medium run, the real variables, such as output, unemployment, or the real rate of interest, are \textbf{independent of monetary policy}.
+\[
+    u_n =   1 - \frac{Y_n}{L}
+\]
+\[
+   Y_n = L(1 - u_n)
+\]
+\[ u_n = (m+z)/\alpha \]
+ 
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{keyconcept}
+    \footnotesize
+    \textbf{Neutrality of money:} Monetary policy does not affect real variables in the medium run.
+
+    \smallskip
+    $Y \to Y_n$, \; $u \to u_n$, \; $r \to r_n$
+
+    \smallskip
+  
+    \end{keyconcept}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 9.3
+% ============================================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 9.3}}\\[0.2cm]
+    {\large\textcolor{secondary}{Complications and How Things Can Go Wrong}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+% ============================================================
+% TWO COMPLICATIONS
+% ============================================================
+\begin{frame}{ Complication 1: Adjustment is not smooth}
+\small
+The adjustment to the medium-run equilibrium in Section 9.2 seemed smooth and easy.
+
+\medskip
+While this process looks easy to do in Figure 9.2, reality is more complicated for two reasons:
+
+\medskip
+\begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+    \begin{keyconcept}
+    \footnotesize
+    \textbf{Complication 1}
+
+    It is difficult for the central bank to know where potential output is exactly and thus how far output is from potential.
+    \end{keyconcept}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+    \begin{keyconcept}
+    \footnotesize
+    \textbf{Complication 2}
+
+    It takes time for the economy to respond. Adjustments do not take place instantaneously. Firms take time to adjust investment; consumers take time to adjust to income changes.
+    \end{keyconcept}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FIGURE 9.3 — DEFLATION SPIRAL
+% ============================================================
+\begin{frame}{Complication 2: The Deflation Spiral}
+\begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+    \footnotesize
+    If the zero lower bound prevents monetary policy from increasing output back to potential, the result may be a \textbf{deflation spiral}.
+
+    \smallskip
+   A \textbf{deflation trap} occurs when deflation pushes real rates higher, lowers output, and leads to further deflation.
+
+\smallskip
+Since $r = i - \pi$: as deflation grows, $r$ rises even with $i = 0$. Higher $r$ $\Rightarrow$ lower $Y$ $\Rightarrow$ more deflation. The economy spirals away from equilibrium.
+    \end{column}
+    \begin{column}{0.57\textwidth}
+    \centering
+ \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Fig9.3.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% JAPAN
+% ============================================================
+\begin{frame}{Japan: A Long-Term Demand-Deficient Feedback Loop}
+\begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+    \small
+    Japan's experience illustrates the deflation trap in practice.
+
+    \medskip
+    \begin{itemize}
+        \item Near-zero or negative inflation for over 20 years
+        \item Bank of Japan cut rates to zero in 1999
+        \item Despite zero nominal rates, real rates remained positive due to deflation expectations
+        \item Decades of weak growth --- the ``Lost Decades''
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+    \begin{realworld}
+    \footnotesize
+    \textbf{Abenomics (2013):} Japan explicitly targeted 2\% inflation under Prime Minister Abe, combining monetary expansion, fiscal stimulus, and structural reforms.
+
+    \medskip
+    The goal: break the deflationary expectations that kept real rates high and suppressed demand.
+    \end{realworld}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Japan: Annual CPI Inflation}
+\centering
+\includegraphics[width=0.88\linewidth, height=0.72\textheight, keepaspectratio]{fig_japan_inflation.pdf}
+\end{frame}
+% ============================================================
+% GREAT DEPRESSION FOCUS
+% ============================================================
+\begin{frame}{FOCUS: Deflation in the Great Depression}
+\small
+The economy seemed to be in a deflation trap between 1929 and 1933. Monetary policy decreased the nominal interest rate from 5.3\% to 2.6\% in 1933, but with negative inflation rates, the real rate reached 12.3\% in 1931 and 7.8\% in 1933.
+
+\vspace{0.15cm}
+\renewcommand{\arraystretch}{1.2}
+\scriptsize
+\begin{tabular}{lcccc}
+    \toprule
+    \textbf{Year} & \textbf{Unemp. Rate (\%)} & \textbf{Nominal $i$ (\%)} & \textbf{Inflation $\pi$ (\%)} & \textbf{Real $r$ (\%)} \\
+    \midrule
+    1929 & 3.2  & 5.3 & $\phantom{-}$0.0  & 5.3 \\
+    1930 & 8.7  & 4.4 & $-$2.5  & 6.9 \\
+    1931 & 15.9 & 3.1 & $-$9.2  & \textbf{12.3} \\
+    1932 & 23.6 & 4.0 & $-$10.8 & \textbf{14.8} \\
+    1933 & 24.9 & 2.6 & $-$5.2  & 7.8 \\
+    \bottomrule
+\end{tabular}
+
+\vspace{0.1cm}
+\footnotesize
+Starting in 1934, deflation gave way to inflation, leading to a large decrease in the real interest rate, and the economy began to recover. Some point to a large increase in the money supply; others to the New Deal's minimum wage, which limited further wage decreases.
+\end{frame}
+
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 9.4}}\\[0.2cm]
+    {\large\textcolor{secondary}{Applying the model}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+
+% ============================================================
+% SECTION 9.4
+% ============================================================
+
+
+% ============================================================
+% FIGURE 9.4
+% ============================================================
+\begin{frame}{Fiscal Consolidation in the Short and the Medium Run}
+\begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+    \footnotesize
+    \begin{itemize}
+        \item \textbf{Short run:} Fiscal consolidation (lower $G$) shifts IS left $\Rightarrow$ lower $Y$, lower $\pi$
+        \item \textbf{Medium run:} Central bank cuts $r$ to restore $Y \to Y_n$; inflation returns to target
+        \item New equilibrium at $A'$: same $Y_n$, same $\pi^*$, but lower real rate $r'_n < r^*_n$
+        \item \textbf{Crowding-in:} Lower $r$ raises private investment, offsetting the fall in $G$
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+    \centering
+ \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Fig9.4.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 9.5
+% ============================================================
+ 
+
+% ============================================================
+% OIL PRICE HISTORY
+% ============================================================
+\begin{frame}{The Price of Oil}
+\footnotesize
+\begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+    \begin{itemize}
+        \item \textbf{1970s:} OPEC acted as a monopoly and increased oil prices
+        \item \textbf{2000s:} Fast growth of emerging economies raised world oil demand
+        \item \textbf{2008:} Large recession led to a sudden drop in oil demand and prices
+        \item \textbf{2014+:} US shale oil production and partial OPEC breakdown caused a sharp price fall
+\item \textbf{2026:} Large increase owing to US and Iran conflict
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{keyconcept}
+    \footnotesize
+    Twice in 50 years: a fivefold increase in the real oil price --- 1970s and 2000s.
+    \end{keyconcept}
+\includegraphics[width=\linewidth, height=0.38\textheight, keepaspectratio]{fig9_5_oil_price.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FIGURE 9.6 — NATURAL RATE
+% ============================================================
+\begin{frame}{Oil Prices and the Natural Rate of Unemployment}
+\begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+    \footnotesize
+    An increase in the markup $m$ shifts PS down to PS$'$.
+    The real wage falls; natural unemployment rises.
+
+    \smallskip
+    \textbf{Intuition:} Firms pay more for oil, so the real wage they can afford falls. Workers only accept this at higher unemployment.
+
+    \smallskip
+    \textit{Note: $m$ captures non-labour costs + true markup. An oil price increase raises $m$, reducing the PS wage.}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+    \centering
+  \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Fig9.6.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FIGURE 9.7 — STAGFLATION
+% ============================================================
+\begin{frame}{Short- and Medium-Run Effects of an Oil Price Increase}
+\begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+    \footnotesize
+    In the short run, an oil price rise leads to higher inflation. If permanent, it leads to lower output in the medium run.
+
+    \smallskip
+    \textbf{Stagflation} (lower $Y$, higher $\pi$) occurs along the adjustment path.
+
+    \smallskip
+    The central bank must tighten to reduce inflation. If the shock is temporary, it may tolerate above-target inflation temporarily, expecting $\pi$ to return on its own.
+    \end{column}
+    \begin{column}{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Fig9.7.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% DISCUSSION QUESTIONS
+% ============================================================
+\begin{frame}{Discussion Questions}
+\begin{discussion}
+\small
+\textbf{Question 1:} Is it plausible to assume that the IS curve does not shift when oil prices increase?
+
+\bigskip
+\textbf{Question 2:} If you are a monetary policy maker, what is the difficulty in responding to an observed oil price increase in real time?
+\end{discussion}
+\end{frame}
+
+% ============================================================
+% SECTION 9.6
+% ============================================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 9.6}}\\[0.2cm]
+    {\large\textcolor{secondary}{Conclusions}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+% ============================================================
+% 9.6 FINAL COMMENTS
+% ============================================================
+\begin{frame}{9.6 Final Comments}
+\footnotesize
+\begin{itemize}
+    \item Disagreements about the effects of various policies depend on how fast you think the economy adjusts to shocks. Consider the 2021--24 debate about whether central banks have done enough to bring down inflation.
+    \item This model shows positive and negative output gaps feeding through to inflation. In reality this does not happen instantaneously.
+    \item A lot of time is spent by central bankers estimating the output gap to get a sense of inflationary pressures in the economy.
+    \item But this is complicated by revisions to GDP.
+\end{itemize}
+\smallskip
+ 
+\end{frame}
+
+% ============================================================
+% OUTPUT GAP IN PRACTICE
+% ============================================================
+\begin{frame}{The Output Gap in Practice}
+\begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+    \footnotesize
+    The output gap is central to the IS-LM-PC model --- but extremely difficult to measure in real time.
+    \begin{itemize}
+        \item GDP data are revised significantly after initial release
+        \item Potential output $Y_n$ is unobservable
+        \item Central bankers must act on estimates, not final data
+    \end{itemize}
+   
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \includegraphics[width=\linewidth, height=0.68\textheight, keepaspectratio]{figGordon.jpg}
+    \par\vspace{1pt}{\tiny Source: localknowledge.substack.com}
+    \end{column}
+\end{columns}
+\end{frame}
+
+ 
+
+\end{document}

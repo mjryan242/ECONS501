@@ -1,0 +1,642 @@
+% ==============================================================================
+% Lecture12_TechProgress.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 12
+% Technological Progress and Growth
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Figures in this folder:
+%   Fig12_1.jpg  -- Output per effective worker vs capital per effective worker
+%   Fig12_2.jpg  -- Dynamics of capital per effective worker (steady state)
+%   Fig12_3.jpg  -- Effect of increase in saving rate on K/AN, Y/AN
+%   Fig12_4.jpg  -- Effect of increase in saving rate on output path (log)
+%   Fig12_5.jpg  -- Protection from expropriation and GDP per person
+%   Fig12_6.jpg  -- North and South Korea GDP per person, 1950-1998
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture12_TechProgress.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newcommand{\fig}[2]{%
+  \begin{center}
+    \includegraphics[width=0.92\textwidth, height=0.62\textheight,
+                     keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\textcolor{mutedtext}{#2}}
+  \end{center}}
+
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Technological Progress and Growth}
+\subtitle{Chapter 12}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 12}{Technological Progress and Growth}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{12.1 Technological Progress and Growth}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] The production function with technology
+        \item[\textcolor{secondary}{\textbullet}] Output and capital per effective worker
+        \item[\textcolor{secondary}{\textbullet}] The balanced growth path
+        \item[\textcolor{secondary}{\textbullet}] Effects of saving on growth
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{12.2 Determinants of Technological Progress}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] R\&D, patents, and appropriability
+        \item[\textcolor{secondary}{\textbullet}] Innovation vs.\ imitation
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{12.3 Institutions and Growth}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Property rights and convergence
+        \item[\textcolor{secondary}{\textbullet}] North vs.\ South Korea
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{\textcolor{primary}{Appendix: Measuring TFP}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] The Solow residual
+        \item[\textcolor{secondary}{\textbullet}] Application to China
+      \end{itemize}
+      \vspace{0.5em}
+      \begin{block}{Key message}
+        \textbf{Sustained growth requires sustained technological progress.}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\section{Technological Progress and the Rate of Growth}
+% ==============================================================================
+
+\sectionframe{12.1 Technological Progress and the Rate of Growth}{Effective Labour, Steady State, and the Balanced Growth Path}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{What Is Technological Progress?}
+
+  Technological progress can lead to:
+  \begin{itemize}
+    \item \textbf{Larger quantities of output} for given quantities of
+          capital and labour --- e.g.\ agricultural mechanisation
+    \item \textbf{Better products} --- e.g.\ smartphones
+    \item \textbf{New products} --- e.g.\ large language models (LLMs)
+    \item \textbf{A larger variety of products} --- e.g.\ specialist foods
+  \end{itemize}
+
+  \vspace{0.4em}
+  The state of technology $A$ tells us how much output can be produced
+  from given amounts of capital and labour.  The production function is:
+  \[
+    Y_t = F(K_t,\; A_t N_t)
+    \tag{12.1}
+  \]
+
+  \begin{block}{}
+    We can think of $A_t N_t$ as the amount of
+    \textbf{effective labour} in the economy.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Output and Capital per Effective Worker}
+
+  With constant returns to scale, setting $x = 1/(A_t N_t)$:
+  \[
+    \frac{Y_t}{A_t N_t} = F\!\left(\frac{K_t}{A_t N_t},\;1\right)
+      \;\equiv\; f\!\left(\frac{K_t}{A_t N_t}\right)
+    \tag{12.2}
+  \]
+
+  \begin{itemize}
+    \item Output per effective worker depends only on
+          \textbf{capital per effective worker}.
+    \item Technological progress increases the \textbf{efficiency} of labour:
+          more output from the same number of workers.
+    \item Equivalently, technology \textbf{reduces the number of workers}
+          needed to produce a given output.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{block}{}
+    In steady state, output per effective worker and capital per effective
+    worker are \textbf{constant}.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 12.1: Output per Effective Worker}
+
+  \fig{Fig12_1.jpg}{%
+    Figure 12.1: Because of decreasing returns to capital, increases in
+    capital per effective worker $K/(AN)$ lead to smaller and smaller
+    increases in output per effective worker $Y/(AN)$.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 12-1.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Required Investment and the Steady State}
+
+  The investment per effective worker needed to maintain a constant
+  $K/(AN)$ must offset three forces:
+  \begin{enumerate}
+    \item \textbf{Depreciation} at rate $\delta$
+    \item \textbf{Technological progress} at rate $g_A$ (grows the
+          denominator $A$)
+    \item \textbf{Population growth} at rate $g_N$ (grows $N$)
+  \end{enumerate}
+
+  \vspace{0.3em}
+  Required investment per effective worker:
+  \[
+   \frac{I_t}{A_t N_t} = (\delta + g_A + g_N)\,\frac{K_t}{A_t N_t}
+    \tag{12.3}
+  \]
+
+  Steady-state condition:
+  \[
+   \frac{I}{AN}  =  s\,f\!\left(\frac{K^*}{AN}\right)
+      = (\delta + g_A + g_N)\,\frac{K^*}{AN}
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 12.2: Dynamics of Capital per Effective Worker}
+
+  \fig{Fig12_2.jpg}{%
+    Figure 12.2: Capital per effective worker and output per effective
+    worker converge to constant values $(K/AN)^*$ and $(Y/AN)^*$ in the
+    long run.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 12-2.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{The Steady State and the Balanced Growth Path}
+
+  In steady state, capital per effective worker and output per effective
+  worker are constant.  This implies:
+  \[
+    g_Y = g_K = g_A + g_N
+  \]
+
+  Since output per worker $= Y/N$, its growth rate is:
+  \[
+    g_{Y/N} = g_Y - g_N = g_A
+  \]
+
+  \begin{block}{Key result}
+    In steady state, \textbf{output per worker grows at the rate of
+    technological progress} $g_A$.  The saving rate does not affect
+    the long-run growth rate.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{Table 12.1: Characteristics of Balanced Growth}
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{clc}
+    \toprule
+    & \textbf{Variable} & \textbf{Growth rate} \\
+    \midrule
+    1 & Capital per effective worker $K/(AN)$  & $0$          \\
+    2 & Output per effective worker $Y/(AN)$   & $0$          \\
+    3 & Capital per worker $K/N$               & $g_A$        \\
+    4 & Output per worker $Y/N$                & $g_A$        \\
+    5 & Labour $N$                             & $g_N$        \\
+    6 & Capital $K$                            & $g_A + g_N$  \\
+    7 & Output $Y$                             & $g_A + g_N$  \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{0.3em}
+  {\footnotesize Output, capital, and effective labour all grow at the
+  same rate $g_A + g_N$ in steady state --- hence \textbf{balanced growth}.
+  \textit{Source: Blanchard, Macroeconomics, 8th ed., Table 12-1.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 12.3: Effect of a Higher Saving Rate on $K/(AN)$ and $Y/(AN)$}
+
+  \fig{Fig12_3.jpg}{%
+    Figure 12.3: An increase in the saving rate from $s_0$ to $s_1$ raises
+    the steady-state levels of capital per effective worker $(K/AN)^*$
+    and output per effective worker $(Y/AN)^*$.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 12-3.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 12.4: Effect of a Higher Saving Rate on the Output Path}
+
+  \fig{Fig12_4.jpg}{%
+    Figure 12.4: Following an increase in the saving rate at time $t$,
+    output grows faster and eventually settles on a new, higher balanced
+    growth path $BB$, parallel to the original path $AA$.
+    The long-run growth rate is unchanged.
+    \textit{Source: Blanchard, Macroeconomics, 8th ed., Figure 12-4.}}
+
+\end{frame}
+
+% ==============================================================================
+\section{The Determinants of Technological Progress}
+% ==============================================================================
+
+\sectionframe{12.2 The Determinants of Technological Progress}{R\&D, Patents, and Innovation versus Imitation}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{What Drives Technological Progress?}
+
+  Most technological progress is the outcome of firms'
+  \textbf{research and development (R\&D)} activities.
+
+  \vspace{0.4em}
+  R\&D spending depends on two key factors:
+  \begin{enumerate}
+    \item \textbf{Fertility of research:} how spending on R\&D translates
+          into new ideas and new products.
+    \vspace{0.3em}
+    \item \textbf{Appropriability of research results:} the extent to
+          which firms can benefit from their own R\&D.
+          \begin{itemize}
+            \item \textbf{Patents} give the inventor the exclusive right
+                  to produce or use the new product for some period.
+            \item Without patent protection, competitors can copy
+                  innovations freely, reducing the incentive to invest
+                  in R\&D.
+          \end{itemize}
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Focus: Management Practices as Technological Progress}
+
+  \begin{itemize}
+    \item Some researchers believe that \textbf{management practices}
+          may be as important as technological innovations for firm
+          performance.
+    \vspace{0.3em}
+    \item A study of more than \textbf{4,000 medium-sized manufacturing
+          firms} in Europe, the US, and Asia found that firms using the
+          same technology but applying \textbf{good management practices}
+          perform significantly better than those that do not.
+    \vspace{0.3em}
+    \item Better management acts like a shift in the production function
+          --- more output from the same inputs.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{exampleblock}{Reference}
+    Bloom, N., et al.\ (2013). ``Does management matter? Evidence from
+    India.'' \textit{Quarterly Journal of Economics}, 128(1), 1--51.
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{Explaining convergence: Innovation versus Imitation}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Advanced economies (frontier)}
+        \begin{itemize}
+          \item Must \textbf{innovate} to grow
+          \item Requires substantial R\&D spending
+          \item Strong patent protection incentivises R\&D investment
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Developing economies (behind frontier)}
+        \begin{itemize}
+          \item Can grow largely by \textbf{imitating} existing technologies
+          \item Import and adapt rather than develop from scratch
+          \item Less need for strong patent protection
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item This explains why \textbf{less technologically advanced
+          countries often have weaker patent protection} --- they benefit
+          more from imitation than from protection of their own
+          innovations.
+    \item As countries approach the frontier, the optimal policy shifts
+          toward stronger intellectual property rights.
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{Institutions, Technological Progress, and Growth}
+% ==============================================================================
+
+\sectionframe{12.3 Institutions, Technological Progress, and Growth}{Property Rights, Incentives, and Convergence}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Why Don't All Countries Converge?}
+
+  If poorer countries can adopt advanced economies' technologies, why
+  don't they all catch up?
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item A key barrier is the absence of \textbf{secure property rights}.
+    \item Without property rights, firms and individuals have little
+          incentive to invest in physical or human capital.
+    \item The risk of expropriation by governments, elites, or criminal
+          actors suppresses investment and growth.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{block}{}
+    There is a \textbf{strong positive relationship} between the degree
+    of protection from expropriation and GDP per person across countries.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Figure 12.5: Protection from Expropriation and GDP per Person}
+
+  \fig{Fig12_5.jpg}{%
+    Figure 12.5: PPP GDP per person (log scale) versus an index of
+    protection from expropriation risk for 90 countries, 1985--1995.
+    Low protection is associated with low GDP per person (DRC, Haiti);
+    high protection with high GDP (US, Norway, Netherlands).
+    \textit{Source: Acemoglu, ``Understanding Institutions,'' LSE Robbins Lectures, 2004.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=13]{Institutions}
+
+  \begin{block}{Douglass North (1990)}
+    ``Institutions are the rules of the game in a society.''
+  \end{block}
+
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Institutions are humanly devised constraints that shape how
+          people interact.
+    \vspace{0.2em}
+    \item \textbf{Formal institutions:} laws, property rights, constitutions
+    \vspace{0.2em}
+    \item \textbf{Informal institutions:} norms, traditions, customs,
+          social expectations
+    \vspace{0.2em}
+    \item Institutions reduce uncertainty by providing \textbf{structure
+          and stability} to economic and social life.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \begin{alertblock}{Why they matter}
+    Strong institutions support long-term economic development by enabling
+    \textbf{trust}, reducing \textbf{transaction costs}, and encouraging
+    \textbf{investment}.
+  \end{alertblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Institutions--Growth Nexus}
+
+  \vspace{0.5em}
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style = {draw=primary, fill=lightgray, thick, rounded corners=4pt,
+                    minimum width=2.6cm, minimum height=0.9cm,
+                    align=center, font=\small\bfseries\color{darktext}},
+      arr/.style = {-{Stealth[length=7pt]}, thick, color=secondary},
+      lbl/.style = {font=\footnotesize\color=mutedtext, align=center}
+    ]
+    \node[box] (inst) {Institutions};
+    \node[box, right=1.2cm of inst] (inc) {Incentives};
+    \node[box, right=1.2cm of inc]  (cap) {Human \&\\Physical Capital};
+    \node[box, right=1.2cm of cap]  (gdp) {GDP};
+
+    \draw[arr] (inst) -- (inc);
+    \draw[arr] (inc)  -- (cap);
+    \draw[arr] (cap)  -- (gdp);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.6em}
+  \begin{itemize}
+    \item Good institutions create the right \textbf{incentives} for
+          individuals and firms to invest.
+    \item Investment in human and physical capital drives the
+          \textbf{capital accumulation} and \textbf{technological adoption}
+          needed for sustained growth.
+    \item Poor institutions trap countries in low-investment, low-growth
+          equilibria.
+  \end{itemize}
+
+  \vspace{0.2em}
+  {\footnotesize\textcolor{mutedtext}{Acemoglu, D. (2009).
+  \textit{Introduction to Modern Economic Growth.} Princeton University Press.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Focus: North Korea and South Korea}
+
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item After the Korean War, the two Koreas started with
+              essentially the \textbf{same people, culture, and income}
+              ($\approx$\$700 per person in 1950).
+        \vspace{0.3em}
+        \item \textbf{South Korea}: private ownership, legal protection
+              of producers, market economy.
+        \vspace{0.3em}
+        \item \textbf{North Korea}: central planning, no private
+              property rights.
+        \vspace{0.3em}
+        \item By 1998, GDP per person was
+              \textbf{10 times higher} in South Korea
+              (\$12,100 vs.\ \$1,100).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \fig{Fig12_6.jpg}{}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\section*{Appendix: Measuring Technological Progress}
+% ==============================================================================
+
+\sectionframe{Appendix}{How to Measure Technological Progress: The Solow Residual}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=22]{Measuring Technological Progress (1)}
+
+  Robert Solow (1957) showed how to measure technological progress
+  under the assumption that each factor is paid its \textbf{marginal product}.
+
+  \vspace{0.3em}
+  If a worker is paid \$30,000, they contribute \$30,000 to output.
+  A 10\% increase in hours raises output by $0.1 \times \$30{,}000 = \$3{,}000$.
+
+  \vspace{0.3em}
+  More generally, with labour share $\alpha$ and capital share $(1-\alpha)$:
+  \[
+    g_Y \;\approx\; \alpha\, g_N \;+\; (1-\alpha)\, g_K \;+\; g_A
+  \]
+
+  Rearranging:
+  \[
+    \underbrace{g_A}_{\text{TFP growth}}
+      = g_Y - \bigl[\alpha\, g_N + (1-\alpha)\, g_K\bigr]
+  \]
+
+  \begin{block}{The Solow residual}
+    TFP growth (the \textbf{Solow residual}) is the growth in output
+    \emph{not} explained by growth in labour or capital.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{Measuring Technological Progress (2): Application to China}
+
+  \textbf{China, 1978--2017:}
+  \begin{itemize}
+    \item Output growth $g_Y = 7.2\%$
+    \item Employment growth $g_N = 1.7\%$,\quad capital growth $g_K = 9.2\%$
+    \item Labour share $\alpha = 0.6$
+  \end{itemize}
+
+  \vspace{0.3em}
+  Solow residual:
+  \[
+    \text{Residual}
+      = 7.2 - (0.6 \times 1.7 + 0.4 \times 9.2)
+      = 7.2 - 1.0 - 3.7
+      = \mathbf{2.5\%}
+  \]
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item China's rapid output growth was driven by \textbf{high capital
+          accumulation} as well as significant TFP growth.
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

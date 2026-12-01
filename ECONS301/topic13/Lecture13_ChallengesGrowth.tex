@@ -1,0 +1,740 @@
+% ==============================================================================
+% Lecture13_ChallengesGrowth.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 13
+% The Challenges of Growth
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Figures in this folder:
+%   Fig13_1.jpg      -- Productivity growth vs unemployment by decade
+%   Fig13_2.jpg      -- Relative wages by education level since 1973
+%   Fig13_3.jpg      -- Top 1% and bottom 50% income shares, US, since 1913
+%   Fig13_4.jpg      -- Gini coefficients: market vs disposable income, France & US
+%   Fig13_5.jpg      -- Redistribution across OECD countries
+%   Fig_Ginicoeff.jpg -- Lorenz curve / Gini coefficient diagram
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture13_ChallengesGrowth.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{\end{block}}
+
+% Figure command
+\newcommand{\fig}[2]{%
+  \begin{center}
+    \includegraphics[width=0.92\textwidth, height=0.62\textheight,
+                     keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\textcolor{mutedtext}{#2}}
+  \end{center}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{The Challenges of Growth}
+\subtitle{Chapter 13}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 13}{The Challenges of Growth}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{The Future of Technological Progress}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Measurement and the productivity puzzle
+        \item[\textcolor{secondary}{\textbullet}] General purpose technologies
+        \item[\textcolor{secondary}{\textbullet}] Gordon vs.\ Brynjolfsson
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{\textcolor{primary}{Robots and Unemployment}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Historical evidence
+        \item[\textcolor{secondary}{\textbullet}] The future of work
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Growth, Churn, and Inequality}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Creative destruction
+        \item[\textcolor{secondary}{\textbullet}] Wage inequality and the Gini coefficient
+        \item[\textcolor{secondary}{\textbullet}] Redistribution across OECD
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{\textcolor{primary}{AI and the Labour Market}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}] Autor (2024), Acemoglu (2024)
+        \item[\textcolor{secondary}{\textbullet}] Recent empirical evidence
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Challenges of Growth}
+
+  \begin{itemize}
+    \item Chapter 12 concludes that in the long run,
+          \textbf{technological progress} is the key to increases in the
+          standard of living.
+    \vspace{0.4em}
+    \item Yet technological progress is often blamed for:
+          \begin{itemize}
+            \item Higher \textbf{unemployment}
+            \item Higher \textbf{income inequality}
+            \item Greater \textbf{environmental damage}
+          \end{itemize}
+    \vspace{0.4em}
+    \item We take up those issues in this chapter.
+  \end{itemize}
+
+
+\end{frame}
+
+% ==============================================================================
+\section{The Future of Technological Progress}
+% ==============================================================================
+
+\sectionframe{The Future of Technological Progress}{Slowdown, Mismeasurement, and General Purpose Technologies}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Productivity Puzzle}
+
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item Some economists believe the era of major inventions is
+              largely \textbf{over}.
+        \vspace{0.3em}
+        \item Others believe we are on the verge of another
+              \textbf{technological revolution}.
+        \vspace{0.3em}
+        \item We see rapid change --- AI, robots, smart phones --- yet
+              US measured productivity growth has \textbf{slowed down}
+              since the mid-2000s, to less than half the rate of earlier
+              decades.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\linewidth, height=0.68\textheight,
+                       keepaspectratio]{Fig13_TFP_growth.jpg}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Measurement Problem}
+
+  \begin{itemize}
+    \item Why is productivity growth so \textbf{low} (relative to history)
+          when technological progress feels so \textbf{rapid}?
+    \vspace{0.3em}
+    \item One possible reason: \textbf{measurement error}.
+          Measuring technological progress is difficult.
+          \begin{itemize}
+            \item How much better is a 2024 computer relative to a 2010
+                  computer?
+          \end{itemize}
+    \vspace{0.3em}
+    \item If we understate the rate of productivity growth, the true rate
+          could be higher.
+    \vspace{0.3em}
+    \item But for this argument to hold, mismeasurement has had to have
+          \textbf{got worse} over time.
+    \vspace{0.3em}
+    \item Research suggests mismeasurement exists but can explain
+          \textbf{only a small part} of the decrease in measured
+          productivity growth.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{General Purpose Technologies}
+
+  \begin{itemize}
+    \item If productivity growth has declined, it might be explained by
+          the \textbf{magnitude of innovation}.
+    \vspace{0.4em}
+    \item Some argue that current major innovations are
+          \textbf{less important} than those of the past.
+    \vspace{0.4em}
+    \item \textbf{General purpose technologies} are innovations with
+          applications across many fields and many products ---
+          think of \textbf{electricity}, which is used everywhere.
+    \vspace{0.4em}
+    \item These innovations have an impact that lasts \textbf{decades}
+          after their introduction, transforming methods of production
+          and life in dramatic ways.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Gordon vs.\ Brynjolfsson: Two Views on the Future}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Robert Gordon (pessimist)}
+        \small
+        The  major innovations prior to the 1970s were wide ranging/ general purpose e,g,
+        \textbf{electricity} and  \textbf{internal combustion engine}.
+        Current innovations do not have the same wide-ranging applications
+        and will not have the same impact.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Eric Brynjolfsson (optimist)}
+        \small
+        \textbf{Digitisation}, together with the increasing power of
+        computers, will transform our lives as much as or more than
+        electricity did earlier.  The transformation hasn't happened yet.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+ 
+
+\end{frame}
+
+% ==============================================================================
+\section{Robots and Unemployment}
+% ==============================================================================
+
+\sectionframe{Robots and Unemployment}{Historical Evidence and the Future of Work}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Robots and Unemployment: Historical Perspective}
+
+  \begin{itemize}
+    \item Since the Industrial Revolution, workers have worried about
+          being \textbf{replaced by technology}.
+    \vspace{0.4em}
+    \item The theme of \textbf{technological unemployment} typically
+          resurfaces whenever unemployment is high.
+    \vspace{0.4em}
+    \item In its crudest form, the argument that technological progress
+          \textbf{must necessarily} lead to higher unemployment is
+          \textbf{obviously false}.
+    \vspace{0.4em}
+    \item The large improvements in living standards in advanced countries
+          have come with \textbf{large increases in employment} and
+          \textbf{no increase in the unemployment rate}.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Robots and Unemployment: The Evidence}
+
+  \begin{itemize}
+    \item In the United States, real output per person has increased by
+          a factor of \textbf{10 since 1890}.
+    \vspace{0.4em}
+    \item Far from declining, employment has increased by a factor of
+          \textbf{6.5} --- reflecting population growth and rising
+          participation.
+    \vspace{0.4em}
+    \item These increases in the standard of living have coincided with
+          \textbf{increasing productivity}.
+    \vspace{0.4em}
+    \item In general, \textbf{high productivity growth} has been associated
+          with \textbf{low unemployment} --- not high unemployment.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=25]{Productivity Growth and Unemployment by Decade}
+
+  \fig{Fig13_1.jpg}{%
+    Figure 13.1: Average annual labour productivity growth vs.\ average
+    unemployment rate by decade, 1890--2018.
+    Ignoring the 1930s (Great Depression), periods of high productivity
+    growth are associated with \textbf{lower} unemployment.
+    \textit{Source: Historical Statistics of the United States; Bureau of
+    Labor Statistics.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Robots and Unemployment: The Future}
+
+  \begin{itemize}
+    \item However, this \textbf{past relationship may not hold} in the
+          future.  By their very nature, robots can replace the
+          \textbf{least skilled workers}.
+    \vspace{0.3em}
+    \item Acemoglu and Restrepo conclude that over the next two decades,
+          \textbf{47\% of US workers} are at risk of being replaced by
+          robots.
+    \vspace{0.3em}
+    \item It is possible that robots may \textbf{create other jobs} to
+          replace the ones eliminated: if a robot replaces a worker on the
+          production line, costs fall, more goods are sold, and demand
+          rises for other roles.
+    \vspace{0.3em}
+    \item To date, robots have \textbf{not} led to higher unemployment ---
+          but the distributional effects across skill groups have been
+          unequal.
+  \end{itemize}
+
+\end{frame}
+
+% ==============================================================================
+\section{Growth, Churn, and Inequality}
+% ==============================================================================
+
+\sectionframe{Growth, Churn, and Inequality}{Creative Destruction, Wage Gaps, and Redistribution}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Creative Destruction}
+
+  \begin{itemize}
+    \item Economist Joseph Schumpeter emphasised that  technological progress (and therefore economic growth) is
+          fundamentally a process of \textbf{creative destruction} (churn):
+          \begin{itemize}
+            \item New goods are developed, making old ones \textbf{obsolete}.
+            \item New techniques require \textbf{new skills}; old skills
+                  become less valuable.
+            \item Old jobs are eliminated; new jobs are created.
+          \end{itemize}
+    \vspace{0.3em}
+    \item Example: the introduction of the car made blacksmiths redundant,
+          but created new roles in bus and taxi driving.
+    \vspace{0.3em}
+    \item Even for workers with the right skills, the \textbf{firm} where
+          they work may be replaced by a more efficient competitor.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Relative Wages by Education Level}
+
+  \fig{Fig13_2.jpg}{%
+    Figure 13.2: Since the early 1980s, the relative wages of workers with
+    a \textbf{low} education level have fallen; the relative wages of workers
+    with a \textbf{high} education level have risen.
+    \textit{Source: Economic Policy Institute Data Zone.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Why Wages Diverge}
+
+  The primary cause of rising wage inequality is a \textbf{shift in demand
+  for skill sets}.  Two possible reasons:
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \textbf{International trade.}  Firms employing higher proportions
+          of low-skill workers are increasingly driven out of markets by
+          imports from similar firms in low-wage countries.
+    \vspace{0.3em}
+    \item \textbf{Skill-biased technological progress.}  New machines and
+          methods of production require more and more high-skill,
+          high-education workers.
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \begin{block}{}
+    This trend in relative demand for skilled labour is not new, but it
+    appears to have \textbf{strengthened} since the 1980s.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Top Income Shares}
+
+  \begin{itemize}
+    \item Another dimension of inequality: the proportion of total income
+          that accrues to the \textbf{richest households}.
+    \vspace{0.4em}
+    \item At very high income levels, \textbf{wages are not a good measure}
+          of income.
+    \vspace{0.4em}
+    \item The \textbf{top 1\%} derive a large portion of income from
+          \textbf{capital income} and \textbf{capital gains}, including
+          company shares.
+    \vspace{0.4em}
+    \item Figure 13.3 shows how the income shares of the top 1\% and the
+          bottom 50\% have evolved in the United States since 1913.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Top 1\% and Bottom 50\% Income Shares, US}
+
+  \fig{Fig13_3.jpg}{%
+    Figure 13.3: The share of the top 1\% fell from the 1930s to the late
+    1970s, then rose sharply from $\approx 9\%$ to $\approx 22\%$.
+    The bottom 50\% share fell from $\approx 21\%$ to less than 13\%.
+    \textit{Source: World Inequality Database.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Reasons for Optimism}
+
+  Is it possible for countries to sustain growth \textbf{without}
+  ever-increasing inequality?
+
+  \vspace{0.4em}
+  Two reasons for optimism:
+
+  \begin{enumerate}
+    \item \textbf{Not all advanced economies are like the United States.}
+          Wage inequality and top income shares have risen in most countries,
+          but typically \textbf{much less} than in the US.
+    \vspace{0.3em}
+    \item We must distinguish between:
+          \begin{itemize}
+            \item \textbf{Market income inequality} --- income before taxes
+                  and transfers
+            \item \textbf{Disposable income inequality} --- income after
+                  taxes and transfers
+          \end{itemize}
+          Governments can substantially reduce inequality through
+          redistribution.
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Focus: Inequality and the Gini Coefficient}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \includegraphics[width=\linewidth, height=0.65\textheight,
+                       keepaspectratio]{Fig_Ginicoeff.jpg}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \vspace{0.5em}
+      \[
+        \text{Gini} = \frac{A}{A + B}
+      \]
+      \begin{itemize}
+        \item \textbf{Gini = 0}: perfect equality --- everyone has the
+              same income
+        \item \textbf{Gini = 1}: perfect inequality --- one person has
+              all the income
+        \item Typical range: \textbf{0.2 -- 0.6}
+        \item The more inequality, the \textbf{smaller} the share of
+              income going to a given share of the population
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Gini Coefficients: Market vs.\ Disposable Income}
+
+  \fig{Fig13_4.jpg}{%
+    Figure 13.4: Market income Gini and disposable income Gini for France
+    and the United States since the 1980s.
+    Redistribution (taxes and transfers) substantially reduces measured
+    inequality, especially in France.
+    \textit{Source: Our World in Data.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Policy Tools for Inclusive Growth}
+
+  There are strong \textbf{moral} and \textbf{political} reasons to want
+  to limit inequality --- to achieve \textbf{inclusive growth}.
+
+  \vspace{0.4em}
+  Governments can reduce inequality through two channels:
+
+  \begin{enumerate}
+    \item \textbf{Reduce market income inequality} directly:
+          \begin{itemize}
+            \item Better education and training
+            \item Minimum wages
+          \end{itemize}
+    \vspace{0.3em}
+    \item \textbf{Reduce disposable income inequality} given market
+          inequality:
+          \begin{itemize}
+            \item \textbf{Progressive taxation}, including a negative
+                  income tax at the low end
+            \item \textbf{Transfers}: food stamps, unemployment benefits,
+                  in-work tax credits
+          \end{itemize}
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Redistribution across OECD Countries}
+
+  \fig{Fig13_5.jpg}{%
+    Figure 13.5: Market income Gini, disposable income Gini, and
+    redistribution (\%) across OECD countries.
+    Redistribution ranges from 5\% (Chile) and 10\% (Korea) to
+    38\% (Finland) and 40\% (Ireland).
+    \textit{Source: OECD.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Three Conclusions from Figure 13.5}
+
+  \begin{enumerate}
+    \item Countries vary substantially in their degree of
+          \textbf{market inequality}, with the United States near the top.
+    \vspace{0.3em}
+    \item The degree of \textbf{redistribution} (difference in market and
+          disposable income Ginis, divided by market Gini) varies from
+          \textbf{5\% in Chile} and \textbf{10\% in Korea} to
+          \textbf{38\% in Finland} and \textbf{40\% in Ireland}.
+    \vspace{0.3em}
+    \item As a result of redistribution, \textbf{disposable income Ginis
+          are lower} than market income Ginis --- often by a large amount.
+  \end{enumerate}
+
+  \vspace{0.3em}
+  \begin{block}{}
+    Sustaining growth while \textbf{limiting or reducing inequality} is
+    one of the most important challenges facing policymakers today.
+  \end{block}
+
+\end{frame}
+
+% ==============================================================================
+\section{AI and the Labour Market}
+% ==============================================================================
+
+\sectionframe{AI and the Labour Market}{Substitution, Complementarity, and the Evidence}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=25]{Jobs, Tasks, and AI}
+
+  \begin{itemize}
+    \item For some jobs, AI will \textbf{substitute} for labour
+          $\Rightarrow$ job losses.
+    \vspace{0.4em}
+    \item In other jobs, AI will \textbf{increase effective labour} ---
+          making workers more productive $\Rightarrow$ higher wages and
+          higher incomes (and therefore more demand in the economy).
+    \vspace{0.4em}
+    \item AI will also increase the range of \textbf{new products}.
+    \vspace{0.4em}
+    \item Autor, Levy, and Murnane (2003): jobs are best thought of as a
+          series of \textbf{tasks} --- and AI affects some tasks much more
+          than others.
+  \end{itemize}
+
+  \vfill
+  {\tiny\textcolor{mutedtext}{Autor, D.\ H., Levy, F., \& Murnane, R.\ J.\ (2003). The skill content of recent technological change: An empirical exploration. \textit{Quarterly Journal of Economics}, 118(4), 1279--1333.}}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Autor (2024): AI and Middle-Class Jobs}
+
+  \begin{exampleblock}{Autor (2024) --- ``Applying AI to Rebuild Middle Class Jobs''}
+    \small
+    ``Because of AI's capacity to weave information and rules with acquired
+    experience to support decision-making, it can be applied to enable a
+    \textbf{larger set of workers} possessing complementary knowledge to
+    perform some of the higher-stakes decision-making tasks that are
+    currently arrogated to elite experts, e.g., medical care to doctors,
+    document production to lawyers, software coding to computer engineers,
+    and undergraduate education to professors.
+
+    My thesis is not a forecast but an argument about what is
+    \textbf{possible}: AI, if used well, can assist with restoring the
+    middle-skill, middle-class heart of the US labor market that has been
+    hollowed out by automation and globalization.''
+  \end{exampleblock}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{The Simple Macroeconomics of AI (Acemoglu, 2024)}
+
+  Generative AI has significant promise, but its macroeconomic impact is
+  likely to be \textbf{modest, not revolutionary}:
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \textbf{TFP growth:} 0.55\%--0.71\% over 10 years
+          ($\approx 0.07\%$ per year)
+    \vspace{0.2em}
+    \item \textbf{GDP growth:}
+          \begin{itemize}
+            \item 0.9\%--1.1\% if investment response is modest
+            \item 1.6\%--1.8\% if there is a strong investment boom
+          \end{itemize}
+    \vspace{0.2em}
+    \item \textbf{Distribution:} widening gap between labour and capital
+          income
+    \vspace{0.2em}
+    \item \textbf{Wages:} ``AI-exposed tasks are more equally distributed
+          within the population than tasks exposed to pre-AI automation
+          --- I do not find substantial negative wage effects for any
+          education group.''
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Why AI Effects Are Limited (Acemoglu, 2024)}
+
+  \begin{itemize}
+    \item Largest gains are for \textbf{simple, well-defined tasks}.
+          Complex tasks requiring judgment, context, or human interaction
+          are harder for AI.
+    \vspace{0.3em}
+    \item \textbf{Integration and scaling} remain challenging.
+    \vspace{0.3em}
+    \item Most current uses of AI focus on \textbf{automation and
+          monetisation} (e.g.\ ads, social media) rather than
+          productivity-enhancing tasks.
+    \vspace{0.3em}
+    \item Bigger gains possible if AI is used to create
+          \textbf{new, productivity-enhancing tasks}.
+    \vspace{0.3em}
+    \item AI can add to GDP but \textbf{reduce welfare}:
+          \begin{itemize}
+            \item Misinformation and deepfakes
+            \item Social media manipulation
+          \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{Large Language Models, Small Labour Market Effects}
+
+  \begin{block}{Humlum \& Vestergaard (2025) --- Denmark}
+    \small
+    Two large-scale adoption surveys (late 2023 and 2024) covering
+    \textbf{11 exposed occupations}, 25,000 workers, 7,000 workplaces,
+    linked to matched employer--employee data.
+  \end{block}
+
+  \vspace{0.3em}
+  \begin{itemize}
+   
+    \item Despite substantial investments, economic impacts remain
+          \textbf{minimal}: using difference-in-differences, they estimate
+          \textbf{precise zeros} for earnings and recorded hours in any
+          occupation (confidence intervals rule out effects larger than 1\%).
+    \vspace{0.2em}
+    \item Modest productivity gains (average time savings of \textbf{3\%}),
+          combined with \textbf{weak wage pass-through}, help explain the
+          limited labour market effects.
+  \end{itemize}
+
+  \vfill
+  {\tiny\textcolor{mutedtext}{Humlum, A., \& Vestergaard, E.\ (2025). The unequal adoption of ChatGPT exacerbates existing inequalities among workers. \textit{Proceedings of the National Academy of Sciences}, 122(1), e2414972121.}}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

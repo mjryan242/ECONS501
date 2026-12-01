@@ -1,0 +1,330 @@
+% ECONS301: Macroeconomics
+% Topic 0: Course Introduction
+% Economic Growth and Wellbeing
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% Load custom template (from parent directory)
+\usepackage{../econs301-template}
+
+% ============================================
+% DOCUMENT INFO
+% ============================================
+\title{Course Introduction}
+\subtitle{ECONS301: Economic Growth and Wellbeing}
+\author{Dr Michael Ryan}
+\date{Trimester A, 2026}
+
+% Remove slide counter/footline
+\setbeamertemplate{footline}{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ============================================
+% WELCOME
+% ============================================
+\begin{frame}{Welcome to ECONS301}
+    \textbf{Our goal:} Understanding business cycles, economic growth, and macroeconomic policy
+
+    \vspace{0.5cm}
+    \textbf{Convenor:} Dr Michael Ryan\\
+    \textbf{Email:} michael.ryan@waikato.ac.nz
+
+    \vspace{0.5cm}
+    \textbf{Lectures:}
+    \begin{itemize}
+        \item Thursday 11:00--12:00 --- Live on Teams
+        \item Friday 11:00--13:00 (S.1.04) --- On campus (except 13 March, 3 April, 22 May; alternative arrangements will be discussed for these days)
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% WHAT IS THIS PAPER ABOUT?
+% ============================================
+\begin{frame}{What is This Paper About?}
+    \small
+    This paper introduces you to the key macroeconomic models for understanding:
+
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Business Cycle Fluctuations}}
+            \begin{itemize}
+                \item Why do economies boom and bust?
+                \item What causes recessions?
+                \item How do policy makers respond?
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Economic Growth}}
+            \begin{itemize}
+                \item Why are some countries rich?
+                \item What drives long-run growth?
+                \item Can policy boost growth?
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.5cm}
+    We study both \textbf{closed} and \textbf{open} economies, and examine contemporary macroeconomic policy making.
+\end{frame}
+
+% ============================================
+% COURSE STRUCTURE
+% ============================================
+\begin{frame}{Course Structure: The Big Picture}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        % Boxes
+        \node[draw, fill=secondary!20, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center] (sr) at (0,0) {\textbf{Short Run}\\IS-LM Model};
+        \node[draw, fill=accent!20, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center] (mr) at (4.5,0) {\textbf{Medium Run}\\IS-LM-PC Model};
+        \node[draw, fill=success!20, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center] (lr) at (9,0) {\textbf{Long Run}\\Growth Theory};
+
+        % Open economy branch
+        \node[draw, fill=primary!20, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center] (open) at (4.5,-2.2) {\textbf{Open Economy}\\Open version of IS-LM};
+
+        % Policy
+        \node[draw, fill=mutedtext!20, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center] (policy) at (9,-2.2) {\textbf{Policy Issues}\\Applications};
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% ============================================
+% TEXTBOOK
+% ============================================
+\begin{frame}{Required Reading}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Textbook:}
+
+            \vspace{0.3cm}
+            Blanchard, O. (2025)\\
+            \textit{Macroeconomics}, Global Edition\\
+            9th Edition, Pearson
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item Available from the university bookshop
+                \item Earlier editions (8th) are acceptable
+                \item E-book options available via the library
+            \end{itemize}
+
+            \vspace{0.3cm}
+            \textcolor{mutedtext}{\small Additional readings will be posted on Moodle.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% ASSESSMENT OVERVIEW
+% ============================================
+\begin{frame}{Assessment Overview}
+    \begin{center}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Assessment} & \textbf{Weight} & \textbf{Date} \\
+        \midrule
+        Macro Literacy Quiz & 2\% & Week 1 (Friday) \\
+        Class Participation & 10\% & \\
+        \midrule
+        \textbf{Test 1} & \textbf{28\%} & Fri 24 April \\
+        \textbf{Test 2} & \textbf{28\%} & Fri 15 May \\
+        \textbf{End of Trimester Test} & \textbf{32\%} & Fri 5 June \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.2cm}
+    \small
+    \begin{itemize}
+        \item Tests 1 \& 2: 70 minutes each
+        \item End of Trimester Test: 120 minutes
+        \item All in-person tests: Multiple choice + short answer/essay
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textcolor{mutedtext}{\small Macro Literacy Quiz is full marks if attempted.}
+\end{frame}
+
+% ============================================
+% CLASS PARTICIPATION
+% ============================================
+\begin{frame}{Class Participation (10\%)}
+    \small
+    Two class participation activities:
+
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{1. Forecasting Exercise}}
+
+            \vspace{0.1cm}
+            Week of 25 May
+
+            \vspace{0.2cm}
+            Apply your macroeconomic knowledge to forecast key economic variables.
+
+            \vspace{0.2cm}
+            \textit{Submit within 5 working days}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{2. Policy Simulation}}
+
+            \vspace{0.1cm}
+            Last week of the course
+
+            \vspace{0.2cm}
+            We will use AI to simulate you being a policy maker. I will ask you to reflect on this experience.
+
+            \vspace{0.2cm}
+            \textit{Submit within 5 working days}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.4cm}
+    A reasonable effort on both activities gets full marks.
+\end{frame}
+
+% ============================================
+% AI POLICY
+% ============================================
+\begin{frame}{AI Policy}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Prohibited (Tier 1)}}
+
+            \vspace{0.2cm}
+            AI tools are \textbf{strictly prohibited} in all three tests:
+            \begin{itemize}
+                \item No AI-generated text
+                \item No AI-generated diagrams
+                \item No AI-assisted outputs
+            \end{itemize}
+
+            \vspace{0.2cm}
+            \textit{All tests and the quiz are Tier 1: Prohibited Gen AI use assessments.}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \textcolor{success}{\textbf{Permitted}}
+
+            \vspace{0.2cm}
+            AI use is permitted for:
+            \begin{itemize}
+                \item General learning
+                \item Research and study
+                \item Understanding concepts
+            \end{itemize}
+
+            \vspace{0.2cm}
+            \textit{Other assessments; note AI use must not conflict with other university policies.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% ONLINE STUDENTS
+% ============================================
+\begin{frame}{For Online Students}
+    If you are completing the course online:
+
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Friday lectures available on Moodle \textit{after} class (not live-streamed)
+        \item Thursday lectures are live on Teams
+        \item \textbf{Online test application required}---form on Moodle
+        \item \textbf{Due date: Monday 9 March}
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Online test format:}
+    \begin{itemize}
+        \item Teams meeting with lecturer
+        \item Verbal questions
+        \item Hand-drawn diagrams submitted
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% SUCCESS TIPS
+% ============================================
+\begin{frame}{Tips for Success}
+    \begin{enumerate}
+        \item \textbf{Review ECONS200 material} before we start
+        \vspace{0.2cm}
+        \item \textbf{Attend lectures} and participate actively
+        \vspace{0.2cm}
+        \item \textbf{Attempt problem sets} before we discuss answers
+        \vspace{0.2cm}
+        \item \textbf{Practice drawing diagrams}---they are essential for tests
+        \vspace{0.2cm}
+        \item \textbf{Read the textbook} alongside lectures
+        \vspace{0.2cm}
+        \item \textbf{Ask questions}---in class, on Teams, or via email
+    \end{enumerate}
+
+    \vspace{0.4cm}
+    \textbf{Remember:} Macroeconomics is cumulative. Each topic builds on the last. Don't fall behind!
+\end{frame}
+
+% ============================================
+% KEY DATES
+% ============================================
+\begin{frame}{Key Dates Summary}
+    \begin{center}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Date} & \textbf{Event} \\
+        \midrule
+        Mon 9 March & Online assessment application due \\
+        \midrule
+        \textbf{Fri 24 April} & \textbf{Test 1} (Topics 1--3) \\
+        \textbf{Fri 15 May} & \textbf{Test 2} (Topics 4--5) \\
+        \textbf{Fri 5 June} & \textbf{End of Trimester Test} (All) \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+\end{frame}
+
+% ============================================
+% QUESTIONS
+% ============================================
+\begin{frame}{Questions?}
+    \begin{center}
+        \Large
+        \textbf{Any questions about the course?}
+
+        \vspace{1cm}
+        \normalsize
+        Contact: michael.ryan@waikato.ac.nz
+
+        \vspace{0.5cm}
+        Office hours: by appointment
+
+        \vspace{1cm}
+        \textit{Next: Chapter 1 --- A Tour of the World}
+    \end{center}
+\end{frame}
+
+\end{document}

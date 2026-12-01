@@ -1,0 +1,747 @@
+% ECONS301: Macroeconomics
+% Chapter 8: The Phillips Curve, the Natural Rate of Unemployment, and Inflation
+% Based on Blanchard's Macroeconomics (8th edition)
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\usepackage{../econs301-template}
+
+\graphicspath{{./figures/}{./}}
+
+\title{The Phillips Curve, the Natural Rate of Unemployment, and Inflation}
+\subtitle{Chapter 8}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\chaptertitle{Chapter 8}{The Phillips Curve, the Natural Rate of Unemployment, and Inflation}
+
+% ============================================
+% LEARNING OBJECTIVES
+% ============================================
+\begin{frame}{Learning Objectives}
+\small
+By the end of this chapter, you should be able to:
+\begin{itemize}
+    \item Derive the Phillips curve from the wage- and price-setting relations of Chapter~7
+    \item Explain the original Phillips curve and why it broke down in the 1970s
+    \item Describe the accelerationist Phillips curve and the role of adaptive expectations
+    \item Explain how inflation expectations become anchored or de-anchored
+    \item Connect the Phillips curve to the natural rate of unemployment
+    \item Discuss complications: wage indexation and downward nominal wage rigidity
+    \item Apply the Phillips curve to recent New Zealand inflation experience
+\end{itemize}
+\end{frame}
+
+% ============================================
+% CHAPTER OUTLINE
+% ============================================
+\begin{frame}{Chapter Outline}
+\begin{enumerate}
+    \item Inflation, Expected Inflation, and Unemployment
+    \item The Phillips Curve and Its Mutations
+    \item The Phillips Curve and the Natural Rate of Unemployment
+    \item A Summary and Many Warnings
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% INTRODUCTION
+% ============================================
+\begin{frame}{A Historical Discovery}
+\begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+    \small
+    \textbf{1958:} A.~W.~Phillips studied UK data --- negative relation between inflation and unemployment.\\[0.15cm]
+    \textbf{1960:} Samuelson and Solow confirmed for the US (1900--1960) and named it the \textbf{Phillips curve}.
+
+    \vspace{0.2cm}
+    \begin{itemize}\small
+        \item Low $u \Rightarrow$ high $\pi$ (wage pressure)
+        \item High $u \Rightarrow$ low or negative $\pi$
+        \item Appeared to offer a \emph{permanent policy menu}
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.78]
+        \draw[axis] (0,0) -- (5.2,0) node[right] {\small $u$};
+        \draw[axis] (0,-0.3) -- (0,3.8) node[above] {\small $\pi$};
+        \draw[curve, thick, domain=0.5:4.8, samples=50]
+            plot (\x, {2.8 - 0.55*\x});
+        \node[curve, right] at (4.2, 0.5) {\small PC};
+        \draw[dashed, gray] (1.5,0) -- (1.5,1.975);
+        \draw[dashed, gray] (0,1.975) -- (1.5,1.975);
+        \draw[dashed, gray] (3.5,0) -- (3.5,0.875);
+        \draw[dashed, gray] (0,0.875) -- (3.5,0.875);
+        \node[below, font=\scriptsize] at (1.5,0) {low $u$};
+        \node[below, font=\scriptsize] at (3.5,0) {high $u$};
+    \end{tikzpicture}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================
+% SECTION 8.1
+% ============================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 8.1}}\\[0.2cm]
+    {\large\textcolor{secondary}{Inflation, Expected Inflation, and Unemployment}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+\begin{frame}{Building Blocks from Chapter 7 (1)}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\small
+Recall the two key equations from Chapter~7:
+\begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+    \begin{importanteq}
+        \textbf{Wage setting (7.1):}
+        \[ W = P^eF(u,z) =  P^e(1 - \alpha u + z) \]
+    \end{importanteq}
+    \footnotesize
+    Wages rise with $P^e$ and fall with $u$. $z$ captures benefits, bargaining power, etc.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+    \begin{importanteq}
+        \textbf{Price setting (7.3):}
+        \[ P = (1 + m)\,W \]
+    \end{importanteq}
+    \footnotesize
+    Firms set prices as markup $m$ over the nominal wage.
+    \end{column}
+\end{columns}
+\small
+Substituting the wage equation into price setting:
+\[
+    P_t = P^e_t\,(1+m)(1 - \alpha u_t + z) \tag{8.1}
+\]
+A relation between the price level, the expected price level, and the unemployment rate.
+\end{frame}
+
+\begin{frame}{Building Blocks from Chapter 7 (2)}
+\small
+We want to express equation~(8.1) in terms of \textbf{inflation rates}.\\[0.1cm]
+Divide both sides by $P_{t-1}$:
+\[
+    \frac{P_t}{P_{t-1}} = \frac{P^e_t}{P_{t-1}} \cdot (1+m)(1 - \alpha u_t + z)
+\]
+Use the approximations $P_t/P_{t-1} \approx 1+\pi_t$ and $P^e_t/P_{t-1} \approx 1+\pi^e_t$; drop cross-product terms (full steps in appendix):
+\begin{importanteq}
+    \[ \pi_t = \pi^e_t + (m + z) - \alpha\, u_t \tag{8.3} \]
+\end{importanteq}
+\footnotesize
+\textbf{Variable definitions:} $\pi_t$ = actual inflation; $\pi^e_t$ = expected inflation; $m$ = markup over wages; $z$ = labour market push factors; $\alpha$ = sensitivity of wages to unemployment.
+\end{frame}
+
+\begin{frame}{Interpreting the Inflation Equation}
+\[ \pi_t = \pi^e_t + (m + z) - \alpha\, u_t \]
+\small
+\textbf{Three channels:}
+\begin{itemize}
+    \item $\uparrow \pi^e_t \Rightarrow \uparrow \pi_t$: workers demand higher nominal wages to preserve real wages
+    \item $\uparrow m$ or $\uparrow z \Rightarrow \uparrow \pi_t$: higher markups / more generous benefits push prices up
+    \item $\downarrow u_t \Rightarrow \uparrow \pi_t$: tight labor markets create wage and price pressure
+\end{itemize}
+\vspace{0.15cm}
+\small The form of the Phillips curve depends entirely on \textbf{how $\pi^e$ is formed} --- the same underlying equation produces three very different empirical patterns across history. We explore each regime in turn.
+\end{frame}
+
+% ============================================
+% SECTION 8.2
+% ============================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 8.2}}\\[0.2cm]
+    {\large\textcolor{secondary}{The Phillips Curve and Its Mutations}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+\begin{frame}{Three Regimes of the Phillips Curve}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lllp{3.8cm}}
+    \toprule
+    \textbf{Period} & \textbf{Expectation} & \textbf{Equation form} & \textbf{Implication} \\
+    \midrule
+    Pre-1970 & $\pi^e = 0$ & $\pi = (m+z) - \alpha u$ & Level trade-off exists \\
+    1970--1995 & $\pi^e = \pi_{t-1}$ & $\Delta\pi = (m+z) - \alpha u$ & No level trade-off \\
+    Post-1995 & $\pi^e = {\pi}^*$ & $\pi = {\pi}^* + (m+z) - \alpha u $ & Re-anchored \\
+    \bottomrule
+\end{tabular}
+\vspace{0.2cm}
+\begin{definition}
+\small
+\textbf{Inflation target} $\pi^*$: the rate of inflation the central bank publicly commits to maintain over the medium term..
+\end{definition}
+\end{frame}
+
+\begin{frame}{Regime 1: The Original Phillips Curve (1960--1969)}
+\begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+    \small
+    \textbf{Assumption:} $\pi^e_t = 0$:
+    \[
+        \pi_t = (m + z) - \alpha\, u_t
+    \]
+    \textbf{OLS estimates (quarterly):}\\[0.15cm]
+    \footnotesize
+    \textit{US:} $\hat{\pi} = 7.72 - 1.13\,u \;\;(R^2{=}0.66)$\\
+    Classic negative trade-off as theory predicts.\\[0.2cm]
+    \textit{NZ:} $\hat{\pi} = 0.35 + 4.44\,u \;\;(R^2{=}0.43)$\\
+    Positive slope --- NZ unemployment barely varied (0.6--1.2\%); centralised wage arbitration drove inflation independently of labour market conditions.
+    \end{column}
+    \begin{column}{0.60\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{figures/fig_pc_regime1.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The 1970s: The Phillips Curve Breaks Down}
+\begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+    \small
+    \textbf{Two forces disrupted the relationship:}
+    \begin{enumerate}
+        \item \textbf{Oil price shocks (1973, 1979):} Raised $m$ and $z$ sharply --- stagflation
+        \item \textbf{De-anchoring of expectations:} Workers and firms began expecting last year's inflation to continue ($\pi^e_t = \pi_{t-1}$)
+    \end{enumerate}
+
+    \vspace{0.15cm}
+    The coefficient $\theta$ in $\pi^e_t = \theta\,\pi_{t-1}$ rose from 0 toward 1.
+
+    \vspace{0.1cm}
+    \textbf{Result:} The negative relation between $\pi$ and $u$ disappeared from data (1970--95 scatter shows no pattern).
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \begin{keyconcept}
+    \small
+    \textbf{General form:}
+    \[
+        \pi_t = \theta\,\pi_{t-1} + (m+z) - \alpha u_t
+    \]
+    \begin{itemize}\small
+        \item $\theta = 0$: Original PC (level trade-off)
+        \item $\theta = 1$: Accelerationist PC (no level trade-off)
+    \end{itemize}
+    \end{keyconcept}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The Level Trade-Off Disappears: 1970--1986}
+\begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+    \small
+    If the original PC still held ($\pi^e = 0$), we would expect the same clear \textbf{negative} scatter of $\pi_t$ vs $u_t$.
+
+    \medskip
+    \textbf{It does not.}
+
+    \medskip
+    The cloud of points shows \emph{no stable relationship} between the \emph{level} of inflation and unemployment in either country.
+
+    \medskip
+  
+    \end{column}
+    \begin{column}{0.60\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{figures/fig_pc_level_breakdown.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Regime 2: The Accelerationist Phillips Curve (1970--1986)}
+\begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+    \small
+    \textbf{Assumption:} $\pi^e_t = \pi_{t-1}$:
+    \[
+        \pi_t - \pi_{t-1} = (m + z) - \alpha\, u_t
+    \]
+    \textbf{OLS estimates (quarterly):}\\[0.15cm]
+    \footnotesize
+    \textit{US:} $\widehat{\Delta\pi} = 8.46 - 1.25\,u \;\;(R^2{=}0.43)$\\
+    
+    \textit{NZ:} $\widehat{\Delta\pi} = 2.67 - 1.04\,u \;\;(R^2{=}0.09)$\\
+    
+    The weak NZ fit reflects institutional wage-setting dominating over labour market slack.
+    \end{column}
+    \begin{column}{0.60\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{figures/fig_pc_regime2.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backward Substitution: Inflation Inherits All Past Unemployment}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\footnotesize
+Recognise  $\pi_{t-1} = \pi_{t-2} + (m+z) - \alpha u_{t-1}$ (1)
+\begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+    \footnotesize
+    \textbf{Step 1:} $\pi_t = \pi_{t-1} + (m+z) - \alpha u_t$
+
+    \smallskip
+    \textbf{Step 2:} replace $\pi_{t-1}$ with (1):
+    \[ \pi_t = \pi_{t-2} + 2(m+z) - \alpha(u_t + u_{t-1}) \]
+    \textbf{After $n$ steps:}
+    \begin{importanteq}
+    \footnotesize
+    \[ \pi_t = \pi_{t-n} + n(m+z) - \alpha \sum_{s=0}^{n-1} u_{t-s} \]
+    \end{importanteq}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+    \footnotesize
+    \textbf{Implications:}
+    \begin{itemize}
+        \item \textbf{History matters:} $\pi_t$ depends on \emph{every} past $u$, not just today's
+        \item \textbf{Disinflation is costly:} need $u > u_n$ sustained over multiple periods
+        \item \textbf{Persistence:} past inflation $\pi_{t-n}$ feeds forward indefinitely
+        \item \textbf{Example:} Volcker (US, 1979--83) pushed $u > 10\%$ for years to unwind accumulated inflation
+    \end{itemize}
+    \end{column}
+\end{columns}
+\end{frame}
+
+
+
+\begin{frame}{Regime 3: Re-anchored Phillips Curve (1996--2024)}
+\begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+    \small
+    \textbf{Assumption:} $\pi^e_t = \pi^*$:
+    \[
+        \pi_t \approx \pi^* - \alpha(u_t - u_n)+ (m+z)
+    \]
+    \textbf{OLS estimates (quarterly):}\\[0.15cm]
+    \footnotesize
+    \textit{US:} $\hat{\pi} = 4.53 - 0.36\,u \;\;(R^2{=}0.17)$\\[0.2cm]
+    \textit{NZ:} $\hat{\pi} = 6.22 - 0.75\,u \;\;(R^2{=}0.30)$\\[0.15cm]
+     
+    \end{column}
+    \begin{column}{0.60\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{figures/fig_pc_regime3.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================
+% SECTION 8.3
+% ============================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 8.3}}\\[0.2cm]
+    {\large\textcolor{secondary}{The Phillips Curve and the Natural Rate of Unemployment}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+\begin{frame}{Connecting to the Natural Rate: Derivation}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\small
+\textbf{Step 1.} Start with the Phillips curve: $\pi_t = \pi^e_t + (m + z) - \alpha\, u_t$
+
+\smallskip
+\textbf{Step 2.} From Chapter~7: $u_n = (m+z)/\alpha$, so $(m+z) = \alpha\, u_n$
+
+\smallskip
+\textbf{Step 3.} Substitute into the PC:
+\[
+    \pi_t = \pi^e_t + \alpha\, u_n - \alpha\, u_t
+\]
+\textbf{Step 4.} Factor out $-\alpha$:
+\[
+    \pi_t = \pi^e_t - \alpha\,(u_t - u_n)
+\]
+\textbf{Step 5.} Rearrange (inflation deviation form):
+\begin{importanteq}
+    \[ \pi_t - \pi^e_t = -\alpha\,(u_t - u_n) \tag{8.10} \]
+\end{importanteq}
+\end{frame}
+
+\begin{frame}{Connecting to the Natural Rate: Interpretation}
+\begin{importanteq}
+    \[ \pi_t - \pi^e_t = -\alpha\,(u_t - u_n) \]
+\end{importanteq}
+\small
+\begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+    \begin{itemize}
+        \item $u_t = u_n$: $\pi_t = \pi^e_t$ \quad (no inflation surprise)
+        \item $u_t < u_n$: $\pi_t > \pi^e_t$ \quad (inflation exceeds expectations)
+        \item $u_t > u_n$: $\pi_t < \pi^e_t$ \quad (inflation below expectations)
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+    \small
+    \textbf{Key result:} Inflation exceeds expected inflation \emph{if and only if} unemployment is below its natural rate.
+
+    \vspace{0.1cm}
+    The \textbf{unemployment gap} $(u_t - u_n)$ drives the \textbf{inflation gap} $(\pi_t - \pi^e_t)$.
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{FOCUS: Theory Ahead of Facts --- Friedman and Phelps (1968)}
+\begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+    \small
+    In 1968 --- \emph{before} the breakdown --- \textbf{Friedman} and \textbf{Phelps} independently argued:
+    \begin{itemize}
+        \item The trade-off was \emph{temporary}, not permanent
+        \item Workers care about real wages; once they expect higher $\pi$, nominal wages rise
+        \item No permanent trade-off: the only stable unemployment rate is the \textbf{natural rate}
+    \end{itemize}
+    \footnotesize
+    \textit{``There is always a temporary tradeoff\ldots there is no permanent tradeoff.''} --- Friedman (1968)
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \small
+    \textbf{Outcome:} Within a few years, the original Phillips curve disappeared exactly as predicted.
+
+    \vspace{0.15cm}
+    Friedman: Nobel Prize 1976.\\
+    Phelps: Nobel Prize 2006.
+
+    \vspace{0.15cm}
+    \textbf{Key insight:} The trade-off comes from \emph{unanticipated} inflation --- not from inflation itself.
+    \end{column}
+\end{columns}
+\end{frame}
+
+ 
+
+\begin{frame}{Estimating the Natural Rate under credible inflation targeting}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\small
+What is the unemplyment rate, that generates inflation at its target? That is, what unemployment means inflation is equal to $\pi^*$?
+OLS gives $\hat{\pi} = \hat{c}_0 + \hat{c}_1\,u$. At the natural rate, $\pi = \pi^*$ (i.e. inflation is at target), so:
+\[
+    \pi^* = \hat{c}_0 + \hat{c}_1\,u_n \implies \hat{u}_n = \frac{\pi^* - \hat{c}_0}{\hat{c}_1}
+\]
+\begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{lcc}
+        \toprule
+         & \textbf{US} & \textbf{NZ} \\
+        \midrule
+        OLS intercept $\hat{c}_0$ & 4.53 & 6.22 \\
+        OLS slope $\hat{c}_1$ & $-0.36$ & $-0.75$ \\
+        $\pi^* = 2\%$ & & \\
+        $\hat{u}_n = (\pi^* - \hat{c}_0)/\hat{c}_1$ & $\approx 7.0\%$ & $\approx 5.6\%$ \\
+        \bottomrule
+    \end{tabular}
+    \end{column}
+ 
+\end{columns}
+\end{frame}
+
+% ============================================
+% NZ APPLICATION: NAIRU
+% ============================================
+ \begin{frame}{Real-World Application: NZ and the Natural Rate}
+    \small
+    \begin{realworld}
+         \textbf{NZ's natural rate of unemployment:}
+         \footnotesize
+         I estimate  NZ's natural rate of unemployment at around \textbf{4.5\%} (lower than the estimate on previous table). 
+        \begin{itemize}
+           \item NZ unemployment hit a record low of \textbf{3.2\%} in 2022 --- below $u_n$, fuelling wage and price pressures
+            \item Aggressive OCR hikes (2022--23) were partly aimed at pushing $u$ back toward $u_n$
+         \item By 2024, $u \approx 4.8\%$ --- above $u_n$, with inflation falling back toward target
+         \end{itemize}
+    \end{realworld}
+\end{frame}
+
+% ============================================
+% SECTION 8.4
+% ============================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{Section 8.4}}\\[0.2cm]
+    {\large\textcolor{secondary}{A Summary and Many Warnings}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+\begin{frame}{Warning 1: Wage Indexation --- Derivation}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+\begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    \footnotesize
+    Let $\lambda$ = fraction of inflation-indexed contracts. Then:
+    \[
+        \pi^e_t = \lambda\,\pi_t + (1-\lambda)\,\pi^*
+    \]
+    Substitute into $\pi_t = \pi^e_t + (m+z) - \alpha u_t$:
+    \[
+        \pi_t = \lambda\,\pi_t + (1-\lambda)\,\pi^*+ (m+z) - \alpha u_t
+    \]
+    Collect $\pi_t$; use $(m+z) = \alpha u_n$:
+    \begin{importanteq}
+        \[ \pi_t - \pi^* = -\frac{\alpha}{1-\lambda}(u_t - u_n) \]
+    \end{importanteq}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+    \footnotesize
+    \textbf{Interpretation:}
+    \begin{itemize}
+        \item $\lambda = 0$: standard PC (slope $\alpha$)
+        \item $\lambda > 0$: slope steepens to $\dfrac{\alpha}{1-\lambda}$
+        \item $\lambda \to 1$: any unemployment gap causes arbitrarily large inflation change
+    \end{itemize}
+    \vspace{0.1cm}
+    \textbf{Why it arises:} When inflation is high, workers demand indexation --- making inflation more volatile and harder to control.
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Warning 2: Downward Nominal Wage Rigidity}
+\begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+    \small
+    The PC assumes symmetric wage adjustment. But \textbf{workers resist nominal wage cuts}.
+
+    \vspace{0.1cm}
+    \textbf{Evidence (Blanchard Fig.~8.6 --- Portugal):}
+    \begin{itemize}
+        \item \textbf{1984} ($\pi = 27\%$): wage changes roughly symmetric around a positive mean
+        \item \textbf{2012} ($\pi = 2.1\%$): changes bunched sharply at \emph{zero}, almost no negatives
+    \end{itemize}
+    \vspace{0.05cm}
+    $\Rightarrow$ The PC may be \textbf{non-linear} at low inflation --- downward rigidity creates a floor on nominal wage growth.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]{Fig8.6.jpg}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Warning 3: The Natural Rate Changes Over Time}
+\small
+The natural rate $u_n = (m+z)/\alpha$ shifts when structural factors change:
+
+\vspace{0.15cm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lll}
+    \toprule
+    \textbf{Change} & \textbf{Effect on $u_n$} & \textbf{Example} \\
+    \midrule
+    $\uparrow$ unemployment benefits ($z\uparrow$) & $u_n$ rises & More generous ACC / welfare \\
+    Less employment protection & $u_n$ falls & Labour market flexibility \\
+    $\uparrow$ market power ($m\uparrow$) & $u_n$ rises & Less product market competition \\
+    Better job-matching technology & $u_n$ falls & Online job platforms \\
+    \bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+\begin{thinkaboutit}
+\small
+NZ restructured its labour market in the 1990s (Employment Contracts Act 1991). What would you expect happened to $u_n$? What about after the Employment Relations Act 2000?
+\end{thinkaboutit}
+\end{frame}
+
+\begin{frame}{The Natural Rate Differs Across Countries: Europe vs.\ the US}
+\begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+    \footnotesize
+    $u_n = \frac{m+z}{\alpha}$: Europe's higher $z$, not weak demand, explains persistently higher $u_n$.
+
+    \vspace{0.15cm}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{2.6cm}p{1.4cm}p{1.1cm}}
+        \toprule
+        \textbf{Factor ($z$)} & \textbf{EU} & \textbf{US} \\
+        \midrule
+        Benefit replacement \& duration & Higher & Lower \\
+        Employment protection & Strict & Flexible \\
+        Union coverage & Higher & Lower \\
+        \midrule
+        Typical $u_n$ & \textbf{8--10\%} & \textbf{5--6\%} \\
+        \bottomrule
+    \end{tabular}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+    \includegraphics[width=\linewidth, height=0.78\textheight, keepaspectratio]{fig_unemployment.pdf}
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================
+% NZ APPLICATION
+% ============================================
+\begin{frame}
+\vfill
+\begin{center}
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+    {\Large\textbf{New Zealand Application}}\\[0.2cm]
+    {\large\textcolor{secondary}{Inflation Targeting and the 2021--23 Inflation Surge}}\\[0.4cm]
+    \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+\end{center}
+\vfill
+\end{frame}
+
+\begin{frame}{New Zealand's Inflation Targeting Regime}
+\begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    \begin{realworld}
+    \small
+    \textbf{NZ was the world's first formal inflation targeter (1990).}
+
+    The RBNZ targets CPI inflation of \textbf{1--3\%}, focusing on the \textbf{2\% midpoint}.
+
+    \vspace{0.1cm}
+    This anchors expectations: wage- and price-setters expect the RBNZ to return inflation to 2\%, so $\pi^e_t \approx 2\%$ even when inflation deviates.
+    \end{realworld}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+    \small
+    \textbf{Under anchored expectations:}
+    \[
+        \pi_t \approx 2\% - \alpha(u_t - u_n)
+    \]
+    \begin{itemize}
+        
+        \item Deviations of $u$ from $u_n$ cause small, temporary inflation movements
+        \item Central bank credibility is key
+    \end{itemize}
+    \end{column}
+\end{columns}
+\end{frame}
+
+ 
+
+\begin{frame}{Were NZ Inflation Expectations Re-Anchored?}
+\begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    \small
+    \textbf{Key concern 2022--23:} Would high inflation \emph{de-anchor} long-run expectations?
+
+    \vspace{0.1cm}
+    RBNZ survey evidence:
+    \begin{itemize}
+        \item 1-year expectations: rose to $\sim$5.1\% in 2022
+        \item 2-year expectations: peaked $\sim$3.6\%
+        \item Converged back to \textbf{ near 2\%}
+    \end{itemize}
+    \vspace{0.1cm}
+    
+    \end{column}
+    \begin{column}{0.43\textwidth}
+     
+    \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================
+% APPENDIX
+% ============================================
+\begin{frame}{Appendix: Deriving Equation (8.3)}
+\small
+Start: $P_t = P^e_t(1+m)(1-\alpha u_t+z)$. Divide by $P_{t-1}$:
+\[
+    \frac{P_t}{P_{t-1}} = \frac{P^e_t}{P_{t-1}}\cdot(1+m)(1 - \alpha u_t + z)
+\]
+Use $P_t/P_{t-1} = 1+\pi_t$ and $P^e_t/P_{t-1} \approx 1+\pi^e_t$:
+\[
+    1+\pi_t \approx (1+\pi^e_t)(1+m)(1-\alpha u_t+z)
+\]
+Expand; drop cross-product terms (negligible when all rates are small):
+\[
+    \pi_t \approx \pi^e_t + m + z - \alpha u_t \tag{8.3}
+\]
+\end{frame}
+
+% ============================================
+% SUMMARY
+% ============================================
+\begin{frame}{Chapter 8 Summary}
+\begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \small
+    \textbf{Key equations:}
+    \begin{itemize}
+        \item General PC: $\pi_t = \pi^e_t + (m+z) - \alpha u_t$
+        \item Deviation form: $\pi_t - \pi^e_t = -\alpha(u_t - u_n)$
+        \item Natural rate: $u_n = (m+z)/\alpha$
+    \end{itemize}
+
+    \vspace{0.15cm}
+    \textbf{Three regimes:}
+    \begin{enumerate}\small
+        \item Pre-1970: $\pi^e=0$ $\to$ level trade-off
+        \item 1970--95: $\pi^e=\pi_{t-1}$ $\to$ accelerationist
+        \item Post-1995: $\pi^e=\bar\pi^*$ $\to$ re-anchored
+    \end{enumerate}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+    \small
+   
+   
+    \begin{keyconcept}
+    \footnotesize
+    The PC is not a stable structural relationship. Its form depends on how expectations are formed --- and that depends on the \textbf{credibility} of monetary policy.
+    \end{keyconcept}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What Comes Next}
+\begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    \small
+    \textbf{We now have three relations for the medium run:}
+    \begin{enumerate}
+        \item \textbf{IS curve:} Goods market equilibrium
+        \item \textbf{LM curve:} Monetary policy / money market
+        \item \textbf{Phillips curve:} Inflation dynamics and the labor market
+    \end{enumerate}
+    \vspace{0.2cm}
+    Together these form the \textbf{extended model}, which allows us to analyze medium-run fluctuations, the costs of disinflation, and supply shocks.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+    \begin{keyconcept}
+    \small
+    \textbf{Bridging short and medium run:}
+
+    IS--LM gives us the short run (Chapters 5--6). Adding the Phillips curve gives us the price-adjustment mechanism and allows us to study what happens to output \emph{and} inflation over time.
+    \end{keyconcept}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

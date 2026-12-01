@@ -1,0 +1,219 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{multicol}
+
+\geometry{a4paper, margin=2cm}
+
+% Section header box
+\newmdenv[
+    backgroundcolor=black!85,
+    linewidth=0pt,
+    roundcorner=3pt,
+    innerleftmargin=8pt,
+    innerrightmargin=8pt,
+    innertopmargin=5pt,
+    innerbottommargin=5pt,
+    font=\bfseries\color{white}
+]{sectionhead}
+
+% Formula box
+\newmdenv[
+    backgroundcolor=blue!6,
+    linecolor=blue!30,
+    linewidth=0.8pt,
+    roundcorner=3pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=6pt,
+    innerbottommargin=6pt,
+]{formulabox}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\bfseries Topic 2: Key Formulas}\\[4pt]
+    {\large ECONS301 Macroeconomics}\\[2pt]
+    {\small For use with tutorial answers --- Goods Market \& IS--LM}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\rule{\textwidth}{1pt}
+\vspace{0.2cm}
+
+% ============================================================
+\begin{sectionhead}
+1. \quad The Goods Market
+\end{sectionhead}
+\vspace{0.2cm}
+
+\begin{formulabox}
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{p{4.8cm} p{5.2cm} p{4.8cm}}
+\textbf{Aggregate demand (closed economy)} &
+    $Z = C + I + G$ &
+    $Z$: planned expenditure \\
+
+\textbf{Equilibrium condition} &
+    $Y = Z$ &
+    Output = demand \\
+
+\textbf{Disposable income} &
+    $Y_D = Y - T$ &
+    $T$: (net) taxes \\
+
+\textbf{Consumption function} &
+    $C = c_0 + c_1 Y_D$ &
+    $c_0 > 0,\; 0 < c_1 < 1$ \\
+
+\textbf{Saving} &
+    $S = Y_D - C$ &
+    Household saving \\
+\end{tabular}
+\end{formulabox}
+
+\vspace{0.35cm}
+
+% ============================================================
+\begin{sectionhead}
+2. \quad Equilibrium Output \& the Multiplier
+\end{sectionhead}
+\vspace{0.2cm}
+
+\begin{formulabox}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{4.8cm} p{5.2cm} p{4.8cm}}
+\textbf{Equilibrium output} &
+    $Y^* = \dfrac{1}{1-c_1}(c_0 + I + G - c_1 T)$ &
+    Solve $Y = C + I + G$ \\
+
+\textbf{The multiplier} &
+    $\mu = \dfrac{1}{1 - c_1}$ &
+    $\mu > 1$ since $0 < c_1 < 1$ \\
+
+\textbf{Effect of $\Delta G$} &
+    $\Delta Y = \mu \cdot \Delta G$ &
+    Fiscal multiplier \\
+
+\textbf{Effect of $\Delta T$} &
+    $\Delta Y = -\mu \cdot c_1 \cdot \Delta T$ &
+    Tax multiplier (negative) \\
+\end{tabular}
+\end{formulabox}
+
+\vspace{0.35cm}
+
+% ============================================================
+\begin{sectionhead}
+3. \quad Nominal vs Real Interest Rates (Fisher Equation)
+\end{sectionhead}
+\vspace{0.2cm}
+
+\begin{formulabox}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{4.8cm} p{5.2cm} p{4.8cm}}
+\textbf{Fisher equation (exact)} &
+    $(1 + r_t) = \dfrac{1 + i_t}{1 + \pi^e_{t+1}}$ &
+    \\
+
+\textbf{Fisher equation (approx.)} &
+    $r_t \approx i_t - \pi^e_{t+1}$ &
+    Valid when $\pi^e$ is small \\
+
+\textbf{Rearranged} &
+    $i_t \approx r_t + \pi^e_{t+1}$ &
+    Nominal = real + exp.\ inflation \\
+\end{tabular}
+
+\vspace{0.2cm}
+\footnotesize
+\textit{Key:} $i$ = nominal interest rate (in money terms); $r$ = real interest rate (in goods terms); $\pi^e$ = expected inflation.
+\end{formulabox}
+
+\vspace{0.35cm}
+
+% ============================================================
+\begin{sectionhead}
+4. \quad Money Market
+\end{sectionhead}
+\vspace{0.2cm}
+
+\begin{formulabox}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{4.8cm} p{5.2cm} p{4.8cm}}
+\textbf{Money demand} &
+    $M^d = \$Y \cdot L(i)$ &
+    $L'(i) < 0$ \\
+
+\textbf{Money market equilibrium} &
+    $M^s = M^d$ &
+    Central bank sets $M^s$ \\
+
+\textbf{Modern LM (policy rate)} &
+    $i = \bar{i}$ &
+    Horizontal LM curve \\
+\end{tabular}
+
+\vspace{0.2cm}
+\footnotesize
+\textit{Money demand shifts right with} $\uparrow Y$\textit{; shifts left with} $\downarrow Y$\textit{. Interest rate changes cause movements \emph{along} the curve.}
+\end{formulabox}
+
+\vspace{0.35cm}
+
+% ============================================================
+\begin{sectionhead}
+5. \quad IS--LM and Risk Premiums
+\end{sectionhead}
+\vspace{0.2cm}
+
+\begin{formulabox}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{p{4.8cm} p{5.2cm} p{4.8cm}}
+\textbf{IS curve (summarised)} &
+    $Y = \mu \cdot A(i)$ &
+    $A(i)$: autonomous spending, $A'(i)<0$ \\
+
+\textbf{LM curve (modern)} &
+    $i = \bar{i}$ &
+    Central bank sets policy rate \\
+
+\textbf{Effective borrowing rate} &
+    $i_{\text{borrow}} = \bar{i} + x$ &
+    $x \geq 0$: risk premium \\
+
+\textbf{IS--LM equilibrium} &
+    $Y^* = \mu \cdot A(\bar{i} + x)$ &
+    $\uparrow x \Rightarrow$ IS shifts left, $Y \downarrow$ \\
+\end{tabular}
+\end{formulabox}
+
+\vspace{0.35cm}
+
+\noindent\rule{\textwidth}{0.5pt}
+
+\vspace{0.1cm}
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Policy action} & \textbf{Curve affected} & \textbf{Direction} & \textbf{Effect on $Y$} \\
+\midrule
+$\uparrow G$ or $\downarrow T$ & IS & Shifts right & $Y \uparrow$ \\
+$\downarrow G$ or $\uparrow T$ & IS & Shifts left  & $Y \downarrow$ \\
+RBNZ cuts $\bar{i}$            & LM & Shifts down  & $Y \uparrow$ \\
+RBNZ raises $\bar{i}$          & LM & Shifts up    & $Y \downarrow$ \\
+$\uparrow x$ (risk premium)    & IS & Shifts left  & $Y \downarrow$ \\
+$\downarrow Y$                  & Money demand & Shifts left & $i \downarrow$ (if LM traditional) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

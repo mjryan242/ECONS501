@@ -1,0 +1,745 @@
+% ECONS301: Macroeconomics
+% Chapter 7: The Labor Market
+% Based on Blanchard's Macroeconomics (8th edition)
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\usepackage{../econs301-template}
+
+\graphicspath{{./figures/}{./}}
+
+% ============================================
+% DOCUMENT INFO
+% ============================================
+\title{The Labor Market}
+\subtitle{Chapter 7}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE SLIDE
+% ============================================
+\chaptertitle{Chapter 7}{The Labor Market}
+
+% ============================================
+% LEARNING OBJECTIVES
+% ============================================
+\begin{frame}{Learning Objectives}
+    By the end of this chapter, you should be able to:
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item Describe the structure of the labor market and the flows between employment, unemployment, and non-participation
+        \item Explain what drives wage determination and write the wage-setting relation
+        \item Derive the price-setting relation from firm behaviour
+        \item Construct the WS--PS diagram and identify the natural rate of unemployment
+        \item Explain how unemployment benefits and markups affect the natural rate
+        \item Connect the natural rate of unemployment to the natural level of output
+    \end{itemize}
+\end{frame}
+
+% ============================================
+% CHAPTER OUTLINE
+% ============================================
+\begin{frame}{Chapter Outline}
+    \begin{enumerate}
+        \item A Tour of the Labor Market
+        \item Movements in Unemployment
+        \item Wage Determination
+        \item Price Determination
+        \item The Natural Rate of Unemployment
+        \item Where We Go from Here
+    \end{enumerate}
+
+    \vspace{0.3cm}
+    \begin{keyconcept}
+        This chapter bridges the short-run IS-LM model (fixed prices) and the medium run. The labor market determines how wages and prices adjust --- and what unemployment looks like when the economy is in equilibrium.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% SECTION 7.1: TOUR OF THE LABOR MARKET
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 7.1}}\\[0.3cm]
+        {\large\textcolor{secondary}{A Tour of the Labor Market}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% POPULATION AND LABOUR FORCE
+% ============================================
+\begin{frame}{The Labor Market: Key Concepts}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Population breakdown:}
+            \begin{itemize}
+                \item \textcolor{secondary}{\textbf{Labor force}} = employed + unemployed (actively seeking work)
+                \item \textcolor{accent}{\textbf{Out of the labor force}} = not working and not seeking work
+                \item \textcolor{primary}{\textbf{Unemployment rate}} $= \frac{\text{Unemployed}}{\text{Labor force}}$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{NZ 2025Q4:}
+            \footnotesize
+            \begin{itemize}
+                \item Population: 4.33M  
+                \item Labor force: 3.05M
+                \item Employed: 2.886M
+                \item Unemployed: 0.165M
+                \item Unemployment rate: $\frac{0.165}{3.05} = 5.4\%$
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.1cm}
+    \begin{definition}
+        The \textbf{employment rate} (ratio of employment to population) is sometimes preferred over the unemployment rate --- it captures \textbf{discouraged workers} who have stopped looking but would accept a job if offered.
+    \end{definition}
+\end{frame}
+
+ 
+
+% ============================================
+% LABOUR MARKET FLOWS
+% ============================================
+\begin{frame}{Labor Market Flows}
+    \small
+    The unemployment rate is a \textbf{stock} --- but to understand it we need to look at \textbf{flows}.
+
+    \vspace{0.2cm}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        % Nodes
+        \node[draw, rounded corners, fill=secondary!15, minimum width=2.8cm, minimum height=1.1cm, align=center, font=\small] (E) at (0,0) {\textbf{Employed}\\132M};
+        \node[draw, rounded corners, fill=accent!15, minimum width=2.8cm, minimum height=1.1cm, align=center, font=\small] (U) at (5.5,0) {\textbf{Unemployed}\\8.6M};
+        \node[draw, rounded corners, fill=success!15, minimum width=2.8cm, minimum height=1.1cm, align=center, font=\small] (O) at (2.75,-2.5) {\textbf{Out of Labor Force}\\79.1M};
+
+        % Flows E <-> U
+        \draw[->, thick, secondary] ([yshift=3pt]E.east) -- node[above, font=\scriptsize]{3.7M} ([yshift=3pt]U.west);
+        \draw[->, thick, accent]   ([yshift=-3pt]U.west) -- node[below, font=\scriptsize]{3.4M} ([yshift=-3pt]E.east);
+
+        % Flows E <-> O
+        \draw[->, thick, primary] ([xshift=-3pt]E.south) -- node[left, font=\scriptsize]{1.8M} ([xshift=-3pt]O.north west);
+        \draw[->, thick, success] ([xshift=3pt]O.north west) -- node[right, font=\scriptsize]{2.0M} ([xshift=3pt]E.south);
+
+        % Flows U <-> O
+        \draw[->, thick, primary] ([xshift=3pt]U.south) -- node[right, font=\scriptsize]{2.0M} ([xshift=3pt]O.north east);
+        \draw[->, thick, success] ([xshift=-3pt]O.north east) -- node[left, font=\scriptsize]{1.8M} ([xshift=-3pt]U.south);
+    \end{tikzpicture}
+    \end{center}
+
+    \vspace{0.1cm}
+    \footnotesize Average monthly flows, US 1996--2018. Flows in/out of the labor force are \textbf{10$\times$ larger} than net flows --- many ``out of the labor force'' are \textit{discouraged workers}.
+\end{frame}
+
+% ============================================
+% ACTIVE VS SCLEROTIC LABOR MARKETS
+% ============================================
+\begin{frame}{Active vs Sclerotic Labor Markets}
+    \small
+    A given unemployment rate can hide very different realities:
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Active labor market}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            Many workers entering and exiting unemployment each month. Workers are unemployed briefly --- short average duration. High ``churn.'' Reflects a dynamic, flexible economy.
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Sclerotic labor market}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            Few separations and hires. A stagnant pool of unemployed workers who stay unemployed for a long time. Often associated with high structural unemployment.
+        \end{column}
+    \end{columns}
+
+    \vspace{0.2cm}
+    \begin{keyconcept}
+        In the US, average unemployment duration is about \textbf{2 months}. European labor markets have traditionally had longer durations --- reflecting stricter employment protection laws.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% SECTION 7.2: MOVEMENTS IN UNEMPLOYMENT
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 7.2}}\\[0.3cm]
+        {\large\textcolor{secondary}{Movements in Unemployment}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% HOW UNEMPLOYMENT MOVES WITH THE CYCLE
+% ============================================
+\begin{frame}{Unemployment Over the Business Cycle}
+    \small
+    US unemployment has fluctuated between 3\% and 10\% since 1948. Every recession brings a sharp spike.
+
+    \vspace{0.05cm}
+    \centering
+    \includegraphics[width=0.78\textwidth, height=0.28\textheight, keepaspectratio]{Fig7.3.jpg}
+
+    \begin{keyconcept}
+        \footnotesize When $u$ \textbf{rises}, workers are worse off in \textbf{two} ways:
+        \begin{itemize}
+            \item Employed: \textbf{higher} probability of losing their job
+            \item Unemployed: \textbf{lower} probability of finding a job (longer duration)
+        \end{itemize}
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% FINDING AND LOSING JOBS
+% ============================================
+\begin{frame}{Finding and Losing Jobs: The Two Margins}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Job-finding rate $\downarrow$ when $u \uparrow$}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            The proportion of unemployed workers who find a job within a month falls when unemployment rises.  
+
+            \vspace{0.1cm}
+            \centering
+            \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Fig7.4.jpg}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Job-separation rate $\uparrow$ when $u \uparrow$}}
+
+            \vspace{0.1cm}
+            \footnotesize
+            The proportion of employed workers who become unemployed within a month rises with unemployment.  
+            \vspace{0.1cm}
+            \centering
+            \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Fig7.5.jpg}
+        \end{column}
+    \end{columns}
+
+     
+\end{frame}
+
+% ============================================
+% SECTION 7.3: WAGE DETERMINATION
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 7.3}}\\[0.3cm]
+        {\large\textcolor{secondary}{Wage Determination}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% HOW WAGES ARE SET
+% ============================================
+\begin{frame}{How Are Wages Set?}
+    \small
+    \textbf{Institutional mechanisms vary:}
+    \begin{itemize}
+        \item \textcolor{secondary}{\textbf{Collective bargaining}}: Unions negotiate with firms.  Much more in Europe and Japan.
+        \item \textcolor{secondary}{\textbf{Individual bargaining}}: Especially for high-skill workers where the match is important.
+        \item \textcolor{secondary}{\textbf{Wage-posting}}: Firm sets a take-it-or-leave-it wage (common for routine jobs).
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{realworld}
+        \textbf{New Zealand:} The Employment Relations Act 2000 governs collective bargaining. The Fair Pay Agreements Act 2022 (since repealed) attempted to extend industry-wide bargaining. NZ has a \textbf{statutory minimum wage} ($\$23.95$/hr) that provides a wage floor.
+    \end{realworld}
+\end{frame}
+
+% ============================================
+% BARGAINING POWER
+% ============================================
+\begin{frame}{Bargaining Power and the Reservation Wage}
+    \small
+    \begin{definition}
+        The \textbf{reservation wage} is what the worker could earn at their next alternative.
+    \end{definition}
+
+    Workers receive wages \textbf{above} their reservation wage to induce effort. The gap between the wage and reservation wage depends:
+    \begin{itemize}
+        \item How \textbf{costly} it is for the firm to replace the worker (skill, training costs)
+        \item How \textbf{easy} it is for the worker to find another job (depends on $u$)
+    \end{itemize}
+    \begin{keyconcept}
+        \footnotesize\textbf{Efficiency wage theory}: firms may \textit{voluntarily} pay above-reservation wages to reduce turnover, attract better workers, and boost productivity.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% WAGE-SETTING EQUATION
+% ============================================
+\begin{frame}{The Wage-Setting Equation}
+    \small
+    Putting this together, the \textbf{aggregate nominal wage} $W$ depends on:
+
+    \vspace{0.15cm}
+    \begin{importanteq}
+        \[ W = P^e \cdot F(u,\, z) \qquad \frac{\partial W}{\partial u}  < 0,\quad \frac{\partial W}{\partial z}  > 0 \]
+    \end{importanteq}
+
+    \vspace{0.15cm}
+    \begin{columns}[T]
+        \begin{column}{0.3\textwidth}
+            \textcolor{secondary}{\textbf{$P^e$ (expected prices)}}
+            \footnotesize
+
+            Workers and firms care about \textbf{real} wages. Wages are set before the price level is known, so they respond to \textit{expected} prices.
+        \end{column}
+        \begin{column}{0.3\textwidth}
+            \textcolor{accent}{\textbf{$u$ (unemployment)}}
+            \footnotesize
+
+            Higher $u$ $\Rightarrow$ lower bargaining power $\Rightarrow$ lower $W$. Workers are less able to demand high wages when jobs are scarce.
+        \end{column}
+        \begin{column}{0.3\textwidth}
+            \textcolor{success}{\textbf{$z$ (catch-all)}}
+            \footnotesize
+
+            Unemployment benefits, employment protection laws, minimum wages. Higher $z$ $\Rightarrow$ higher $W$ at any given $u$.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% THE WAGE-SETTING RELATION
+% ============================================
+\begin{frame}{The Wage-Setting Relation}
+    \small
+    Setting $P = P^e$, the wage equation gives the \textbf{WS relation}:
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \begin{importanteq}
+                \[ \frac{W}{P} = F(u,\, z) \]
+            \end{importanteq}
+            \footnotesize
+            \textbf{Key properties:}
+            \begin{itemize}
+                \item $\uparrow u$ $\Rightarrow$ $\downarrow W/P$ (less bargaining power)
+                \item $\uparrow z$ $\Rightarrow$ $\uparrow W/P$ at every $u$ (WS shifts up)
+                \item The WS curve is \textbf{downward-sloping}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.60]
+                \draw[axis] (-0.2,0) -- (4.8,0) node[right, font=\scriptsize] {$u$};
+                \draw[axis] (0,-0.2) -- (0,4.5) node[above, font=\scriptsize] {$W/P$};
+                \draw[curve, thick, domain=0.5:4.5, samples=60]
+                    plot (\x, {3.5/\x^0.7 + 0.1});
+                \node[right, font=\scriptsize] at (4.5, 1.5) {\textcolor{secondary}{WS}};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% SECTION 7.4: PRICE DETERMINATION
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 7.4}}\\[0.3cm]
+        {\large\textcolor{secondary}{Price Determination}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% PRODUCTION FUNCTION AND COSTS
+% ============================================
+\begin{frame}{Production Function and Marginal Cost}
+    \small
+    \textbf{Step 1:} Output produced with labor only, productivity $A$:
+    \begin{importanteq}
+        \[ Y = A \cdot N \]
+    \end{importanteq}
+
+    Simplify: $A = 1$, so $Y = N$ (one worker $\Rightarrow$ one unit of output).
+
+    \vspace{0.1cm}
+    \textbf{Step 2:} One more unit of output needs one more worker, at cost $W$.
+
+    \begin{keyconcept}
+        \textbf{Marginal cost} $= W$ under $Y = N$.\\
+        \footnotesize In reality, firms also use capital and materials, and $A$ grows over time.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% MARKUP PRICING
+% ============================================
+\begin{frame}{Price Setting: Markup Pricing}
+    \small
+    \textbf{Step 3:} Firms set prices as a markup $m \geq 0$ over marginal cost:
+    \begin{importanteq}
+        \[ P = (1 + m) \cdot W \]
+    \end{importanteq}
+
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \textbf{What determines $m$?}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{Market power} --- less competition $\Rightarrow$ higher $m$
+                \item \textbf{Product differentiation} --- unique products allow higher margins
+                \item \textbf{Regulation} --- price controls limit $m$
+                \item $m = 0$ in perfectly competitive markets
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.40\textwidth}
+            \begin{definition}
+                \small The \textbf{markup} $m$ reflects \textbf{market power}. Higher $m$ $\Rightarrow$ price further above cost.
+            \end{definition}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% PRICE-SETTING RELATION
+% ============================================
+\begin{frame}{The Price-Setting Relation}
+    \small
+    \textbf{Step 4: Derive the implied real wage.}
+
+    Divide $P = (1+m)W$ by $P$: $\; 1 = (1+m)\dfrac{W}{P}$. Rearranging:
+
+    \begin{importanteq}
+        \[ \frac{W}{P} = \frac{1}{1 + m} \]
+    \end{importanteq}
+
+    This is the \textbf{PS relation}: real wage implied by firms' pricing.
+    \begin{keyconcept}
+        The PS relation is a \textbf{horizontal line} in $(u,\, W/P)$ space. A higher markup $m$ \textit{lowers} the real wage firms will to pay.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% SECTION 7.5: NATURAL RATE
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{Section 7.5}}\\[0.3cm]
+        {\large\textcolor{secondary}{The Natural Rate of Unemployment}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+% ============================================
+% WS-PS DIAGRAM
+% ============================================
+\begin{frame}{Equilibrium: The WS--PS Diagram}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \vspace{0.1cm}
+            \centering
+            \includegraphics[width=\textwidth, height=0.62\textheight, keepaspectratio]{Fig7.7.jpg}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \textbf{Equilibrium condition:}
+
+            \vspace{0.1cm}
+            The real wage from \textbf{wage-setting} must equal the real wage from \textbf{price-setting}:
+            \begin{importanteq}
+                \[ F(u_n,\, z) = \frac{1}{1+m} \]
+            \end{importanteq}
+
+            \vspace{0.1cm}
+            \footnotesize
+            At point $A$, workers accept the real wage that firms will  pay. This pins down $u_n$ --- the \textbf{natural rate of unemployment}.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% NATURAL RATE DEFINITION
+% ============================================
+\begin{frame}{The Natural Rate of Unemployment}
+    \small
+    \begin{definition}
+        The \textbf{natural rate of unemployment} $u_n$ is the unemployment rate at which the real wage demanded by workers (WS) equals the real wage that firms will pay (PS). It is also called the \textbf{structural rate} or \textbf{NAIRU} (non-accelerating inflation rate of unemployment).
+    \end{definition}
+
+    \vspace{0.2cm}
+    \textbf{What determines $u_n$?} :
+
+    \vspace{0.1cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textcolor{secondary}{\textbf{Factors increasing $u_n$:}}
+            \footnotesize
+            \begin{itemize}
+                \item $\uparrow z$: more generous unemployment benefits
+                \item $\uparrow z$: stronger employment protection
+                \item $\uparrow m$: higher markups (less competition)
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textcolor{accent}{\textbf{Factors decreasing $u_n$:}}
+            \footnotesize
+            \begin{itemize}
+                \item $\downarrow z$: weaker benefits (lower reservation wage)
+                \item $\downarrow m$: more competitive product markets
+                \item Better matching (job search efficiency)
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% EFFECT OF UNEMPLOYMENT BENEFITS
+% ============================================
+\begin{frame}{Effect of Higher Unemployment Benefits}
+    \small
+    Benefits $\uparrow$ $\Rightarrow$ $z \uparrow$ $\Rightarrow$ WS shifts \textbf{up}.
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \includegraphics[width=\textwidth, height=0.62\textheight, keepaspectratio]{Fig7.7.jpg}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \scriptsize
+            \textbf{Why does $u_n$ rise?}
+            \begin{enumerate}
+                \item Higher benefits make unemployment less painful
+                \item WS shifts up --- higher wage demands at any $u$
+                \item At old $u_n$: WS $>$ PS, so $u$ must rise
+                \item Higher $u$ weakens bargaining power until WS = PS
+            \end{enumerate}
+             
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% EFFECT OF MARKUP
+% ============================================
+\begin{frame}{Effect of a Higher Markup}
+    \small
+    Market power $\uparrow$ $\Rightarrow$ $m \uparrow$ $\Rightarrow$ PS shifts \textbf{down}.
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \centering
+           \includegraphics[width=\textwidth, height=0.62\textheight, keepaspectratio]{Fig7.8.jpg}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \scriptsize
+            \textbf{Why does $u_n$ rise?}
+            \begin{enumerate}
+                \item Higher $m$: firms can afford less in real terms
+                \item PS shifts down
+                \item At old $u_n$: WS $>$ PS$'$, wages ``too high''
+                \item $u$ rises until WS meets PS$'$
+            \end{enumerate}
+            \begin{keyconcept}
+                \scriptsize Competition policy can \textbf{lower} $u_n$ by reducing markups.
+            \end{keyconcept}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% NZ APPLICATION: NAIRU
+% ============================================
+%\begin{frame}{Real-World Application: NZ and the Natural Rate}
+   % \small
+ %   \begin{realworld}
+ %       \textbf{NZ's natural rate of unemployment:}
+  %      \footnotesize
+  %      I estimate  NZ's natural rate of unemployment at around \textbf{4--4.5\%}.
+ %       \begin{itemize}
+  %          \item NZ unemployment hit a record low of \textbf{3.2\%} in 2022 --- below $u_n$, fuelling wage and price pressures
+   %         \item Aggressive OCR hikes (2022--23) were partly aimed at pushing $u$ back toward $u_n$
+  %          \item By 2024, $u \approx 4.8\%$ --- above $u_n$, with inflation falling back toward target
+    %    \end{itemize}
+   % \end{realworld}
+
+   % \vspace{0.1cm}
+ %   \begin{discussion}
+  %      \small If $u < u_n$: what happens to wages? To prices? How should the RBNZ respond?
+  %  \end{discussion}
+% \end{frame}
+
+% ============================================
+% NATURAL LEVEL OF OUTPUT
+% ============================================
+\begin{frame}{From Natural Rate to Natural (or the Potential) Level of Output}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \textbf{Step-by-step:}
+            \footnotesize
+            \begin{enumerate}
+                \item Labor force $L$ is given
+                \item $u_n$ $\Rightarrow$ $N_n = (1 - u_n) \cdot L$
+                \item $\bar{Y} = A \cdot N_n = A(1 - u_n)L$
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \begin{importanteq}
+                \[ \bar{Y} = A(1 - u_n) L \]
+            \end{importanteq}
+        \end{column}
+    \end{columns}
+    \begin{keyconcept}
+        Higher $u_n$ (from $\uparrow z$ or $\uparrow m$) \textbf{reduces} $\bar{Y}$. Supply-side reforms lowering $u_n$ raise potential output.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% SECTION 7.6: WHERE WE GO FROM HERE
+% ============================================
+\begin{frame}{Section 7.6: Where We Go from Here}
+    \small
+    \textbf{Key results (assuming $P = P^e$):}
+    \begin{itemize}
+        \item Labor market equilibrium $\Rightarrow$ natural rate $u_n$
+        \item $u_n$ depends on $z$ (institutions) and $m$ (market power)
+        \item Associated with $u_n$ is a \textbf{natural level of output} $\bar{Y}$
+    \end{itemize}
+
+    \vspace{0.1cm}
+    \textbf{What comes next:}
+    \begin{itemize}
+        \item In the \textbf{short run}, $P \neq P^e$ is possible
+        \item When $P \neq P^e$: $u \neq u_n$ and $Y \neq \bar{Y}$
+    \end{itemize}
+
+    \begin{keyconcept}
+        In the \textbf{medium run}, $P = P^e$ on average $\Rightarrow$ economy gravitates back to $u_n$ and $\bar{Y}$. \textbf{Chapter 8} builds this into the IS-LM-PC model.
+    \end{keyconcept}
+\end{frame}
+
+% ============================================
+% SUMMARY
+% ============================================
+\begin{frame}{Chapter Summary}
+    \small
+    \begin{enumerate}
+        \item \textbf{Labor market flows} are large. A given unemployment rate can hide an active or a sclerotic market.
+
+        \item \textbf{Wages} depend on expected prices $P^e$, unemployment $u$, and institutional factors $z$:
+        \[ W = P^e \cdot F(u, z)  \]
+
+        \item \textbf{Prices} are set as a markup over wages: $P = (1+m)W$ $\Rightarrow$ PS relation: $W/P = 1/(1+m)$
+
+        \item \textbf{Natural rate of unemployment} $u_n$: where WS meets PS:
+        \[ F(u_n, z) = \frac{1}{1+m} \]
+
+        \item $u_n$ rises with $\uparrow z$ (benefits/protection) and $\uparrow m$ (markups)
+
+        \item When $u < u_n$: wage pressures build $\Rightarrow$ inflation. When $u > u_n$: disinflationary pressure.
+    \end{enumerate}
+\end{frame}
+
+% ============================================
+% PRACTICE PROBLEMS
+% ============================================
+\begin{frame}{Practice Problem 1}
+    \begin{practice}
+        Suppose the wage-setting relation is $W/P = 1 - \alpha u + z$ and the price-setting relation is $W/P = 1/(1+m)$.
+
+        \vspace{0.1cm}
+        \begin{enumerate}
+            \item Solve for the natural rate of unemployment $u_n$ in terms of $\alpha$, $z$, and $m$.
+            \item If unemployment benefits increase (raising $z$ from 0.1 to 0.2) and $\alpha = 2$, $m = 0.1$: what happens to $u_n$?
+            \item Interpret the result: why does higher $z$ increase $u_n$?
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \footnotesize
+    \textbf{Solutions:} (1) Set WS = PS: $1 - \alpha u_n + z = \frac{1}{1+m}$ $\Rightarrow$ $u_n = \frac{z + 1 - \frac{1}{1+m}}{\alpha} = \frac{z + \frac{m}{1+m}}{\alpha}$.
+    \quad (2) $u_n = \frac{0.1 + 0.1/1.1}{2} \approx 9.5\%$ rises to $\frac{0.2 + 0.1/1.1}{2} \approx 14.5\%$.
+    \quad (3) Higher benefits raise workers' reservation wage, pushing up wage demands --- more unemployment needed to bring wages back to what firms can afford.
+\end{frame}
+
+\begin{frame}{Practice Problem 2}
+    \small
+    \begin{practice}
+        Using the WS--PS diagram, show and explain what happens to the natural rate of unemployment if:
+
+        \vspace{0.1cm}
+        \begin{enumerate}
+            \item A new regulation makes it harder for firms to fire workers (stronger employment protection)
+            \item A government introduces a tougher competition policy that reduces firm markups
+            \item Both changes happen simultaneously
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \footnotesize
+    \textbf{Solutions:} (1) $z \uparrow$ (workers have more bargaining power as firing is costly) $\Rightarrow$ WS shifts up $\Rightarrow$ $u_n$ rises. (2) $m \downarrow$ $\Rightarrow$ PS shifts up (firms can afford to pay more) $\Rightarrow$ $u_n$ falls. (3) The two effects work in \textit{opposite} directions --- net effect depends on magnitudes.
+\end{frame}
+
+\begin{frame}{Practice Problem 3}
+    \small
+    \begin{practice}
+        In 2022, NZ's unemployment rate fell to 3.2\%, well below the RBNZ's estimated natural rate of $\sim$4.5\%.
+
+        \vspace{0.1cm}
+        \begin{enumerate}
+            \item In the WS--PS framework, what was happening to real wages in 2022?
+            \item Why might this lead to rising inflation?
+            \item What does this imply about the real interest rate the RBNZ needed to set?
+        \end{enumerate}
+    \end{practice}
+
+    \pause
+    \footnotesize
+    \textbf{Solutions:} (1) With $u < u_n$, the WS curve lies \textit{above} the PS line --- workers demand higher real wages than firms can afford, so nominal wages are being bid up. (2) Firms pass on higher labour costs as higher prices $\Rightarrow$ inflation. (3) To slow the economy and push $u$ back toward $u_n$, the RBNZ needed to raise the real interest rate above neutral (tighten monetary policy).
+\end{frame}
+
+% ============================================
+% END SLIDE
+% ============================================
+\begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.5cm]
+        {\Large\textbf{End of Chapter 7}}\\[0.3cm]
+        {\large\textcolor{secondary}{Next: Chapter 8 --- The IS-LM-PC Model}}\\[0.5cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+\end{frame}
+
+\end{document}

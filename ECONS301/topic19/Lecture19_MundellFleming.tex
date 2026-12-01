@@ -1,0 +1,552 @@
+% ==============================================================================
+% Lecture19_MundellFleming.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 19
+% Output, the Interest Rate, and the Exchange Rate
+%
+% University of Waikato -- ECONS301: Macroeconomics
+% Colour scheme matches econs301-template.sty
+%
+% Compiled: xelatex (3-pass)
+%   cd Slides && TEXINPUTS=../Preambles;; xelatex -interaction=nonstopmode Lecture19_MundellFleming.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes, decorations.pathreplacing}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% TIKZ STYLES
+% ============================================
+\tikzset{
+    axis/.style={-{Stealth}, thick, primary},
+    curve/.style={thick, secondary},
+    curve2/.style={thick, accent},
+    shift arrow/.style={-{Stealth}, thick, success, dashed},
+    equilibrium/.style={fill=accent, draw=accent, circle, inner sep=2pt},
+}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newenvironment{importanteq}{%
+    \begin{alertblock}{\textbf{Key Equation}}}{\end{alertblock}}
+
+\newenvironment{thinkaboutit}{%
+    \begin{block}{\textbf{Think About It}}}{\end{block}}
+
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{\end{block}}
+
+\newenvironment{realworld}{%
+    \begin{exampleblock}{\textbf{Real-World Application}}}{\end{exampleblock}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Output, the Interest Rate, and the Exchange Rate}
+\subtitle{Chapter 19}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 19}{Output, the Interest Rate, and the Exchange Rate}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Part I: The Mundell-Fleming Model}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              The open-economy IS relation
+        \item[\textcolor{secondary}{\textbullet}]
+              Financial markets and interest parity
+        \item[\textcolor{secondary}{\textbullet}]
+              IS--LM--IP equilibrium
+      \end{itemize}
+      \vspace{0.6em}
+      \textbf{\textcolor{primary}{Part II: Policy in an Open Economy}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              Monetary policy: the exchange rate channel
+        \item[\textcolor{secondary}{\textbullet}]
+              Fiscal policy: two scenarios
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Part III: Fixed Exchange Rates}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              Exchange rate regimes
+        \item[\textcolor{secondary}{\textbullet}]
+              Losing monetary independence under a peg
+        \item[\textcolor{secondary}{\textbullet}]
+              Focus: German reunification and the EMS
+      \end{itemize}
+      \vspace{0.6em}
+      \begin{block}{Key question}
+        How does opening the economy to capital flows change the
+        effects of monetary and fiscal policy?
+      \end{block}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Motivation}
+  \begin{itemize}
+    \item In Chapter 18, we treated the exchange rate as a \textbf{policy
+          instrument} available to the government.
+    \vspace{0.3em}
+    \item In reality, the exchange rate is \textbf{determined in the foreign
+          exchange market} --- it is an endogenous variable, not a choice.
+    \vspace{0.3em}
+    \item This chapter examines equilibrium in both the \textbf{goods market}
+          and \textbf{financial markets} (including the foreign exchange market).
+    \vspace{0.3em}
+    \item The resulting model --- the \textbf{Mundell-Fleming model} --- extends
+          the IS--LM framework to an open economy.
+  \end{itemize}
+
+
+
+
+\end{frame}
+
+% ==============================================================================
+\section{19.1 Equilibrium in the Goods Market}
+% ==============================================================================
+
+\sectionframe{Section 19.1}{Equilibrium in the Goods Market}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{The Open-Economy IS Relation}
+
+  Recall from Chapter 18:
+  \[
+    Y = C(Y-T) + I(Y,i) + G + NX(Y,\,Y^*,\,\varepsilon)
+  \]
+
+  \vspace{0.3em}
+  \textbf{Short-run simplification:} assume $P = P^* = 1$, so
+  $\varepsilon = EP/P^* = E$.
+
+  \begin{importanteq}
+    \[
+      Y = C(Y-T) + I(Y,i) + G + NX(Y,\,Y^*,\,E)
+    \]
+  \end{importanteq}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item Output $Y$ depends \textbf{negatively} on $i$:
+          higher interest rate $\Rightarrow$ lower investment $\Rightarrow$ lower $Y$.
+    \item Output $Y$ depends \textbf{negatively} on $E$:
+          higher $E$ (appreciation) $\Rightarrow$ lower $NX$ $\Rightarrow$ lower $Y$.
+  \end{itemize}
+
+  \vspace{0.3em}
+  \footnotesize The assumption $P = P^* = 1$ is appropriate in the short run
+  when prices are sticky.
+\end{frame}
+
+% ==============================================================================
+\section{19.2 Equilibrium in Financial Markets}
+% ==============================================================================
+
+\sectionframe{Section 19.2}{Equilibrium in Financial Markets}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=32]{The Interest Parity Condition}
+
+  From Chapter 17, the arbitrage condition across domestic and foreign bonds:
+  \[
+    1 + i_t = (1 + i_t^*)\,\frac{E_t}{E_{t+1}^{e}}
+  \]
+
+  Rearranging:
+  \[
+    E_t = \frac{1 + i_t}{1 + i_t^*}\,E_{t+1}^{e}
+  \]
+
+  Taking the expected future exchange rate $\bar{E}^e$ as \textbf{given} for now:
+
+  \begin{importanteq}
+    \[
+      E_t = \frac{1 + i_t}{1 + i_t^*}\,\bar{E}^{e}
+    \]
+  \end{importanteq}
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item $\uparrow i$ $\Rightarrow$ $\uparrow E$ \quad
+          (higher domestic rate $\Rightarrow$ capital inflows $\Rightarrow$
+          currency \textbf{appreciates})
+    \item $\uparrow i^*$ $\Rightarrow$ $\downarrow E$ \quad
+          (higher foreign rate $\Rightarrow$ capital outflows $\Rightarrow$
+          currency \textbf{depreciates})
+    \item $\uparrow \bar{E}^e$ $\Rightarrow$ $\uparrow E$ \quad
+          (higher expected future rate $\Rightarrow$ currency appreciates today)
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{The Interest Parity Relation}
+
+  \begin{columns}[T]
+  \begin{column}{0.50\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]%
+        {Fig19_1.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \small
+    \begin{itemize}
+      \item The \textbf{IP relation} is upward sloping: a higher domestic
+            interest rate leads to a higher (appreciated) exchange rate.
+    \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+\section{19.3 Putting Goods and Financial Markets Together}
+% ==============================================================================
+
+\sectionframe{Section 19.3}{Putting Goods and Financial Markets Together}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=27]{The Mundell-Fleming Model}
+
+  Two equations determine $Y$ and $i$; the IP relation then gives $E$:
+
+  \begin{columns}[T]
+  \begin{column}{0.50\textwidth}
+    \begin{block}{\textbf{IS (open economy)}}
+      \[
+        Y = C(Y-T) + I(Y,i) + G + NX(Y,Y^*,E)
+      \]
+      Output falls when $i$ rises (directly via $I$, and indirectly
+      via the appreciation of $E$).\\[0.4em]
+      $\Rightarrow$ IS is \textbf{flatter} than in the closed economy.
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{\textbf{LM}}
+      \[
+        i = \bar{i}
+      \]
+      The central bank sets the policy rate; the LM is
+      \textbf{horizontal} at $\bar{i}$.
+    \end{block}
+    \vspace{0.3em}
+    \begin{block}{\textbf{IP (interest parity)}}
+      \[
+        E_t = \frac{1 + i_t}{1 + i_t^*}\,\bar{E}^{e}
+      \]
+      Gives the exchange rate once $i$ is determined.
+    \end{block}
+  \end{column}
+  \end{columns}
+
+  \vspace{0.3em}
+  \footnotesize An increase in $i$ reduces $Y$ through two channels:
+  (1) lower investment, and (2) appreciation of $E$ $\Rightarrow$ lower $NX$.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{IS--LM in the Open Economy}
+  \begin{center}
+    \includegraphics[width=\textwidth, height=0.78\textheight, keepaspectratio]%
+      {Fig19_2.jpg}
+  \end{center}
+\end{frame}
+
+% ==============================================================================
+\section{19.4 The Effects of Policy in an Open Economy}
+% ==============================================================================
+
+\sectionframe{Section 19.4}{The Effects of Policy in an Open Economy}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Monetary Policy: Increase in the Interest Rate}
+
+  \begin{columns}[T]
+  \begin{column}{0.55\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]%
+        {Fig19_3.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \small
+    The central bank raises $i$ to $i'$:
+    \begin{enumerate}
+      \item \textbf{LM shifts up.} New equilibrium at $A'$: output falls
+            $Y \to Y'$.
+      \vspace{0.3em}
+      \item \textbf{Exchange rate appreciates.} Higher $i$ attracts
+            capital inflows $\Rightarrow$ $E$ rises to $E'$.
+      \vspace{0.3em}
+      \item The appreciation reinforces the output fall via lower $NX$.
+    \end{enumerate}
+    \vspace{0.3em}
+    \begin{keyconcept}
+      \footnotesize In an open economy, monetary tightening reduces output
+      \textbf{more} than in the closed economy --- appreciation is an
+      additional contractionary channel.
+    \end{keyconcept}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Fiscal Policy: Unchanged Interest Rate}
+
+  \begin{columns}[T]
+  \begin{column}{0.55\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]%
+        {Fig19_4.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \small
+    Government increases spending $\Delta G > 0$; central bank
+    \textbf{holds $i$ constant}:
+    \begin{enumerate}
+      \item \textbf{IS shifts right.} Equilibrium moves $A \to A'$;
+            output rises $Y \to Y'$.
+      \vspace{0.3em}
+      \item \textbf{Exchange rate unchanged.} Because $i$ is unchanged,
+            the IP relation gives the same $E = \bar{E}^e$.
+    \end{enumerate}
+    \vspace{0.3em}
+  
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Fiscal Policy: With Interest Rate Response}
+
+  \begin{columns}[T]
+  \begin{column}{0.55\textwidth}
+    \begin{center}
+      \includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]%
+        {Fig19_4b.jpg}
+    \end{center}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \small
+    If fiscal expansion pushes $Y > Y_n$ (inflationary), the central bank
+    \textbf{raises $i$}:
+    \begin{enumerate}
+      \item IS shifts right ($\Delta G > 0$).
+      \vspace{0.3em}
+      \item LM shifts up (central bank raises $i$).
+      \vspace{0.3em}
+      \item \textbf{Exchange rate appreciates.} Higher $i$ leads to
+            capital inflows $\Rightarrow$ $E \uparrow$.
+      \vspace{0.3em}
+      \item Appreciation partially \textbf{crowds out} net exports,
+            limiting the output expansion.
+    \end{enumerate}
+    \vspace{0.3em}
+    
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+\section{19.5 Fixed Exchange Rates}
+% ==============================================================================
+
+\sectionframe{Section 19.5}{Fixed Exchange Rates}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Exchange Rate Regimes}
+
+  \begin{itemize}
+    \item \textbf{Flexible exchange rates}: the exchange rate is determined by
+          the market. Examples: USA, UK, Japan, Canada, New Zealand.
+    \vspace{0.3em}
+    \item \textbf{Fixed (pegged) exchange rates}: the central bank commits to
+          maintaining a specific rate against another currency or basket.
+          \begin{itemize}
+            \item E.g.\ Argentina pegged the peso at 1:1 to the USD (1991--2001) (`a hard peg').
+            \item e.g. the Danish krone tied to within 2.25\% of the euro.
+            \item Some countries peg to a basket of currencies.
+            \item Also adopt a crawling peg: slow adjustment to a new fixed rate/target.
+          \end{itemize}
+    \vspace{0.3em}
+    \item \textbf{Currency union}: countries share a common currency, reduce
+          exchange rate uncertainty.
+          \begin{itemize}
+            \item CFA Franc (West and Central Africa).
+            \item Euro adopted January 1, 1999.
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=36]{Monetary Policy Under Fixed Exchange Rates}
+
+Recall the IP relation:
+  \[ E_t = \frac{1 + i_t}{1 + i_t^*}\,\bar{E}^{e}_{t+1} \]
+
+  Under a fixed exchange rate,  $E = \bar{E}^{e}_{t+1}$.
+
+  \vspace{0.3em}
+  Substituting into the interest parity condition:
+  \[
+      E = \frac{1 + i_t}{1 + i_t^*}\,E
+  \]
+  which implies
+    \[
+       \frac{1 + i_t}{1 + i_t^*} = 1
+    \]
+   or
+    \[
+      i = i^*
+    \]
+   
+
+  \vspace{0.3em}
+  \begin{itemize}
+    \item Under a \textbf{fixed exchange rate with perfect capital mobility},
+          the domestic interest rate must equal the foreign interest rate.
+    \vspace{0.3em}
+    \item The central bank \textbf{loses monetary policy} as an instrument ---
+          it must set $i = i^*$ to defend the peg.
+    \vspace{0.3em}
+    \item Fiscal policy remains effective under fixed exchange rates.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{Focus: German Reunification and the EMS}
+ European Monetary System (EMS), 1978--1998: currencies
+                  maintained within narrow bands around a central parity.
+  German reunification (1990) led to a surge in demand and a sharp rise in
+  German interest rates.
+
+  \vspace{0.3em}
+  Under the EMS fixed exchange rate regime, other member countries
+  \textbf{had to match German rates} to defend their pegs
+  $\Rightarrow$ contractionary for France, Belgium, and others.
+
+  \vspace{0.3em}
+  \begin{center}
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{Nominal interest rate (\%)}}
+    & \multicolumn{3}{c}{\textbf{GDP growth (\%)}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \textbf{Country} & 1990 & 1991 & 1992 & 1990 & 1991 & 1992 \\
+    \midrule
+    Germany & 8.5 & 9.2 & 9.5 & 5.7 & 4.5 & 2.1 \\
+    France  & 10.3 & 9.6 & 10.3 & 2.5 & 0.7 & 1.4 \\
+    Belgium & 9.6 & 9.4 & 9.4 & 3.3 & 2.1 & 0.8 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \footnotesize \textit{Source:} OECD Economic Outlook.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+ 
+
+% ==============================================================================
+\end{document}
+% ==============================================================================

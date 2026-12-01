@@ -1,0 +1,632 @@
+% ==============================================================================
+% Lecture20_ExchangeRateRegimes.tex
+% Blanchard, Macroeconomics (8th ed.), Chapter 20
+% Exchange Rate Regimes
+%
+% University of Waikato -- ECONS301: Macroeconomics
+%
+% Convention (CLAUDE.md):
+%   E   = units of foreign currency per 1 unit of domestic  (E↑ = appreciation)
+%   ε   = EP/P*  (ε↑ = real appreciation → NX↓)
+%   IP  : i ≈ i* − (E^e_{t+1} − E_t)/E_t
+%
+% Compiled: xelatex -interaction=nonstopmode Lecture20_ExchangeRateRegimes.tex
+% ==============================================================================
+
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes, decorations.pathreplacing}
+
+% ============================================
+% COLOUR SCHEME
+% ============================================
+\definecolor{primary}{RGB}{45, 62, 80}
+\definecolor{secondary}{RGB}{52, 152, 219}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{success}{RGB}{46, 204, 113}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darktext}{RGB}{44, 62, 80}
+\definecolor{mutedtext}{RGB}{127, 140, 141}
+
+\hypersetup{colorlinks=true, urlcolor=secondary, linkcolor=secondary, citecolor=secondary}
+
+% ============================================
+% BEAMER THEME
+% ============================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.3cm}
+    \textcolor{primary}{\large\textbf{\insertframetitle}}
+    \par
+    \textcolor{mutedtext}{\small\insertframesubtitle}
+    \vspace{0.2cm}
+    \textcolor{secondary}{\rule{\textwidth}{0.5pt}}
+}
+
+\setbeamertemplate{itemize item}{\textcolor{secondary}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{mutedtext}{\textendash}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{mutedtext}{\textasteriskcentered}}
+\setbeamertemplate{enumerate item}{\textcolor{secondary}{\insertenumlabel.}}
+
+\setbeamercolor{block title}{fg=white, bg=primary}
+\setbeamercolor{block body}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{fg=darktext, bg=lightgray}
+\setbeamercolor{block title example}{fg=white, bg=success}
+\setbeamercolor{block body example}{fg=darktext, bg=lightgray}
+
+\setbeamertemplate{footline}{
+    \hfill
+    \textcolor{mutedtext}{\footnotesize\insertframenumber/\inserttotalframenumber}
+    \hspace{0.5cm}\vspace{0.3cm}
+}
+
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ============================================
+% TIKZ STYLES
+% ============================================
+\tikzset{
+    axis/.style={-{Stealth}, thick, primary},
+    curve/.style={thick, secondary},
+    curve2/.style={thick, accent},
+    shift arrow/.style={-{Stealth}, thick, success, dashed},
+    equilibrium/.style={fill=accent, draw=accent, circle, inner sep=2pt},
+}
+
+% ============================================
+% CUSTOM ENVIRONMENTS
+% ============================================
+\newenvironment{importanteq}{%
+    \begin{alertblock}{\textbf{Key Equation}}}{\end{alertblock}}
+
+\newenvironment{keyconcept}{%
+    \begin{block}{\textbf{Key Concept}}}{\end{block}}
+
+% Chapter title command
+\newcommand{\chaptertitle}[2]{%
+    \begin{frame}[plain]
+        \vfill\centering
+        \textcolor{primary}{\Huge\textbf{#1}}
+        \vspace{0.5cm}
+
+        \textcolor{secondary}{\Large #2}
+        \vfill
+        \textcolor{mutedtext}{\small ECONS301: Macroeconomics}
+    \end{frame}}
+
+% Section divider command
+\newcommand{\sectionframe}[2]{%
+    \begin{frame}
+    \vfill
+    \begin{center}
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}\\[0.4cm]
+        {\Large\textbf{#1}}\\[0.2cm]
+        {\large\textcolor{secondary}{#2}}\\[0.4cm]
+        \textcolor{primary}{\rule{0.75\textwidth}{0.8pt}}
+    \end{center}
+    \vfill
+    \end{frame}}
+
+% ============================================
+% METADATA
+% ============================================
+\title{Exchange Rate Regimes}
+\subtitle{Chapter 20}
+\author{ECONS301: Macroeconomics}
+\date{}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+\chaptertitle{Chapter 20}{Exchange Rate Regimes}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=8]{Lecture Overview}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Part I: Fixed Exchange Rates}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              The Medium Run --- how fixed rates adjust through prices
+        \item[\textcolor{secondary}{\textbullet}]
+              Exchange Rate Crises --- speculative attacks and the
+              government's dilemma
+      \end{itemize}
+      \vspace{0.6em}
+      \textbf{\textcolor{primary}{Part II: Flexible Exchange Rates}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              The exchange rate as a forward-looking asset price
+        \item[\textcolor{secondary}{\textbullet}]
+              Why flexible rates are volatile
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\textcolor{primary}{Part III: Choosing a Regime}}
+      \begin{itemize}
+        \item[\textcolor{secondary}{\textbullet}]
+              Optimal currency areas --- Mundell's criteria
+        \item[\textcolor{secondary}{\textbullet}]
+              Hard pegs: dollarisation and currency boards
+        \item[\textcolor{secondary}{\textbullet}]
+              Case study: Argentina's currency board
+      \end{itemize}
+      \vspace{0.6em}
+      \begin{block}{Key question}
+        There is no perfect exchange rate regime.  Both fixed and flexible
+        exchange rates have advantages and shortcomings.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=5]{Introduction}
+
+  \begin{itemize}
+    \item During the \textbf{Bretton Woods} period between 1944 and 1972, a
+          number of countries adopted a system of fixed exchange rates, with
+          all member countries other than the United States fixing the price
+          of their currency in terms of the dollar.
+    \vspace{0.3em}
+    \item Since then, the world has been characterised by many exchange rate
+          arrangements.
+    \vspace{0.3em}
+    \item Which exchange rate regime to choose is the issue of this chapter.
+  \end{itemize}
+
+  
+
+\end{frame}
+
+% ==============================================================================
+\section{The Medium Run}
+% ==============================================================================
+
+\sectionframe{The Medium Run}{How Fixed Exchange Rates Adjust through Prices}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=18]{Real Exchange Rate Adjustment}
+
+  Recall the real exchange rate (Chapter 18):
+  \[
+    \varepsilon \;=\; \frac{E\,P}{P^*}
+  \]
+  where $E$ = units of foreign currency per unit of domestic currency, $P$ = domestic
+  price level, $P^*$ = foreign price level.
+  ($\varepsilon\uparrow$ = real appreciation $\Rightarrow$ NX$\downarrow$.)
+
+  \vspace{0.3em}
+
+  The real exchange rate can adjust either:
+  \begin{itemize}
+    \item Through a \textbf{change in the nominal exchange rate $E$}: if the
+          domestic and foreign price levels do not change in the short run,
+          this is the only way to adjust the real exchange rate in the short
+          run.
+    \vspace{0.3em}
+    \item Through a \textbf{change in the domestic price level relative to the
+          foreign price level}: in the medium run, as prices adjust, this
+          option is open even to a country with a fixed nominal exchange rate.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=12]{Output under a Fixed Exchange Rate}
+
+  Goods-market equilibrium in an open economy with a fixed exchange rate
+  (equation 20.1):
+  \[
+    Y = C(Y - T) + I(Y, i^{*} - \pi^{e}) + G + NX\left(Y, Y^{*}, \frac{\bar{E}P}{P^{*}}\right)
+  \]
+
+  Demand and output depend:
+  \begin{itemize}
+    \item \textbf{Negatively} on the real exchange rate $\varepsilon$
+          (higher $\varepsilon$ = real appreciation $\Rightarrow$
+          exports less competitive $\Rightarrow$ NX$\downarrow$)
+    \item \textbf{Positively} on government spending $G$ and
+          \textbf{negatively} on taxes $T$
+    \item \textbf{Negatively} on the domestic real interest rate $r$
+    \item \textbf{Positively} on foreign output $Y^*$ through the effect
+          on exports
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=18]{Price Adjustment in the Medium Run}
+
+  The Phillips curve relation in the medium run:
+  \[
+    \pi_t \;=\; \pi^* \;+\;\frac{\alpha}{L}(Y_t - Y_n)
+  \]
+
+  Assume a similar inflation target $\pi^*$ in both countries, so that:
+  \begin{itemize}
+    \item If two economies are operating at potential, inflation rates are
+          equal, relative prices remain constant, and so does the real
+          exchange rate.
+    \vspace{0.3em}
+    \item If $Y_t < Y_n$, then $\pi_t < \pi^*$ --- domestic inflation is
+          lower than foreign inflation.
+    \vspace{0.3em}
+    \item Domestic prices rise more slowly than foreign prices:
+          $P$ grows slower than $P^*$, so $\varepsilon = EP/P^*$
+          \textbf{falls} (real depreciation) $\Rightarrow$ NX$\uparrow$
+          $\Rightarrow$ $Y$ rises back toward $Y_n$.
+  \end{itemize}
+
+  \begin{block}{}
+    In the medium run, output returns to potential and domestic inflation
+    equals foreign inflation --- even under a fixed nominal exchange rate.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=18]{Fixed Rates in the Medium Run: Key Results}
+
+  \begin{itemize}
+    \item In the \textbf{short run}, a fixed nominal exchange rate implies
+          a fixed real exchange rate.
+    \vspace{0.4em}
+    \item In the \textbf{medium run}, the real exchange rate can adjust
+          even if the nominal exchange rate is fixed.
+    \vspace{0.4em}
+    \item This adjustment is achieved through movements in the
+          \textbf{relative price levels} over time.
+    \vspace{0.4em}
+    \item If a country fixes its nominal exchange rate at ``too high a
+          level'' (i.e.\ domestic goods are uncompetitive at the pegged
+          rate), the adjustment is \textbf{deflationary}: below-potential
+          output is required until prices fall enough to restore
+          competitiveness.
+  \end{itemize}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Focus: Britain's Return to the Gold Standard}
+
+  \begin{itemize}
+    \item The gold standard fixed each country's currency price in terms of
+          gold --- implying fixed bilateral exchange rates.  Britain was on
+          the gold standard from 1870 until World War~I.
+    \vspace{0.3em}
+    \item In \textbf{1925}, Britain decided to return to the gold standard
+          at the \textbf{pre-war parity}.
+    \vspace{0.3em}
+    \item As Keynes predicted, because British prices had increased more
+          than foreign prices during the war, Britain faced a
+          \textbf{real appreciation} at the pre-war nominal rate:
+          $\varepsilon = EP/P^*$ was too high $\Rightarrow$ exports
+          uncompetitive.
+    \vspace{0.3em}
+    \item Britain remained in \textbf{recession for the rest of the decade}
+          while other countries were growing.
+  \end{itemize}
+
+  \vspace{0.2em}
+  \begin{exampleblock}{Keynes's argument}
+    In \textit{The Economic Consequences of Mr.\ Churchill} (1925), Keynes
+    argued that if Britain were going to return to the gold standard, it
+    should have done so at a \emph{lower} nominal exchange rate than the
+    pre-war rate --- one consistent with the higher post-war price level.
+  \end{exampleblock}
+
+\end{frame}
+
+% ==============================================================================
+\section{Exchange Rate Crises}
+% ==============================================================================
+
+\sectionframe{Exchange Rate Crises}{Speculative Attacks on Fixed Regimes}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Devaluation Expectations and Interest Rates}
+
+  To \textbf{let a currency float} is to allow a move from a fixed to a
+  flexible exchange rate regime (typically accompanied by a depreciation).
+
+  \vspace{0.3em}
+  Recall the interest parity condition (Chapter 19):
+  \[
+    i_t \;\approx\; i_t^* \;-\; \frac{E_{t+1}^{e} - E_t}{E_t}
+  \]
+
+  Under a \textbf{credible peg}, $E_{t+1}^e = E_t = \bar{E}$, so $i_t = i_t^*$.
+
+  \vspace{0.3em}
+  Now suppose financial markets begin to \textbf{believe a devaluation
+  (depreciation) may be coming}: $E_{t+1}^e < E_t$.
+
+  \[
+    \frac{E_{t+1}^{e} - E_t}{E_t} < 0
+    \quad\Longrightarrow\quad
+    i_t \;>\; i_t^*
+  \]
+
+  Maintaining the exchange rate then requires a \textbf{large increase in the
+  domestic interest rate} --- which is contractionary.
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{The Government's Dilemma}
+
+  Faced with expectations of a devaluation, the government has two options:
+
+  \vspace{0.4em}
+
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Option 1: Give in and devalue}
+        \begin{itemize}
+          \item Allow $E$ to fall (depreciate)
+          \item Validates market expectations
+          \item Loss of credibility for future commitments
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Option 2: Fight and maintain the parity}
+        \begin{itemize}
+          \item Raise $i$ sharply to satisfy IP condition
+          \item Maintain $E = \bar{E}$
+          \item Cost: high interest rates and a potential recession
+          \item Requires large foreign-reserve sales
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\section{Exchange Rates under Flexible Regimes}
+% ==============================================================================
+
+\sectionframe{Exchange Rates under Flexible Regimes}{Volatility and Forward-Looking Markets}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=35]{The Exchange Rate as a Forward-Looking Price}
+
+  Start from the interest parity condition:
+  \[
+    i_t \;\approx\; i_t^* \;-\; \frac{E_{t+1}^{e} - E_t}{E_t}
+  \]
+
+  Rearranging to express the \textbf{expected future exchange rate}:
+  \[
+    E_{t} \;\approx\; E_{t+1}^{e}\;\cdot\; \frac{1 + i_t}{1 + i^* _t}
+  \]
+
+  
+ 
+   Apply the one-period result repeatedly:
+  \begin{align*}
+    E_{t+1} &\;\approx\; E_{t+2}^{e}\;\cdot\; \frac{1 + i_{t+1}}{1 + i^*_{t+1}} \\[4pt]
+    E_{t+2} &\;\approx\; E_{t+3}^{e}\;\cdot\; \frac{1 + i_{t+2}}{1 + i^*_{t+2}}
+  \end{align*}
+
+  Chaining $n$ periods and solving for $E_t$ gives equation (20.5):
+  \[
+    E_t \;=\;
+    \frac{(1+i_t)(1+i_{t+1}^{e})\cdots(1+i_{t+n-1}^{e})}%
+         {(1+i_t^{*})(1+i_{t+1}^{*e})\cdots(1+i_{t+n-1}^{*e})}
+    \;\cdot\; E_{t+n}^{e}
+    \tag{20.5}
+  \]
+\end{frame}
+\begin{frame}[shrink=26]{The Exchange Rate as a Forward-Looking Price}
+  Today's exchange rate depends on:
+  \begin{enumerate}
+    \item Current and expected future \textbf{domestic} interest rates
+          $i_t, i_{t+1}^e, \ldots$
+    \item Current and expected future \textbf{foreign} interest rates
+          $i_t^*, i_{t+1}^{*e}, \ldots$
+    \item The \textbf{expected exchange rate far in the future},
+          $E_{t+n}^{e}$
+  \end{enumerate}
+
+ \begin{block}{}
+    Today's exchange rate already embeds \emph{all} expected future interest
+    rates.  The exchange rate is a \textbf{forward-looking asset price},
+    just like a stock or bond.
+  \end{block}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Why Flexible Rates Are Volatile}
+
+  Implications of equation (20.5):
+
+  \begin{itemize}
+    \item \textbf{The level of today's exchange rate moves one-for-one with
+          the future expected exchange rate $E_{t+n}^e$}.  Any revision to
+          long-run beliefs produces an immediate large level shift.
+    \vspace{0.3em}
+    \item \textbf{Today's exchange rate moves when expected future interest
+          rates move in either country.}  Even distant future policy changes
+          matter today.
+    \vspace{0.3em}
+    \item \textbf{Because today's exchange rate moves with any change in
+          expectations, the exchange rate will be volatile} --- i.e.\ move
+          frequently and perhaps by large amounts.
+    \vspace{0.3em}
+    \item A country that operates under flexible exchange rates must accept
+          the fact that it will be exposed to
+          \textbf{substantial exchange rate fluctuations} over time.
+  \end{itemize}
+
+ 
+\end{frame}
+
+% ==============================================================================
+\section{Choosing a Regime}
+% ==============================================================================
+
+\sectionframe{Choosing a Regime}{Optimal Currency Areas and Hard Pegs}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=20]{Optimal Currency Areas: Mundell's Criteria}
+
+  In a \textbf{currency area} (a set of countries with fixed exchange rates
+  or a single currency), the exchange rate responds to the
+  \emph{average} of economic conditions across member countries.
+
+  \vspace{0.3em}
+  According to \textbf{Robert Mundell}, an optimal currency area needs to
+  satisfy one of three conditions:
+
+  \begin{enumerate}
+    \item The countries have to \textbf{experience similar shocks}.
+    \vspace{0.3em}
+    \item Or, if the countries experience \textbf{different shocks},
+          \textbf{prices and wages must be very flexible}.
+    \vspace{0.3em}
+    \item Or, if the countries experience \textbf{different shocks},
+          they must have \textbf{high factor mobility}.
+  \end{enumerate}
+
+  \vspace{0.3em}
+  The common currency area composed of the \textbf{50 US states} is close
+  to an optimal currency area --- it has high factor (labour) mobility,
+  even though different states are affected by different shocks.
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=10]{The Euro: How Well Does It Fit?}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Similar shocks?}
+      \begin{itemize}
+        \item The German and the Greek economy are quite different.
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{Flexible prices and wages?}
+      \begin{itemize}
+        \item Perhaps
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{High factor mobility?}
+      \begin{itemize}
+        \item \textcolor{accent}{Limited} labour mobility across borders
+              (language, legal, cultural barriers)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=14]{Hard Pegs and Credibility}
+
+  Often a fixed exchange rate is a way to \textbf{stop overly loose monetary
+  policy and high inflation}.
+
+  \begin{itemize}
+    \item A \textbf{credible} fixed exchange rate takes monetary policy away
+          as a tool --- the central bank must set $i = i^*$ to defend the peg.
+    \item But it is \textbf{not a magic bullet} --- investors need to be
+          convinced the fixed exchange rate will be maintained.
+  \end{itemize}
+
+  \vspace{0.2em}
+  \textbf{Ways to fix the exchange rate and convince financial investors
+  (so-called `hard pegs'):}
+
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Dollarisation}
+        Replace the domestic currency with a foreign currency (e.g.\ the
+        US dollar).  No domestic currency to devalue; monetary policy
+        permanently surrendered.
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Currency Board}
+        A central bank stands ready to exchange foreign currency for
+        domestic currency at the official parity, backed 100\% by
+        foreign reserves.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[shrink=15]{Focus: Lessons from Argentina's Currency Board}
+
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item In \textbf{1991}, Argentina's president announced the adoption
+              of a currency board that would stand ready to exchange pesos
+              for dollars on demand at 1:1.
+        \vspace{0.2em}
+        \item The currency board appeared to work well for a while ---
+              inflation fell from \textbf{2,300\% in 1990 to 4\% in 1994}.
+        \vspace{0.2em}
+        \item However, \textbf{appreciation of the dollar} in the second
+              half of the 1990s led to a decrease in demand for Argentina's
+              goods, leading to declines in output.
+        \vspace{0.2em}
+        \item Investors became worried that the peso would be devalued to
+              fight the recession and started to demand high interest rates.
+        \vspace{0.2em}
+        \item In \textbf{early 2002}, Argentina gave up the currency board
+              and let the peso float.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \vspace{0.3em}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        & \textbf{Inflation} & \textbf{GDP growth} \\
+        & \textbf{(\%)} & \textbf{(\%)} \\
+        \midrule
+        1990 & 2\,314 & $-1.3$ \\
+        1994 & 4      & $+5.8$ \\
+        1998 & 1      & $+3.9$ \\
+        1999 & $-1$   & $-3.4$ \\
+        2001 & $-1$   & $-4.4$ \\
+        2002 & 26     & $-10.9$ \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.4em}
+      \begin{exampleblock}{\small Lesson}
+        \small A currency board can import monetary credibility, but cannot
+        protect against external shocks that make the peg unsustainable.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================
