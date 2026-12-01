@@ -1,0 +1,639 @@
+<html xmlns:x="urn:schemas-microsoft-com:office:excel">
+	<head>
+		<meta http-equiv="Content-Type" content="charset=windows-1252" />
+		<!--[if gte mso 9]>
+		<xml>
+			<x:ExcelWorkbook>
+				<x:ExcelWorksheets>
+					<x:ExcelWorksheet>
+						<x:Name>matrix</x:Name>
+						<x:WorksheetOptions>
+							<x:Print>
+								<x:ValidPrinterInfo/>
+							</x:Print>
+						</x:WorksheetOptions>
+					</x:ExcelWorksheet>
+				</x:ExcelWorksheets>
+			</x:ExcelWorkbook>
+		</xml>
+		<![endif]-->
+	</head>
+	<body>
+		<style>
+			.stub1 {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+				vertical-align:middle;
+			}
+			.headfirst {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+			}
+			.headlast {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+			}
+			.headmid {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+			}
+			.title
+				mso-style-parent:style0;
+				text-align:left;
+			}
+		</style>
+<table class="pxtable" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<th colspan="2">Estimated Resident Population by Age and Sex (1991+) (Qrtly-Mar/Jun/Sep/Dec)</th>
+	</tr>
+	<tr>
+		<td class="headfirst" colspan="1" rowspan="3">&nbsp;</td>
+		<th class="headfirst" colspan="1">Mean year ended</th>
+	</tr>
+	<tr>
+		<th class="headmid" colspan="1">Total</th>
+	</tr>
+	<tr>
+		<th class="headlast" colspan="1">Total All Ages</th>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q1</td>
+		<td style="white-space: nowrap;">..</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q2</td>
+		<td style="white-space: nowrap;">..</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q3</td>
+		<td style="white-space: nowrap;">..</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q4</td>
+		<td style="white-space: nowrap;">3,495,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q1</td>
+		<td style="white-space: nowrap;">3,505,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q2</td>
+		<td style="white-space: nowrap;">3,515,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q3</td>
+		<td style="white-space: nowrap;">3,524,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q4</td>
+		<td style="white-space: nowrap;">3,533,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q1</td>
+		<td style="white-space: nowrap;">3,542,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q2</td>
+		<td style="white-space: nowrap;">3,552,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q3</td>
+		<td style="white-space: nowrap;">3,562,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q4</td>
+		<td style="white-space: nowrap;">3,573,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q1</td>
+		<td style="white-space: nowrap;">3,585,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q2</td>
+		<td style="white-space: nowrap;">3,597,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q3</td>
+		<td style="white-space: nowrap;">3,609,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q4</td>
+		<td style="white-space: nowrap;">3,621,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q1</td>
+		<td style="white-space: nowrap;">3,634,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q2</td>
+		<td style="white-space: nowrap;">3,647,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q3</td>
+		<td style="white-space: nowrap;">3,661,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q4</td>
+		<td style="white-space: nowrap;">3,675,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q1</td>
+		<td style="white-space: nowrap;">3,690,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q2</td>
+		<td style="white-space: nowrap;">3,705,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q3</td>
+		<td style="white-space: nowrap;">3,719,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q4</td>
+		<td style="white-space: nowrap;">3,733,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q1</td>
+		<td style="white-space: nowrap;">3,747,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q2</td>
+		<td style="white-space: nowrap;">3,759,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q3</td>
+		<td style="white-space: nowrap;">3,771,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q4</td>
+		<td style="white-space: nowrap;">3,782,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q1</td>
+		<td style="white-space: nowrap;">3,792,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q2</td>
+		<td style="white-space: nowrap;">3,800,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q3</td>
+		<td style="white-space: nowrap;">3,808,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q4</td>
+		<td style="white-space: nowrap;">3,815,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q1</td>
+		<td style="white-space: nowrap;">3,821,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q2</td>
+		<td style="white-space: nowrap;">3,827,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q3</td>
+		<td style="white-space: nowrap;">3,832,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q4</td>
+		<td style="white-space: nowrap;">3,837,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q1</td>
+		<td style="white-space: nowrap;">3,842,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q2</td>
+		<td style="white-space: nowrap;">3,848,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q3</td>
+		<td style="white-space: nowrap;">3,854,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q4</td>
+		<td style="white-space: nowrap;">3,860,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q1</td>
+		<td style="white-space: nowrap;">3,865,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q2</td>
+		<td style="white-space: nowrap;">3,870,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q3</td>
+		<td style="white-space: nowrap;">3,877,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q4</td>
+		<td style="white-space: nowrap;">3,886,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q1</td>
+		<td style="white-space: nowrap;">3,899,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q2</td>
+		<td style="white-space: nowrap;">3,915,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q3</td>
+		<td style="white-space: nowrap;">3,933,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q4</td>
+		<td style="white-space: nowrap;">3,951,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q1</td>
+		<td style="white-space: nowrap;">3,970,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q2</td>
+		<td style="white-space: nowrap;">3,989,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q3</td>
+		<td style="white-space: nowrap;">4,009,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q4</td>
+		<td style="white-space: nowrap;">4,027,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q1</td>
+		<td style="white-space: nowrap;">4,044,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q2</td>
+		<td style="white-space: nowrap;">4,060,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q3</td>
+		<td style="white-space: nowrap;">4,075,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q4</td>
+		<td style="white-space: nowrap;">4,088,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q1</td>
+		<td style="white-space: nowrap;">4,101,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q2</td>
+		<td style="white-space: nowrap;">4,113,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q3</td>
+		<td style="white-space: nowrap;">4,124,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q4</td>
+		<td style="white-space: nowrap;">4,136,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q1</td>
+		<td style="white-space: nowrap;">4,148,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q2</td>
+		<td style="white-space: nowrap;">4,160,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q3</td>
+		<td style="white-space: nowrap;">4,173,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q4</td>
+		<td style="white-space: nowrap;">4,185,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q1</td>
+		<td style="white-space: nowrap;">4,196,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q2</td>
+		<td style="white-space: nowrap;">4,207,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q3</td>
+		<td style="white-space: nowrap;">4,216,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q4</td>
+		<td style="white-space: nowrap;">4,226,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q1</td>
+		<td style="white-space: nowrap;">4,235,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q2</td>
+		<td style="white-space: nowrap;">4,244,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q3</td>
+		<td style="white-space: nowrap;">4,253,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q4</td>
+		<td style="white-space: nowrap;">4,262,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q1</td>
+		<td style="white-space: nowrap;">4,271,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q2</td>
+		<td style="white-space: nowrap;">4,281,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q3</td>
+		<td style="white-space: nowrap;">4,292,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q4</td>
+		<td style="white-space: nowrap;">4,304,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q1</td>
+		<td style="white-space: nowrap;">4,317,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q2</td>
+		<td style="white-space: nowrap;">4,330,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q3</td>
+		<td style="white-space: nowrap;">4,342,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q4</td>
+		<td style="white-space: nowrap;">4,353,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q1</td>
+		<td style="white-space: nowrap;">4,362,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q2</td>
+		<td style="white-space: nowrap;">4,371,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q3</td>
+		<td style="white-space: nowrap;">4,379,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q4</td>
+		<td style="white-space: nowrap;">4,386,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q1</td>
+		<td style="white-space: nowrap;">4,392,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q2</td>
+		<td style="white-space: nowrap;">4,398,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q3</td>
+		<td style="white-space: nowrap;">4,404,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q4</td>
+		<td style="white-space: nowrap;">4,410,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q1</td>
+		<td style="white-space: nowrap;">4,417,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q2</td>
+		<td style="white-space: nowrap;">4,425,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q3</td>
+		<td style="white-space: nowrap;">4,435,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q4</td>
+		<td style="white-space: nowrap;">4,446,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q1</td>
+		<td style="white-space: nowrap;">4,461,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q2</td>
+		<td style="white-space: nowrap;">4,478,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q3</td>
+		<td style="white-space: nowrap;">4,498,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q4</td>
+		<td style="white-space: nowrap;">4,519,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q1</td>
+		<td style="white-space: nowrap;">4,541,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q2</td>
+		<td style="white-space: nowrap;">4,564,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q3</td>
+		<td style="white-space: nowrap;">4,588,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q4</td>
+		<td style="white-space: nowrap;">4,612,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q1</td>
+		<td style="white-space: nowrap;">4,638,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q2</td>
+		<td style="white-space: nowrap;">4,664,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q3</td>
+		<td style="white-space: nowrap;">4,690,400</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q4</td>
+		<td style="white-space: nowrap;">4,716,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q1</td>
+		<td style="white-space: nowrap;">4,742,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q2</td>
+		<td style="white-space: nowrap;">4,767,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q3</td>
+		<td style="white-space: nowrap;">4,791,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q4</td>
+		<td style="white-space: nowrap;">4,815,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q1</td>
+		<td style="white-space: nowrap;">4,837,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q2</td>
+		<td style="white-space: nowrap;">4,859,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q3</td>
+		<td style="white-space: nowrap;">4,881,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q4</td>
+		<td style="white-space: nowrap;">4,901,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q1</td>
+		<td style="white-space: nowrap;">4,919,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q2</td>
+		<td style="white-space: nowrap;">4,937,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q3</td>
+		<td style="white-space: nowrap;">4,955,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q4</td>
+		<td style="white-space: nowrap;">4,976,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q1</td>
+		<td style="white-space: nowrap;">5,001,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q2</td>
+		<td style="white-space: nowrap;">5,027,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q3</td>
+		<td style="white-space: nowrap;">5,051,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q4</td>
+		<td style="white-space: nowrap;">5,068,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q1</td>
+		<td style="white-space: nowrap;">5,077,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q2</td>
+		<td style="white-space: nowrap;">5,080,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q3</td>
+		<td style="white-space: nowrap;">5,082,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q4</td>
+		<td style="white-space: nowrap;">5,084,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q1</td>
+		<td style="white-space: nowrap;">5,084,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q2</td>
+		<td style="white-space: nowrap;">5,084,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q3</td>
+		<td style="white-space: nowrap;">5,084,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q4</td>
+		<td style="white-space: nowrap;">5,090,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q1</td>
+		<td style="white-space: nowrap;">5,105,000</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q2</td>
+		<td style="white-space: nowrap;">5,130,300</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q3</td>
+		<td style="white-space: nowrap;">5,163,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q4</td>
+		<td style="white-space: nowrap;">5,199,100</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q1</td>
+		<td style="white-space: nowrap;">5,231,600</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q2</td>
+		<td style="white-space: nowrap;">5,257,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q3</td>
+		<td style="white-space: nowrap;">5,276,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q4</td>
+		<td style="white-space: nowrap;">5,289,800</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q1</td>
+		<td style="white-space: nowrap;">5,299,700</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q2</td>
+		<td style="white-space: nowrap;">5,307,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q3</td>
+		<td style="white-space: nowrap;">5,315,500</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q4</td>
+		<td style="white-space: nowrap;">5,323,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2026Q1</td>
+		<td style="white-space: nowrap;">5,331,200</td>
+	</tr>
+	<tr>
+		<td class="stub1">2026Q2</td>
+		<td style="white-space: nowrap;">5,339,900</td>
+	</tr>
+	<tr>
+		<td class="stub1">2026Q3</td>
+		<td style="white-space: nowrap;">5,349,600</td>
+	</tr>
+	<tr>
+		<td class="footnote" colspan="2">
+			<a id="information">
+				<b>Table information:</b>
+			</a>
+			<br />Units:<br />Number, Magnitude = Units<br /><br /><a id="footnotes"><b>Footnotes:</b></a><br />Due to rounding, individual figures may not sum to stated totals.<br />All population estimates at 30 June 2023 and beyond are based on the 2023 Estimated Resident Population (ERP).<br />Population estimates after 30 June 2018 have been revised to incorporate results from the 2023 Census and 2023 Post-enumeration Survey.<br />Estimates flagged as provisional are subject to revision, mainly to incorporate revisions to external (international) migration and birth estimates.<br /> <br />Symbols:<br />.. figure not available<br />C: Confidential<br />E: Early Estimate<br />P: Provisional<br />R: Revised<br />S: Suppressed<br /><br />Status flags are not displayed<br /><br />Table reference: <br />DPE054AA<br /><br />Last updated:<br />Total All Ages: 17 November 2026 10:45am<br /><br />Source: Statistics New Zealand<br />Contact: Information Centre<br />Telephone: 0508 525 525<br />Email:<a href="mailto:info@stats.govt.nz">info@stats.govt.nz</a><br /><br /><br /></td>
+	</tr>
+</table>	</body>
+</html>

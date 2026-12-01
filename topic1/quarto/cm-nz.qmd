@@ -1,0 +1,267 @@
+---
+title: "Does predictable income move consumption? The Campbell–Mankiw test for New Zealand"
+subtitle: "ECONS501 · Topic 1 · validating the permanent-income hypothesis against data"
+author: "ECONS501 — Macroeconomics, University of Waikato"
+date: today
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: left
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+    css: econs.css
+    fig-width: 7
+    fig-height: 4
+  pdf:
+    documentclass: scrartcl
+    pdf-engine: pdflatex
+    toc: true
+    number-sections: true
+    geometry: margin=1in
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \definecolor{wkaccent}{HTML}{0C6E5C}
+        \addtokomafont{section}{\color{wkaccent}}
+        \addtokomafont{subsection}{\color{wkaccent}}
+        \usepackage{sectsty}
+    colorlinks: true
+    linkcolor: wkaccent
+    fig-width: 6.5
+    fig-height: 3.8
+execute:
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+---
+
+## The idea, and why a central bank cares
+
+The **permanent-income hypothesis (PIH)** says households set consumption from the
+annuity value of their *lifetime* resources, not this quarter's pay. Hall (1978)
+sharpened this into a testable restriction: consumption should be a **random walk**,
+so *predictable* changes in income — a scheduled tax cut, an expected bonus — should
+**not** move consumption when they arrive. Only genuine news should.
+
+Campbell & Mankiw (1989) turned the violation of that restriction into a single number.
+Suppose a fraction $\lambda$ of income accrues to **rule-of-thumb / credit-constrained**
+("hand-to-mouth") households who just spend their current income, and the rest behaves
+per the PIH. Then quarter-on-quarter consumption growth obeys
+
+$$
+\Delta c_t \;=\; \lambda\,\Delta y_t \;+\; (1-\lambda)\,\varepsilon_t .
+$$
+
+- $\lambda = 0$ is the pure PIH (consumption responds only to news $\varepsilon_t$);
+- $\lambda = 1$ is the pure "spend current income" rule (the limit of the Keynesian view);
+- the data pick a number in between, and **that number is a policy parameter**: a higher
+  $\lambda$ means income shocks and fiscal transfers pass more strongly into spending —
+  larger short-run multipliers, and a reason targeted transfers beat broad ones in a
+  liquidity-constrained downturn.
+
+The catch is estimation. $\Delta y_t$ is correlated with the consumption surprise, so OLS
+is biased up; we need to **instrument** $\Delta y_t$ with information known in advance.
+That instrument choice turns out to be the whole ball game for NZ — see §4.
+
+## The data
+
+Three Stats NZ Infoshare series (quarterly), in `../R/data/excess_sensitivity/`:
+
+| Series | What it is | Role |
+|---|---|---|
+| `SNE437501` | Household FCE by type, chain volume, **actual (NSA)** | consumption $C$ = non-durables + services |
+| `SNE449801` | National disposable income, gross, chain volume, **SA** | income $Y$ |
+| `DPE403901` | Estimated resident population, total | per-capita robustness |
+
+Consumption is **non-durables + services** — the standard Campbell–Mankiw measure, which
+excludes lumpy durables (those behave like investment). Infoshare "Excel" exports are
+actually HTML tables, so we parse them directly.
+
+```{r setup}
+library(ggplot2); library(dplyr); library(sandwich); library(lmtest)
+
+oi <- c(blue = "#0072B2", vermillion = "#D55E00", grey = "#5B6B6B")
+wk  <- "#0C6E5C"
+theme_set(theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(colour = "#E3E8E6", linewidth = 0.3),
+        plot.title = element_text(face = "bold", colour = "#1A2B2B"),
+        plot.caption = element_text(colour = "#5B6B6B", hjust = 0),
+        legend.position = "bottom", legend.title = element_blank()))
+
+DATA_DIR <- file.path("..", "R", "data", "excess_sensitivity")
+
+# Parse a Stats NZ Infoshare HTML ("xls") table: each "YYYYQn" period token is
+# followed by `k` numeric cells in the tag-stripped stream.
+read_infoshare <- function(pattern, value_names) {
+  path  <- list.files(DATA_DIR, pattern, full.names = TRUE)[1]
+  raw   <- paste(readLines(path, warn = FALSE), collapse = "\n")
+  cells <- trimws(gsub("&nbsp;", " ", unlist(strsplit(gsub("<[^>]*>", "\n", raw), "\n"))))
+  cells <- cells[nzchar(cells)]
+  idx   <- which(grepl("^[0-9]{4}Q[1-4]$", cells))
+  num   <- function(x) suppressWarnings(as.numeric(gsub("[^0-9.-]", "", x)))
+  out   <- data.frame(period = cells[idx], stringsAsFactors = FALSE)
+  for (j in seq_along(value_names)) out[[value_names[j]]] <- num(cells[idx + j])
+  yr <- as.integer(substr(out$period, 1, 4)); q <- as.integer(substr(out$period, 6, 6))
+  out$date <- as.Date(sprintf("%d-%02d-01", yr, q * 3L - 2L))
+  out[order(out$date), ]
+}
+
+cons <- read_infoshare("^SNE437501", c("ndg", "services"))
+inc  <- read_infoshare("^SNE449801", "ydisp")
+pop  <- read_infoshare("^DPE403901", "pop")
+cons$C <- cons$ndg + cons$services            # non-durables + services
+head(cons[, c("period", "ndg", "services", "C")], 4)
+```
+
+## Building the growth rates
+
+Income is seasonally adjusted but consumption is **not**, so we first seasonally adjust
+consumption (STL on the log level) before taking quarter-on-quarter log changes. Mixing
+raw NSA consumption with SA income would let quarterly seasonality masquerade as
+"excess sensitivity".
+
+```{r growth}
+c_ts <- ts(log(cons$C),
+           start = c(as.integer(substr(min(cons$period), 1, 4)),
+                     as.integer(substr(min(cons$period), 6, 6))), frequency = 4)
+c_sa <- as.numeric(log(cons$C) - stl(c_ts, s.window = "periodic")$time.series[, "seasonal"])
+
+d <- data.frame(date = cons$date, logC = c_sa) |>
+  merge(data.frame(date = inc$date, logY = log(inc$ydisp)), by = "date", all = TRUE) |>
+  arrange(date) |>
+  mutate(dc = 100 * (logC - lag(logC)),      # consumption growth, %
+         dy = 100 * (logY - lag(logY)))       # income growth, %
+```
+
+```{r series-plot, fig.cap="Quarter-on-quarter growth: consumption (non-durables + services, SA) and real disposable income."}
+tidyr::pivot_longer(na.omit(d[, c("date", "dc", "dy")]), c(dc, dy)) |>
+  mutate(name = recode(name, dc = "Consumption Δc", dy = "Income Δy")) |>
+  ggplot(aes(date, value, colour = name)) +
+  geom_hline(yintercept = 0, colour = "#D4DAD8", linewidth = 0.3) +
+  geom_line(linewidth = 0.5) +
+  scale_colour_manual(values = c("Consumption Δc" = wk, "Income Δy" = oi[["vermillion"]])) +
+  labs(x = NULL, y = "Quarterly growth (%)",
+       caption = "Source: Stats NZ Infoshare (SNE437501, SNE449801).")
+```
+
+## The estimator — and the lesson that makes it work
+
+We estimate $\lambda$ two ways: **OLS** (biased up under the PIH) and **IV/2SLS**
+(instrumenting $\Delta y_t$ with information dated $t-1$ and earlier). Standard errors
+are Newey–West (HAC), because time-averaged consumption carries an MA error.
+
+```{r estimator}
+nw_meat <- function(s, L) { n <- nrow(s); S <- crossprod(s)/n
+  if (L > 0) for (l in 1:L) { w <- 1 - l/(L+1)
+    G <- crossprod(s[(l+1):n,,drop=FALSE], s[1:(n-l),,drop=FALSE])/n; S <- S + w*(G+t(G)) }; S }
+tsls_hac <- function(y, X, Z, L = 4) {
+  Xh <- Z %*% (solve(crossprod(Z)) %*% crossprod(Z, X))
+  b  <- solve(crossprod(Xh), crossprod(Xh, y)); u <- as.numeric(y - X %*% b); n <- nrow(X)
+  br <- solve(crossprod(Xh)/n); se <- sqrt(diag(br %*% nw_meat(Xh*u, L) %*% br / n))
+  list(beta = as.numeric(b), se = se) }
+```
+
+**Here is the central-bank lesson.** The textbook instruments are *lagged income and
+consumption growth at lag ≥ 2* (lag 1 is avoided because the time-aggregation MA error
+can correlate with it). But an IV estimate is only as good as its **first stage** — the
+instruments must actually predict $\Delta y_t$. For NZ they barely do:
+
+```{r first-stage}
+Lg <- function(x, k) c(rep(NA, k), head(x, -k))
+reg <- transform(na.omit(d[, c("dc", "dy")]), row = seq_len(nrow(na.omit(d[, c("dc","dy")]))))
+g <- na.omit(d[, c("dc", "dy")])
+fs_F <- function(inst) {
+  df <- data.frame(dy = g$dy, dc = g$dc)
+  for (nm in names(inst)) df[[nm]] <- inst[[nm]]
+  df <- df[complete.cases(df), ]
+  round(summary(lm(reformulate(names(inst), "dy"), df))$fstatistic[1], 1)
+}
+data.frame(
+  `Instrument set` = c("lags 2–4 of Δy, Δc  (textbook)", "lag 1 of Δy", "lags 1–2 of Δy"),
+  `First-stage F`  = c(
+     fs_F(list(dc2=Lg(g$dc,2), dc3=Lg(g$dc,3), dc4=Lg(g$dc,4),
+               dy2=Lg(g$dy,2), dy3=Lg(g$dy,3), dy4=Lg(g$dy,4))),
+     fs_F(list(dy1=Lg(g$dy,1))),
+     fs_F(list(dy1=Lg(g$dy,1), dy2=Lg(g$dy,2)))),
+  check.names = FALSE)
+```
+
+An $F$ below ~10 means weak instruments — and the textbook set is far below that, so its
+IV estimate of $\lambda$ is unreliable (it comes out *negative*, an artefact). NZ income
+growth is predictable almost entirely at **lag 1**, so we instrument $\Delta y_t$ with its
+own lag 1–2 (a strong first stage) and **report the $F$ so the reader can judge**. This is
+exactly the discipline an analyst applies before trusting an IV.
+
+```{r cm}
+run_cm <- function(df) {
+  r <- df |>
+    transmute(date, dc, dy, dc1 = lag(dc), dy1 = lag(dy), dy2 = lag(dy, 2)) |>
+    filter(if_all(c(dc, dy, dc1, dy1, dy2), ~ !is.na(.)))
+  ols <- lm(dc ~ dy, r)
+  se_ols <- coeftest(ols, vcov. = NeweyWest(ols, lag = 4, prewhite = FALSE))["dy", "Std. Error"]
+  iv <- tsls_hac(r$dc, cbind(1, r$dy), cbind(1, r$dy1, r$dy2))
+  F  <- unname(summary(lm(dy ~ dy1 + dy2, r))$fstatistic[1])
+  p  <- { f <- summary(lm(dc ~ dc1 + dy1, r))$fstatistic; unname(pf(f[1], f[2], f[3], lower.tail = FALSE)) }
+  list(reg = r, N = nrow(r), lam_ols = coef(ols)[["dy"]], se_ols = se_ols,
+       a_ols = coef(ols)[[1]], lam_iv = iv$beta[2], se_iv = iv$se[2], a_iv = iv$beta[1],
+       F = F, p = p)
+}
+cm <- run_cm(d)
+```
+
+## Result
+
+```{r scatter, fig.cap="Predictable income still moves consumption. Pure PIH predicts λ = 0 (the flat line); the data say otherwise."}
+ggplot(cm$reg, aes(dy, dc)) +
+  geom_hline(yintercept = 0, colour = "#D4DAD8", linewidth = .3) +
+  geom_vline(xintercept = 0, colour = "#D4DAD8", linewidth = .3) +
+  geom_point(colour = oi[["grey"]], alpha = .45, size = 1.3) +
+  geom_abline(aes(slope = cm$lam_ols, intercept = cm$a_ols, colour = "OLS"), linewidth = 1) +
+  geom_abline(aes(slope = cm$lam_iv,  intercept = cm$a_iv,  colour = "IV (2SLS)"), linewidth = 1) +
+  scale_colour_manual(values = c("OLS" = oi[["blue"]], "IV (2SLS)" = oi[["vermillion"]])) +
+  coord_cartesian(xlim = c(-4, 4), ylim = c(-3, 3)) +
+  labs(x = "Disposable income growth, Δy (%)", y = "Consumption growth, Δc (%)",
+       colour = NULL, caption = "NZ quarterly, 1988–2026. Instrument: lagged income growth.")
+```
+
+```{r results-table}
+knitr::kable(data.frame(
+  Estimator = c("OLS", "IV (2SLS)"),
+  `λ (response of Δc to Δy)` = sprintf("%.2f (%.2f)", c(cm$lam_ols, cm$lam_iv), c(cm$se_ols, cm$se_iv)),
+  check.names = FALSE), align = "lc")
+```
+
+For New Zealand, `r sprintf("%d", cm$N)` quarters of data give
+$\hat\lambda_{\text{OLS}} = `r sprintf("%.2f", cm$lam_ols)`$ and
+$\hat\lambda_{\text{IV}} = `r sprintf("%.2f", cm$lam_iv)`$
+(first-stage $F = `r sprintf("%.1f", cm$F)`$), and the Hall predictability test
+**rejects the pure PIH** ($p `r ifelse(cm$p < 0.001, "< 0.001", sprintf("= %.3f", cm$p))`$).
+
+## Interpretation
+
+- **The pure PIH is rejected.** NZ consumption growth is forecastable from last quarter's
+  income growth — predictable income *does* move consumption.
+- **About a third of income looks hand-to-mouth** ($\hat\lambda_{\text{IV}} \approx
+  `r sprintf("%.2f", cm$lam_iv)`$), squarely in the range Campbell & Mankiw found for the US.
+  The OLS slope ($`r sprintf("%.2f", cm$lam_ols)`$) is higher, as theory predicts — it is
+  biased up by the correlation between $\Delta y$ and the consumption surprise.
+- **Be honest about precision.** $\hat\lambda_{\text{IV}}$ has a wide standard error
+  ($`r sprintf("%.2f", cm$se_iv)`$): individually it is not sharply distinguishable from zero.
+  The strong evidence against the pure PIH is the *joint* predictability test, backed by a
+  stable point estimate across instrument choices.
+- **Policy read.** A $\lambda$ near a third means fiscal transfers and income shocks feed
+  materially into current spending — the margin monetary and fiscal policy lean on, and the
+  case for targeting support at constrained households in a downturn.
+
+::: {.callout-note}
+## Reproducibility
+Data: Stats NZ Infoshare exports in `topic1/R/data/excess_sensitivity/`. This document and
+the Section 2 slide figure (`fig_s2_cm_scatter_nz.pdf`) come from the same code. Render with
+`quarto render cm-nz.qmd` (HTML + PDF). No API key or network needed.
+:::

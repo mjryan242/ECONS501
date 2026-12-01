@@ -1,0 +1,24 @@
+/* ECONS501 house style for Quarto HTML output */
+:root { --wk-accent: #0C6E5C; --wk-dark: #1A2B2B; --wk-grey: #5B6B6B; }
+
+body { color: var(--wk-dark); }
+.quarto-title-block .title { color: var(--wk-dark); font-weight: 700; }
+h1, h2, h3, h4 { color: var(--wk-accent); }
+h2 { border-bottom: 2px solid #E3E8E6; padding-bottom: .2rem; margin-top: 2rem; }
+a { color: var(--wk-accent); }
+
+#quarto-content { max-width: 50rem; }
+
+table { border-collapse: collapse; }
+table thead th { border-bottom: 2px solid var(--wk-accent); }
+table td, table th { padding: .35rem .6rem; }
+
+pre { border-left: 3px solid var(--wk-accent); background: #F6F8F7; }
+blockquote { border-left: 4px solid var(--wk-accent); color: var(--wk-grey); }
+
+/* callout fallback (styled even when not rendered by Quarto's own engine) */
+.callout-note {
+  border: 1px solid #CBD6D2; border-left: 4px solid var(--wk-accent);
+  border-radius: 4px; background: #F6F8F7; padding: .6rem 1rem; margin: 1.2rem 0;
+}
+.callout-note > h2 { color: var(--wk-accent); border: none; margin: 0 0 .3rem 0; font-size: 1rem; }
