@@ -306,33 +306,82 @@ consumption growth at lag ≥ 2</em> (lag 1 is avoided because the time-aggregat
 can correlate with it). But an IV estimate is only as good as its <strong>first stage</strong> — the
 instruments must actually predict \(\Delta y_t\). For NZ they barely do:</p>
 <pre><code class="language-r">Lg &lt;- function(x, k) c(rep(NA, k), head(x, -k))
-reg &lt;- transform(na.omit(d[, c(&quot;dc&quot;, &quot;dy&quot;)]), row = seq_len(nrow(na.omit(d[, c(&quot;dc&quot;,&quot;dy&quot;)]))))
-g &lt;- na.omit(d[, c(&quot;dc&quot;, &quot;dy&quot;)])
-fs_F &lt;- function(inst) {
-  df &lt;- data.frame(dy = g$dy, dc = g$dc)
-  for (nm in names(inst)) df[[nm]] &lt;- inst[[nm]]
+g  &lt;- na.omit(d[, c(&quot;dc&quot;, &quot;dy&quot;)])
+
+# For an instrument set, report its first-stage F and the IV λ it delivers,
+# each on its own complete-case sample.
+diag_iv &lt;- function(insts) {
+  df &lt;- data.frame(dc = g$dc, dy = g$dy, insts)
   df &lt;- df[complete.cases(df), ]
-  round(summary(lm(reformulate(names(inst), &quot;dy&quot;), df))$fstatistic[1], 1)
+  zn &lt;- names(insts)
+  F  &lt;- unname(summary(lm(reformulate(zn, &quot;dy&quot;), df))$fstatistic[1])
+  iv &lt;- tsls_hac(df$dc, cbind(1, df$dy), as.matrix(cbind(1, df[, zn, drop = FALSE])))
+  c(F = F, lam = iv$beta[2], se = iv$se[2])
 }
-data.frame(
-  `Instrument set` = c(&quot;lags 2–4 of Δy, Δc  (textbook)&quot;, &quot;lag 1 of Δy&quot;, &quot;lags 1–2 of Δy&quot;),
-  `First-stage F`  = c(
-     fs_F(list(dc2=Lg(g$dc,2), dc3=Lg(g$dc,3), dc4=Lg(g$dc,4),
-               dy2=Lg(g$dy,2), dy3=Lg(g$dy,3), dy4=Lg(g$dy,4))),
-     fs_F(list(dy1=Lg(g$dy,1))),
-     fs_F(list(dy1=Lg(g$dy,1), dy2=Lg(g$dy,2)))),
-  check.names = FALSE)
+
+sets &lt;- list(
+  &quot;lags 2–4 of Δy, Δc  (textbook)&quot; = list(dc2=Lg(g$dc,2), dc3=Lg(g$dc,3), dc4=Lg(g$dc,4),
+                                          dy2=Lg(g$dy,2), dy3=Lg(g$dy,3), dy4=Lg(g$dy,4)),
+  &quot;lags 1–2 of Δy  (used here)&quot;    = list(dy1=Lg(g$dy,1), dy2=Lg(g$dy,2)),
+  &quot;lag 1 of Δc&quot;                    = list(dc1=Lg(g$dc,1)),
+  &quot;lag 2 of Δc&quot;                    = list(dc2=Lg(g$dc,2)))
+
+tab &lt;- t(sapply(sets, diag_iv))
+knitr::kable(data.frame(
+  `Instrument for Δy` = rownames(tab),
+  `First-stage F`     = sprintf(&quot;%.1f&quot;, tab[, &quot;F&quot;]),
+  `λ (IV, Newey–West SE)` = sprintf(&quot;%.2f (%.2f)&quot;, tab[, &quot;lam&quot;], tab[, &quot;se&quot;]),
+  check.names = FALSE), align = &quot;lcc&quot;)
 </code></pre>
-<pre><code>#&gt;                   Instrument set First-stage F
-#&gt; 1 lags 2–4 of Δy, Δc  (textbook)           0.7
-#&gt; 2                    lag 1 of Δy          16.3
-#&gt; 3                 lags 1–2 of Δy           9.6
-</code></pre>
-<p>An \(F\) below ~10 means weak instruments — and the textbook set is far below that, so its
-IV estimate of \(\lambda\) is unreliable (it comes out <em>negative</em>, an artefact). NZ income
-growth is predictable almost entirely at <strong>lag 1</strong>, so we instrument \(\Delta y_t\) with its
-own lag 1–2 (a strong first stage) and <strong>report the \(F\) so the reader can judge</strong>. This is
-exactly the discipline an analyst applies before trusting an IV.</p>
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Instrument for Δy </th>
+   <th style="text-align:center;"> First-stage F </th>
+   <th style="text-align:center;"> λ (IV, Newey–West SE) </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> lags 2–4 of Δy, Δc  (textbook) </td>
+   <td style="text-align:center;"> 0.7 </td>
+   <td style="text-align:center;"> -0.60 (0.66) </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> lags 1–2 of Δy  (used here) </td>
+   <td style="text-align:center;"> 9.6 </td>
+   <td style="text-align:center;"> 0.35 (0.27) </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> lag 1 of Δc </td>
+   <td style="text-align:center;"> 15.5 </td>
+   <td style="text-align:center;"> 1.41 (0.74) </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> lag 2 of Δc </td>
+   <td style="text-align:center;"> 0.4 </td>
+   <td style="text-align:center;"> 0.39 (1.65) </td>
+  </tr>
+</tbody>
+</table>
+<p>An \(F\) below ~10 flags weak instruments, and the table lays out the whole trap. The
+<strong>textbook set</strong> (everything at lag ≥ 2) is far too weak for NZ, so its IV estimate is an
+artefact. <strong>Lagged consumption</strong> then makes the deeper point — that instrument <em>strength</em>
+and instrument <em>validity</em> are different things:</p>
+<ul>
+<li>\(\Delta c_{t-1}\) has a <strong>strong</strong> first stage (\(F \approx 15\)) yet delivers
+\(\hat\lambda \approx 1.4\), which is <strong>economically impossible</strong> (\(\lambda\) cannot exceed 1).
+That is the fingerprint of an <em>invalid</em> instrument: time-averaging makes \(\Delta c\) an
+MA(1) process, so \(\Delta c_{t-1}\) is correlated with the period-$t$ consumption surprise
+and fails the exclusion restriction. <strong>Strong, but wrong.</strong></li>
+<li>\(\Delta c_{t-2}\) is dated far enough back to be <strong>valid</strong> on that score — but for NZ it
+predicts \(\Delta y_t\) essentially not at all (\(F \approx 0.4\)), so it identifies nothing.</li>
+</ul>
+<p>NZ income growth is predictable almost entirely at <strong>lag 1</strong>, so we instrument \(\Delta y_t\)
+with its own lags 1–2: strong enough to trust, and dated from <em>income</em> rather than
+consumption, which sidesteps the MA(1) validity problem. We <strong>report the \(F\)</strong> so the reader
+can judge. This — weighing strength against validity, not reaching for the first strong
+instrument — is exactly the discipline an analyst applies before trusting an IV.</p>
 <pre><code class="language-r">run_cm &lt;- function(df) {
   r &lt;- df |&gt;
     transmute(date, dc, dy, dc1 = lag(dc), dy1 = lag(dy), dy2 = lag(dy, 2)) |&gt;

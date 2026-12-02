@@ -1,0 +1,713 @@
+<html xmlns:x="urn:schemas-microsoft-com:office:excel">
+	<head>
+		<meta http-equiv="Content-Type" content="charset=windows-1252" />
+		<!--[if gte mso 9]>
+		<xml>
+			<x:ExcelWorkbook>
+				<x:ExcelWorksheets>
+					<x:ExcelWorksheet>
+						<x:Name>matrix</x:Name>
+						<x:WorksheetOptions>
+							<x:Print>
+								<x:ValidPrinterInfo/>
+							</x:Print>
+						</x:WorksheetOptions>
+					</x:ExcelWorksheet>
+				</x:ExcelWorksheets>
+			</x:ExcelWorkbook>
+		</xml>
+		<![endif]-->
+	</head>
+	<body>
+		<style>
+			.stub1 {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+				vertical-align:middle;
+			}
+			.headfirst {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+			}
+			.headlast {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+			}
+			.headmid {
+				mso-style-parent:style0;
+				mso-number-format:\@;
+			}
+			.title
+				mso-style-parent:style0;
+				text-align:left;
+			}
+		</style>
+<table class="pxtable" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<th colspan="2">Labour Force Status for people aged 15 to 64 years (Qrtly-Mar/Jun/Sep/Dec)</th>
+	</tr>
+	<tr>
+		<td class="headfirst" colspan="1" rowspan="1">&nbsp;</td>
+		<th class="headfirst" colspan="1">Unemployment Rate</th>
+	</tr>
+	<tr>
+		<td class="stub1">1986Q1</td>
+		<td style="white-space: nowrap;">4.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1986Q2</td>
+		<td style="white-space: nowrap;">4.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1986Q3</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">1986Q4</td>
+		<td style="white-space: nowrap;">4.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1987Q1</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">1987Q2</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">1987Q3</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">1987Q4</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">1988Q1</td>
+		<td style="white-space: nowrap;">5.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1988Q2</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">1988Q3</td>
+		<td style="white-space: nowrap;">6.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">1988Q4</td>
+		<td style="white-space: nowrap;">6.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1989Q1</td>
+		<td style="white-space: nowrap;">7.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">1989Q2</td>
+		<td style="white-space: nowrap;">7.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">1989Q3</td>
+		<td style="white-space: nowrap;">7.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">1989Q4</td>
+		<td style="white-space: nowrap;">7.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1990Q1</td>
+		<td style="white-space: nowrap;">7.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">1990Q2</td>
+		<td style="white-space: nowrap;">7.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">1990Q3</td>
+		<td style="white-space: nowrap;">8.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">1990Q4</td>
+		<td style="white-space: nowrap;">8.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q1</td>
+		<td style="white-space: nowrap;">10.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q2</td>
+		<td style="white-space: nowrap;">10.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q3</td>
+		<td style="white-space: nowrap;">11.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">1991Q4</td>
+		<td style="white-space: nowrap;">11.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q1</td>
+		<td style="white-space: nowrap;">11.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q2</td>
+		<td style="white-space: nowrap;">10.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q3</td>
+		<td style="white-space: nowrap;">10.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">1992Q4</td>
+		<td style="white-space: nowrap;">10.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q1</td>
+		<td style="white-space: nowrap;">10.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q2</td>
+		<td style="white-space: nowrap;">10.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q3</td>
+		<td style="white-space: nowrap;">9.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1993Q4</td>
+		<td style="white-space: nowrap;">9.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q1</td>
+		<td style="white-space: nowrap;">9.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q2</td>
+		<td style="white-space: nowrap;">8.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q3</td>
+		<td style="white-space: nowrap;">7.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1994Q4</td>
+		<td style="white-space: nowrap;">7.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q1</td>
+		<td style="white-space: nowrap;">7.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q2</td>
+		<td style="white-space: nowrap;">6.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q3</td>
+		<td style="white-space: nowrap;">6.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">1995Q4</td>
+		<td style="white-space: nowrap;">6.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q1</td>
+		<td style="white-space: nowrap;">6.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q2</td>
+		<td style="white-space: nowrap;">6.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q3</td>
+		<td style="white-space: nowrap;">6.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1996Q4</td>
+		<td style="white-space: nowrap;">6.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q1</td>
+		<td style="white-space: nowrap;">7.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q2</td>
+		<td style="white-space: nowrap;">6.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q3</td>
+		<td style="white-space: nowrap;">6.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1997Q4</td>
+		<td style="white-space: nowrap;">6.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q1</td>
+		<td style="white-space: nowrap;">7.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q2</td>
+		<td style="white-space: nowrap;">7.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q3</td>
+		<td style="white-space: nowrap;">7.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">1998Q4</td>
+		<td style="white-space: nowrap;">7.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q1</td>
+		<td style="white-space: nowrap;">8.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q2</td>
+		<td style="white-space: nowrap;">7.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q3</td>
+		<td style="white-space: nowrap;">6.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">1999Q4</td>
+		<td style="white-space: nowrap;">6.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q1</td>
+		<td style="white-space: nowrap;">6.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q2</td>
+		<td style="white-space: nowrap;">6.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q3</td>
+		<td style="white-space: nowrap;">5.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">2000Q4</td>
+		<td style="white-space: nowrap;">5.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q1</td>
+		<td style="white-space: nowrap;">5.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q2</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q3</td>
+		<td style="white-space: nowrap;">5.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2001Q4</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q1</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q2</td>
+		<td style="white-space: nowrap;">5.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q3</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2002Q4</td>
+		<td style="white-space: nowrap;">5.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q1</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q2</td>
+		<td style="white-space: nowrap;">4.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q3</td>
+		<td style="white-space: nowrap;">4.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2003Q4</td>
+		<td style="white-space: nowrap;">4.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q1</td>
+		<td style="white-space: nowrap;">4.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q2</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q3</td>
+		<td style="white-space: nowrap;">3.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2004Q4</td>
+		<td style="white-space: nowrap;">3.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q1</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q2</td>
+		<td style="white-space: nowrap;">3.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q3</td>
+		<td style="white-space: nowrap;">3.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2005Q4</td>
+		<td style="white-space: nowrap;">3.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q1</td>
+		<td style="white-space: nowrap;">4.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q2</td>
+		<td style="white-space: nowrap;">3.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q3</td>
+		<td style="white-space: nowrap;">3.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2006Q4</td>
+		<td style="white-space: nowrap;">3.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q1</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q2</td>
+		<td style="white-space: nowrap;">3.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q3</td>
+		<td style="white-space: nowrap;">3.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2007Q4</td>
+		<td style="white-space: nowrap;">3.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q1</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q2</td>
+		<td style="white-space: nowrap;">3.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q3</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2008Q4</td>
+		<td style="white-space: nowrap;">4.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q1</td>
+		<td style="white-space: nowrap;">5.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q2</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q3</td>
+		<td style="white-space: nowrap;">6.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">2009Q4</td>
+		<td style="white-space: nowrap;">6.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q1</td>
+		<td style="white-space: nowrap;">6.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q2</td>
+		<td style="white-space: nowrap;">6.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q3</td>
+		<td style="white-space: nowrap;">6.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">2010Q4</td>
+		<td style="white-space: nowrap;">6.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q1</td>
+		<td style="white-space: nowrap;">6.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q2</td>
+		<td style="white-space: nowrap;">6.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q3</td>
+		<td style="white-space: nowrap;">6.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2011Q4</td>
+		<td style="white-space: nowrap;">6.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q1</td>
+		<td style="white-space: nowrap;">7.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q2</td>
+		<td style="white-space: nowrap;">6.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q3</td>
+		<td style="white-space: nowrap;">6.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">2012Q4</td>
+		<td style="white-space: nowrap;">6.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q1</td>
+		<td style="white-space: nowrap;">6.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q2</td>
+		<td style="white-space: nowrap;">6.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q3</td>
+		<td style="white-space: nowrap;">6.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2013Q4</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q1</td>
+		<td style="white-space: nowrap;">6.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q2</td>
+		<td style="white-space: nowrap;">5.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q3</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2014Q4</td>
+		<td style="white-space: nowrap;">5.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q1</td>
+		<td style="white-space: nowrap;">6.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q2</td>
+		<td style="white-space: nowrap;">5.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q3</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2015Q4</td>
+		<td style="white-space: nowrap;">5.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q1</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q2</td>
+		<td style="white-space: nowrap;">5.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q3</td>
+		<td style="white-space: nowrap;">5.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2016Q4</td>
+		<td style="white-space: nowrap;">5.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q1</td>
+		<td style="white-space: nowrap;">5.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q2</td>
+		<td style="white-space: nowrap;">4.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q3</td>
+		<td style="white-space: nowrap;">4.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2017Q4</td>
+		<td style="white-space: nowrap;">4.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q1</td>
+		<td style="white-space: nowrap;">4.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q2</td>
+		<td style="white-space: nowrap;">4.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q3</td>
+		<td style="white-space: nowrap;">4.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2018Q4</td>
+		<td style="white-space: nowrap;">4.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q1</td>
+		<td style="white-space: nowrap;">4.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q2</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q3</td>
+		<td style="white-space: nowrap;">4.2</td>
+	</tr>
+	<tr>
+		<td class="stub1">2019Q4</td>
+		<td style="white-space: nowrap;">4.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q1</td>
+		<td style="white-space: nowrap;">4.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q2</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q3</td>
+		<td style="white-space: nowrap;">5.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2020Q4</td>
+		<td style="white-space: nowrap;">5.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q1</td>
+		<td style="white-space: nowrap;">5.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q2</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q3</td>
+		<td style="white-space: nowrap;">3.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2021Q4</td>
+		<td style="white-space: nowrap;">3.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q1</td>
+		<td style="white-space: nowrap;">3.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q2</td>
+		<td style="white-space: nowrap;">3.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q3</td>
+		<td style="white-space: nowrap;">3.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2022Q4</td>
+		<td style="white-space: nowrap;">3.5</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q1</td>
+		<td style="white-space: nowrap;">3.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q2</td>
+		<td style="white-space: nowrap;">3.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q3</td>
+		<td style="white-space: nowrap;">4.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2023Q4</td>
+		<td style="white-space: nowrap;">4.1</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q1</td>
+		<td style="white-space: nowrap;">4.9</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q2</td>
+		<td style="white-space: nowrap;">4.7</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q3</td>
+		<td style="white-space: nowrap;">5.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2024Q4</td>
+		<td style="white-space: nowrap;">5.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q1</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q2</td>
+		<td style="white-space: nowrap;">5.3</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q3</td>
+		<td style="white-space: nowrap;">5.4</td>
+	</tr>
+	<tr>
+		<td class="stub1">2025Q4</td>
+		<td style="white-space: nowrap;">5.6</td>
+	</tr>
+	<tr>
+		<td class="stub1">2026Q1</td>
+		<td style="white-space: nowrap;">6.0</td>
+	</tr>
+	<tr>
+		<td class="stub1">2026Q2</td>
+		<td style="white-space: nowrap;">5.8</td>
+	</tr>
+	<tr>
+		<td class="stub1">2026Q3</td>
+		<td style="white-space: nowrap;">5.9</td>
+	</tr>
+	<tr>
+		<td class="footnote" colspan="2">
+			<a id="information">
+				<b>Table information:</b>
+			</a>
+			<br />Units:<br />Unemployment Rate: Percent, Magnitude = Units<br /><br /><a id="footnotes"><b>Footnotes:</b></a><br /> <br />Symbols:<br />.. figure not available<br />C: Confidential<br />E: Early Estimate<br />P: Provisional<br />R: Revised<br />S: Suppressed<br /><br />Status flags are not displayed<br /><br />Table reference: <br />HLF229AA<br /><br />Last updated:<br />Unemployment Rate: 04 November 2026 10:45am<br /><br />Source: Statistics New Zealand<br />Contact: Information Centre<br />Telephone: 0508 525 525<br />Email:<a href="mailto:info@stats.govt.nz">info@stats.govt.nz</a><br /><br /><br /></td>
+	</tr>
+</table>	</body>
+</html>
