@@ -1,0 +1,754 @@
+% ===================================================================
+%  ECONS501 — Topic 4 (single deck)
+%  Microfounded business cycles: RBC -> New Keynesian -> HANK teaser.
+%  Builds the microfoundations (labour, production, pricing) needed to
+%  reach the RBC and NK models, then bridges back to Topic 1.
+%  Sources: Carlin & Soskice (2015) ch.16 web appendix;
+%           "Topic 4 Slides for ECONS501" pptx (Wee, UCL).
+%  Shared theme + macros live in preamble.tex.
+% ===================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble.tex}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+
+\title[ECONS501 \textbullet\ Topic 4]{Topic 4: Microfounded Business Cycles}
+\subtitle{The \RBC\ model, the New Keynesian model, and a glimpse of \textsc{hank}}
+\author{ECONS501 \textendash\ Macroeconomics}
+\institute{University of Waikato}
+\date{}
+
+% ---- Section divider ---------------------------------------------
+% \sectionintro{<number>}{<tagline>} — call immediately after \section
+\newcommand{\sectionintro}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\small\color{wkgrey}SECTION #1}\\[0.4em]
+      {\usebeamercolor[fg]{frametitle}\LARGE\bfseries\insertsection\par}
+      \vspace{0.5em}
+      {\color{wkaccent}\rule{0.45\textwidth}{1.2pt}}\\[1em]
+      \parbox{0.82\textwidth}{\centering\color{wkgrey}#2}
+    \end{center}
+    \vfill
+  \end{frame}}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  \begin{center}\small\color{wkgrey}
+  From Topic 1's \key{disequilibrium} 3-equation model to \key{equilibrium}, fully
+  forward-looking business cycles: \key{\RBC} $\to$ \key{New Keynesian} $\to$ \key{\textsc{hank}}.
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 1 — MICROFOUNDATIONS =============================
+% ===============================================================
+\section{Microfoundations: the building blocks}
+\sectionintro{1}{Labour, production and price-setting \textendash\ the pieces Topic 1 left out, assembled so \key{all} agents optimise under rational expectations.}
+
+\begin{frame}{Where this sits}
+  \textbf{Topic 1} built the \key{3-equation model}: \IS\,–\,\PC\,–\,\MR, an \emph{adaptive}
+  Phillips curve, and a central bank that steers the economy \key{back to} equilibrium. Cycles
+  there are a \key{disequilibrium} phenomenon.
+  \medskip
+
+  \textbf{Topic 4} asks a different question: what if \key{every} agent is forward-looking with
+  rational expectations, and markets \emph{clear}? Two destinations:
+  \begin{itemize}
+    \item \key{\RBC} \textendash\ flexible prices; cycles are an \emph{efficient} equilibrium response to technology.
+    \item \key{New Keynesian} \textendash\ add sticky prices; cycles are an \emph{inefficient} equilibrium, so policy earns its keep.
+  \end{itemize}
+  \begin{bridge}
+  We keep the \key{consumption Euler equation} from Topic 1. We now add three pieces: a
+  \key{labour} choice, a \key{production} side, and \key{price-setting}. Then we assemble.
+  \end{bridge}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Three views of the business cycle}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{center}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+     & \key{3-equation} (Topic 1) & \key{\RBC} & \key{New Keynesian}\\
+    \midrule
+    Cycle is\dots         & disequilibrium            & equilibrium           & equilibrium\\
+    \dots and is          & inefficient               & \emph{Pareto efficient} & inefficient\\
+    Prices                & sticky (inertial \PC)     & fully flexible        & sticky (Calvo)\\
+    Expectations          & \REH\ for CB \& FX only    & \REH\ for all         & \REH\ for all\\
+    Driving shock         & demand \& supply          & technology (\Bt)      & any; policy matters\\
+    Role for policy       & stabilise back to $\ye$   & \emph{none} (no friction) & stabilise the friction\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.4em}
+  \begin{itemize}
+    \item The \NK\ model is the \RBC\ model \key{plus} monopolistic competition and sticky prices.
+    \item The deep difference from Topic 1: here cycles are what optimising agents \emph{choose}, not a gap the CB closes.
+  \end{itemize}
+\end{frame}
+
+% =============== CONSUMPTION–LEISURE ============================
+\begin{frame}{Building block 1: the consumption\textendash leisure trade-off}
+  Put \key{leisure} $\lei$ into the household's problem alongside consumption. Over an infinite
+  horizon, with subjective discount rate $\rho$ and \textsc{crra} preferences:
+  \[
+     \max\;\; \E_t \sum_{s=0}^{\infty}\frac{1}{(1+\rho)^{s}}
+       \left(\ln \Cons_{t+s} + \theta\,\frac{\lei_{t+s}^{\,1-\eta}}{1-\eta}\right),
+     \qquad 1 = \lei_{t}+\lab_{t}.
+  \]
+  \textbf{Intratemporal choice} (within a period): trade consumption against leisure. The first-order
+  condition sets the \key{marginal rate of substitution} equal to the real wage:
+  \begin{importanteq}
+     $\displaystyle \mrs_{\Cons,\lei} \;=\; \frac{u_{\lei}}{u_{\Cons}} \;=\; w_t
+       \qquad\Longleftrightarrow\qquad \text{give up leisure until its value} = w_t.$
+  \end{importanteq}
+  \begin{itemize}
+    \item Hours $\lab_t = 1-\lei_t$: the household's \key{labour supply}.
+    \item \textsc{crra} here makes labour supply \key{near-vertical} \textendash\ a modelling choice that keeps the analysis clean.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Building block 1: the leisure Euler equation}
+  \textbf{Intertemporal choice}: the same logic as consumption, now for \emph{leisure}. Equating
+  the \mrs\ of leisure across periods to its \mrt\ gives the \key{leisure Euler equation}:
+  \[
+     \boxed{\;\lei_t^{\,\eta} \;=\; \E_t\,\frac{(1+\rho)}{(1+\real_t)}\,\frac{w_{t+1}}{w_t}\,\lei_{t+1}^{\,\eta}\;}
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    \begin{itemize}
+      \item The household moves work \key{towards} periods when the wage is \emph{temporarily high}, or the return $\real_t$ is high.
+      \item ``\key{Make hay while the sun shines}'': a good technology period pulls hours \emph{forward}.
+      \item This is the engine of \key{employment fluctuations} in the \RBC\ model.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{bridge}[Pairs with Topic 1]
+    Topic 1's consumption Euler, $\;\Cons_t = \E_t\frac{1+\rho}{1+\real_t}\Cons_{t+1}$, governs
+    \emph{saving}. This new condition governs \emph{work}. Together they close the household's problem.
+    \end{bridge}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============== PRODUCTION =====================================
+\begin{frame}{Building block 2: production and factor markets}
+  Output is produced from capital $K$ and labour $\lab$ with technology $\Bt$ \textendash\ a
+  \key{Cobb\textendash Douglas} function; capital accumulates net of depreciation $\delta$:
+  \[
+     y_t = \Bt_t\,K_t^{\alpha}\,\lab_t^{1-\alpha}, \qquad
+     K_{t+1} = \Inv_t + (1-\delta)K_t .
+  \]
+  Competitive firms hire until each factor's marginal product equals its price (set $P=1$):
+  \[
+     w_t = (1-\alpha)\,\Bt_t K_t^{\alpha}\lab_t^{-\alpha} = \MPL, \qquad
+     \real_t = \alpha\,\Bt_t K_t^{\alpha-1}\lab_t^{1-\alpha} = \MPK .
+  \]
+  \begin{itemize}
+    \item $\alpha$ is capital's income share, $1-\alpha$ labour's.
+    \item The \key{production decision carries no expectations} \textendash\ all its variables are dated $t$. Dynamics enter only through the \emph{household's} Euler equations.
+    \item A higher $\Bt_t$ raises \key{both} the real wage and the real interest rate.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Building block 2: the Solow residual as the shock}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    Rearrange the production function to isolate technology \textendash\ the \key{Solow residual}
+    (total factor productivity):
+    \[
+       \Bt_t \;=\; \frac{y_t}{K_t^{\alpha}\,\lab_t^{1-\alpha}} .
+    \]
+    \begin{itemize}
+      \item The part of output \key{not} explained by measured inputs.
+      \item Empirically \key{procyclical} and it \key{falls in recessions} \textendash\ which the \RBC\ reads as technology itself moving.
+      \item Found by \key{calibrating} $\alpha$ (e.g.\ Prescott 1986) and plugging in data on $y,K,\lab$.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \figplaceholder{4.3cm}{fig\_solow\_residual.pdf}{US Solow residual (log TFP), NBER recessions shaded.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Building block 3: technology shocks and persistence}
+  The shock to $\Bt$ is modelled as a \key{persistent} (\textsc{ar}(1)) process:
+  \begin{importanteq}
+     $\displaystyle \Bt_t \;=\; \xi\,\Bt_{t-1} \;+\; \varepsilon_t, \qquad 0<\xi<1 .$
+  \end{importanteq}
+  \begin{itemize}
+    \item $\varepsilon_t$ is the \key{random} technology surprise; $\xi$ sets how slowly it dies away.
+    \item \key{Persistence is the point}: with $\xi=0$ a shock vanishes next period \textendash\ a one-off jump, not a cycle. With $0<\xi<1$ the shock \emph{lingers}, and optimising agents spread its effects over time.
+    \item This built-in persistence, \key{amplified} by capital accumulation, is what turns a sequence of shocks into \key{cycles}.
+  \end{itemize}
+  \begin{bridge}[An ad hoc piece]
+  The $\xi$ process has \emph{no} microfoundation \textendash\ it is assumed. Critics will press
+  exactly here: \emph{what are these shocks, really?}
+  \end{bridge}
+\end{frame}
+
+% =============== PRICE-SETTING ==================================
+\begin{frame}{Building block 4: price-setting \textendash\ time vs state dependence}
+  Once firms \key{set prices}, \emph{how often} they reset shapes how fast the price level responds.
+  Two traditions:
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \key{Time-dependent (Calvo)}
+    \begin{itemize}
+      \item A \emph{fixed fraction} gets a random ``green light'' to reset \textendash\ \key{calendar-driven}.
+      \item Analytically clean $\Rightarrow$ the \NKPC.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \key{State-dependent (menu cost)}
+    \begin{itemize}
+      \item Reset when the price is far enough from target to beat a fixed cost \textendash\ an $(S,s)$ band; \key{shock-driven}.
+      \item \key{Selection effect} $\Rightarrow$ faster, larger price response, \emph{smaller} real effects.
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  \begin{center}
+  \begin{tikzpicture}[>=Latex,scale=0.82]
+    % Calvo timeline
+    \node[left] at (0,0.9) {\scriptsize Calvo};
+    \draw[->,wkgrey] (0.4,0.9) -- (8.6,0.9);
+    \foreach \x in {1.1,2.0,3.7,5.1,5.8,7.6}{\fill[wkaccent] (\x,0.9) circle (2.2pt);}
+    \node[right,wkgrey] at (8.7,0.9){\scriptsize random resets};
+    % Menu-cost (Ss) timeline
+    \node[left] at (0,0.1) {\scriptsize Menu cost};
+    \draw[->,wkgrey] (0.4,0.1) -- (8.6,0.1);
+    \foreach \x in {2.4,4.9,7.2}{\fill[wkwarn] (\x,0.1) circle (2.2pt);}
+    \node[right,wkgrey] at (8.7,0.1){\scriptsize reset when price gap hits the band};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Building block 4: monopolistic competition and the markup}
+  Firms produce \key{differentiated} goods, so each has some price-setting power and sets price as a
+  \key{markup} over marginal cost. In logs, a firm's \key{optimal reset price} depends on the price
+  level and the \key{output gap}:
+  \begin{importanteq}
+     $\displaystyle p^{**}_t \;=\; p_t \;+\; \alpha\,\outgap_t,
+       \qquad \outgap_t \equiv \log y_t - \log \ye .$
+  \end{importanteq}
+  \begin{itemize}
+    \item When output is \key{above} equilibrium ($\outgap_t>0$), desired prices are \emph{higher}: marginal costs are up.
+    \item Firms maximise a \key{quadratic} profit loss from being away from $p^{**}$ \textendash\ the tractable base for Calvo.
+    \item Combine \emph{this} target with \emph{Calvo} resetting $\Rightarrow$ the New Keynesian Phillips curve (Section 3).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 1 \textendash\ summary}
+  \begin{itemize}
+    \item \key{Consumption\textendash leisure}: the intratemporal \mrs$=w$ gives labour supply; the \key{leisure Euler equation} makes hours move \emph{intertemporally} \textendash\ work when the wage is temporarily high.
+    \item \key{Production}: Cobb\textendash Douglas with $w=\MPL$, $\real=\MPK$; the \key{Solow residual} is technology, the shock's empirical proxy.
+    \item \key{Technology shocks}: a persistent \textsc{ar}(1) \textendash\ persistence is what makes cycles, not jumps.
+    \item \key{Price-setting}: \emph{time}-dependent (Calvo) vs \emph{state}-dependent (menu cost); with monopolistic competition, the reset target is $p^{**}=p+\alpha\outgap$.
+    \item \key{Next}: bolt consumption\textendash leisure + production + technology together \textendash\ the \RBC\ model.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 2 — THE RBC MODEL ================================
+% ===============================================================
+\section{The Real Business Cycle model}
+\sectionintro{2}{Technology drives the cycle; optimising households make it persist. Cycles are an \key{efficient equilibrium} \textendash\ and that is exactly the controversial part.}
+
+\begin{frame}{The \RBC\ logic}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    A \key{deductive} programme: start from a clean, full-information optimising model and ask how
+    well it \emph{reproduces} the cycle. Core assumptions:
+    \begin{itemize}
+      \item Representative, infinitely-lived \key{optimising} household.
+      \item \key{Flexible} wages and prices \textendash\ only \emph{real} variables matter.
+      \item \key{Rational expectations}; perfect competition.
+      \item Persistent \key{technology shocks} shift the production function.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{cbpractice}[The provocative claim]
+    Cycles are an \key{equilibrium} and \key{Pareto efficient}. Employment moves because households
+    \emph{choose} to work more or less \textendash\ there is \key{no involuntary unemployment} and
+    \key{no} role for stabilisation policy.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The model, in two intertemporal conditions}
+  Everything reduces to the household's \key{two} Euler equations, closed by production, capital
+  accumulation and the technology process:
+  \[
+    \underbrace{\Cons_t = \E_t\tfrac{1+\rho}{1+\real_t}\Cons_{t+1}}_{\textstyle \text{consumption Euler (saving)}}
+    \qquad
+    \underbrace{\lei_t^{\eta}= \E_t\tfrac{1+\rho}{1+\real_t}\tfrac{w_{t+1}}{w_t}\lei_{t+1}^{\eta}}_{\textstyle \text{leisure Euler (work)}}
+  \]
+  \[
+     y_t=\Bt_tK_t^{\alpha}\lab_t^{1-\alpha},\quad
+     K_{t+1}=\Inv_t+(1-\delta)K_t,\quad
+     \Bt_t=\xi\Bt_{t-1}+\varepsilon_t,\quad
+     y_t=\Cons_t+\Inv_t .
+  \]
+  \begin{itemize}
+    \item With competitive factor prices $w_t=\MPL$, $\real_t=\MPK$, this is a \key{closed dynamic system}.
+    \item A technology surprise $\varepsilon_t$ sets it in motion; the Euler equations propagate it.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Propagation: a positive technology shock}
+  \begin{center}
+  \begin{tikzpicture}[>=Latex,node distance=5mm,
+      box/.style={draw=wkaccentL,fill=wkbg,rounded corners=2pt,inner sep=4pt,
+                  font=\scriptsize,align=center,text width=2.5cm,minimum height=1cm}]
+    \node[box] (shock) {$\varepsilon_t\!\uparrow$\\ $\Bt_t\!\uparrow$ (persistent)};
+    \node[box,right=of shock] (mp) {$\MPL,\MPK\!\uparrow$\\ $w_t,\real_t\!\uparrow$};
+    \node[box,right=of mp] (sub) {hours $\lab_t\!\uparrow$\\ \emph{intertemporal substitution}};
+    \node[box,below=7mm of mp] (save) {$\real_t\!\uparrow\Rightarrow$ saving$\uparrow$\\ $\Cons_t$ up \emph{little}};
+    \node[box,right=of sub] (amp) {$\Inv_t\!\uparrow\Rightarrow K_{t+1}\!\uparrow$\\ labour demand$\uparrow$ \textbf{(amplify)}};
+    \draw[->,wkgrey] (shock)--(mp);
+    \draw[->,wkgrey] (mp)--(sub);
+    \draw[->,wkgrey] (mp)--(save);
+    \draw[->,wkgrey] (sub)--(amp);
+    \draw[->,wkgrey] (save.east) -- ($(amp.south west)+(0,-0.1)$);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item \key{Consumption smoothing}: because the wage rise is temporary, $\Cons$ moves little; the windfall goes to \key{saving and investment} \textendash\ so $\Inv$ is far more volatile than $\Cons$.
+    \item \key{Hours} jump because the wage is high \emph{now} (substitute work across time).
+    \item Higher saving $\to$ more capital $\to$ labour demand up again: the shock is \key{amplified}, then \key{peters out} as $\Bt$ returns to trend.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The same story as impulse responses}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.95]
+      \draw[->,wkgrey] (0,0) -- (7.4,0) node[right,font=\scriptsize]{quarters};
+      \draw[->,wkgrey] (0,-0.2) -- (0,3.1) node[above,font=\scriptsize]{response};
+      \draw[dashed,wkgrey] (0,0.0) -- (7.2,0.0);
+      % investment: big hump
+      \draw[wkwarn,thick] plot[smooth,tension=0.7] coordinates{(0,0)(0.6,2.7)(1.6,2.0)(3,1.1)(5,0.4)(7,0.1)};
+      \node[wkwarn,font=\scriptsize] at (1.3,2.95){investment / saving};
+      % output: medium hump
+      \draw[wkaccent,thick] plot[smooth,tension=0.7] coordinates{(0,0)(0.6,1.7)(1.6,1.4)(3,0.9)(5,0.4)(7,0.12)};
+      \node[wkaccent,font=\scriptsize] at (3.4,1.25){output};
+      % hours: smaller hump
+      \draw[wkaccentL,thick] plot[smooth,tension=0.7] coordinates{(0,0)(0.6,1.1)(1.6,0.85)(3,0.55)(5,0.25)(7,0.08)};
+      \node[wkaccentL,font=\scriptsize] at (4.9,0.72){hours, real wage};
+      % consumption: small, smooth
+      \draw[wkdark,thick,densely dotted] plot[smooth,tension=0.7] coordinates{(0,0)(0.8,0.45)(2,0.5)(4,0.42)(7,0.25)};
+      \node[wkdark,font=\scriptsize] at (5.6,0.4){consumption};
+    \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+    Response to a \key{one-period} technology increase:
+    \begin{itemize}
+      \item \key{Small, smooth} consumption response.
+      \item \key{Large} saving / investment response.
+      \item \key{Hours} rise on impact with the real wage.
+    \end{itemize}
+    \footnotesize\color{wkgrey}Schematic, after Carlin \& Soskice Fig.~16/18. Magnitudes are illustrative.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Taking the \RBC\ to data}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    The \RBC\ is judged by whether its \key{simulated moments} match the data:
+    \begin{enumerate}
+      \item Choose functional forms (production, utility).
+      \item \key{Calibrate} parameters from micro/long-run data.
+      \item Extract \key{Solow residuals} as the shocks.
+      \item \key{Simulate} the model economy.
+      \item \key{HP-filter} the simulation; compute business-cycle statistics; compare.
+    \end{enumerate}
+    The basic model matches \key{many} moments (King et al., 1988) and, being deductive, is
+    \key{immune to the Lucas critique}.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \figplaceholder{3.6cm}{fig\_bc\_moments.pdf}{US business-cycle facts: $\sigma_C<\sigma_Y\ll\sigma_I$; procyclical comovement; persistence.}
+    \vspace{0.3em}
+    {\footnotesize\color{wkgrey}Target facts: consumption \emph{smoother} than output, investment far \emph{more} volatile, all strongly procyclical and persistent.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Criticisms of the basic \RBC}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \key{The shock}
+    \begin{itemize}
+      \item Are recessions really periods of \key{technological regress}? Hard to believe.
+      \item The Solow residual also picks up \key{capacity utilisation} and \key{labour hoarding} \textendash\ not pure technology.
+      \item Persistent shocks are \emph{needed} for the fit, yet are assumed.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \key{The labour market}
+    \begin{itemize}
+      \item Matching employment volatility needs a labour-supply elasticity $\approx 4.9$ \textendash\ far above \key{micro} estimates.
+      \item Hours vary \emph{more} than productivity in the data; the real wage is \key{only mildly} procyclical (and differs US vs Europe).
+      \item Is \emph{all} unemployment really \key{voluntary}?
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \begin{bridge}[The opening for sticky prices]
+  If demand shocks and underused capacity drive much of the cycle, we need a model where
+  \key{demand matters} \textendash\ which means \key{prices that do not clear markets instantly}.
+  \end{bridge}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The lasting contribution: \textsc{dsge}}
+  Whatever its empirical troubles, the \RBC\ reshaped how macro is done. It gave us the
+  \key{\textsc{dsge}} template:
+  \begin{itemize}
+    \item \key{D}ynamic \textendash\ how the economy evolves over time.
+    \item \key{S}tochastic \textendash\ driven by explicit shocks and uncertainty.
+    \item \key{G}eneral \key{E}quilibrium \textendash\ markets clear jointly, from microfoundations.
+  \end{itemize}
+  \vspace{0.2em}
+  \begin{itemize}
+    \item Forced macro onto \key{microfoundations} and \key{Lucas-robust} policy analysis.
+    \item Established that \key{supply shocks} matter for the cycle.
+    \item A \key{methodology to build on}: add frictions and you get the \key{New Keynesian \textsc{dsge}} model \textendash\ Section 3.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 2 \textendash\ summary}
+  \begin{itemize}
+    \item The \key{\RBC} = consumption Euler $+$ leisure Euler $+$ production $+$ capital $+$ a persistent technology shock.
+    \item \key{Propagation}: consumption-smoothing sends windfalls to investment; intertemporal substitution moves hours; capital accumulation amplifies; the shock then fades.
+    \item It \key{fits many moments} but asks us to believe recessions are technological regress and labour supply is very elastic \textendash\ the \key{controversial} core.
+    \item Its \key{lasting} legacy is the \textsc{dsge} method \textendash\ the launch pad for the New Keynesian model.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Carlin \& Soskice (2015), ch.~16 appendix; S\o rensen \& Whitta-Jacobsen, ch.~18; King, Plosser \& Rebelo (1988); Prescott (1986).}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 3 — THE NEW KEYNESIAN MODEL ======================
+% ===============================================================
+\section{The New Keynesian model}
+\sectionintro{3}{The \RBC\ with monopolistic competition and sticky prices. Now money is non-neutral, cycles are inefficient, and a \key{policy rule} is back \textendash\ but everything is forward-looking.}
+
+\begin{frame}{From \RBC\ to \NK}
+  Take the \RBC\ and add \key{two} frictions:
+  \begin{itemize}
+    \item \key{Monopolistic competition} (a \emph{real} rigidity) \textendash\ firms set price $=$ markup over \textsc{mc}.
+    \item \key{Calvo sticky prices} (a \emph{nominal} rigidity) \textendash\ only a fraction reset each period.
+  \end{itemize}
+  \vspace{0.2em}
+  Consequences:
+  \begin{itemize}
+    \item Money is \key{non-neutral}: demand and monetary policy move \emph{real} output.
+    \item Cycles are an \key{inefficient} equilibrium \textendash\ so an inflation-targeting CB is \key{welfare-improving}.
+    \item The model collapses to \key{three equations}: a \key{dynamic \IS}, the \key{\NKPC}, and a \key{policy rule}.
+  \end{itemize}
+  \begin{bridge}
+  Same \emph{three slots} as Topic 1's \IS\,–\,\PC\,–\,\MR\ \textendash\ but now \key{all} actors
+  are forward-looking with \REH, not just the CB.
+  \end{bridge}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The NK demand side: a dynamic \IS\ curve}
+  No capital here \textendash\ all output is consumed \textendash\ so the \key{consumption Euler}
+  \emph{is} the demand block. Log-linearise and write in output-gap form:
+  \begin{importanteq}
+     $\displaystyle \outgap_t \;=\; \E_t\,\outgap_{t+1} \;-\; \frac{1}{\sigma}\bigl(\real_t-\rnat\bigr)$
+  \end{importanteq}
+  \begin{itemize}
+    \item $\sigma$ is the \key{elasticity of intertemporal substitution}; $\rnat$ the \key{natural} real rate.
+    \item \key{Forward-looking}: today's gap depends on the \emph{expected future} gap and on $\real_t$ relative to $\rnat$.
+    \item Iterating forward, the \key{entire expected path} of real rates matters \textendash\ not just today's:
+    \[
+       \outgap_t = -\,\frac{1}{\sigma}\,\E_t\sum_{i=0}^{\infty}\bigl(\real_{t+i}-\rnat\bigr).
+    \]
+    \item So \key{forward guidance} \textendash\ promises about future rates \textendash\ moves output \emph{now}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The NK supply side: deriving the \NKPC}
+  \small
+  Calvo: a firm resetting today knows it may be \key{stuck} for a while, so it prices off
+  \emph{expected future} conditions. Present value of profits from reset price $p^*_t$
+  (discount $\psi$, survival $1-\delta$):
+  \[
+     V_t=\sum_{i=0}^{\infty}[(1-\delta)\psi]^{i}\,
+        \bigl\{A-(p^*_t-p_{t+i}-\alpha \outgap_{t+i})^2\bigr\}.
+  \]
+  First-order condition in $p^*_t$, then use $\pi_t=\delta\pi^*_t$ and collect the geometric series
+  (full algebra in the appendix). Replacing next period's inflation by its \key{expectation}:
+  \begin{importanteq}
+     $\displaystyle \pi_t \;=\; \psi\,\E_t\,\pi_{t+1} \;+\; \kappa\,\outgap_t,
+       \qquad \kappa=\frac{\delta[\,1-(1-\delta)\psi\,]}{1-\delta}\,\alpha .$
+  \end{importanteq}
+  \begin{itemize}
+    \item Inflation today $=$ \key{expected future inflation} $+$ pressure from the \key{output gap}.
+    \item More firms free to reset ($\delta\to1$) $\Rightarrow$ \key{steeper} \NKPC; fully flexible prices $\Rightarrow$ \key{vertical}.
+  \end{itemize}
+  \vspace{-0.3em}
+  {\scriptsize\color{wkgrey}Notation: here $\delta$ is the Calvo reset probability and $\psi$ the discount factor (Carlin \& Soskice). In Section 2, $\delta$ was capital depreciation; the two never appear together.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{\NKPC\ vs the adaptive-expectations \PC}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{center}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+     & \key{Adaptive \PC} (Topic 1) & \key{\NKPC}\\
+    \midrule
+    Form            & $\pi_t=\pi_{t-1}+\alpha\outgap_t$ & $\pi_t=\psi\E_t\pi_{t+1}+\kappa\outgap_t$\\
+    Expectations    & \key{backward} ($\pi_{t-1}$)      & \key{forward} ($\E_t\pi_{t+1}$)\\
+    A positive gap  & inflation \key{rises}             & inflation \key{falls} back from a jump\\
+    Dynamics        & \key{inertial} (sticky inflation) & \key{jumps} on news\\
+    Disinflation    & \key{costly} (needs $\outgap<0$)  & \key{costless} if credible\\
+    Flexible-price limit & \textendash                  & \key{vertical} ($\delta\to1$)\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The sign flips because the \emph{inherited} term differs: $\pi_{t-1}$ pushes inflation \key{up} along a gap; $\E_t\pi_{t+1}$ pulls it \key{down} toward the future.
+    \item This single change \textendash\ \key{what firms look at} \textendash\ rewrites the policy problem.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Forward iteration and credibility}
+  Repeatedly substitute the \NKPC\ into itself: inflation is the \key{discounted sum of expected
+  future output gaps}:
+  \[
+     \pi_t \;=\; \kappa\,\E_t\sum_{i=0}^{\infty}\psi^{\,i}\,\outgap_{t+i}.
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    \begin{itemize}
+      \item Inflation \key{jumps} today on \emph{any news} about future gaps \textendash\ it is not pinned by the past.
+      \item \key{Costless disinflation}: if agents believe future gaps will be zero, $\pi_t$ falls \emph{without} a recession.
+      \item \key{Credibility is everything}: to get low inflation, the CB commits to a path of \key{zero future output gaps}.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{cbpractice}[Why expectations management is the job]
+    In the \NK\ world the central bank's main instrument is the \key{expected future}. Announcements,
+    frameworks and reputation do the heavy lifting \textendash\ not just today's rate.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Inflation trajectories: backward vs forward}
+  Same \key{finite} positive output-gap shock ($\outgap=\Delta$ for $T$ periods), two Phillips curves:
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.95]
+      \draw[->,wkgrey] (0,0) -- (7.6,0) node[right,font=\scriptsize]{time};
+      \draw[->,wkgrey] (0,0) -- (0,3.0) node[above,font=\scriptsize]{$\pi$};
+      \draw[dashed,wkgrey] (0,0) -- (7.4,0);
+      \node[font=\scriptsize,wkgrey] at (3.3,-0.33){$t$ \hspace{2.3cm} $t+T$};
+      \draw[dotted,wkgrey] (3.0,0)--(3.0,2.8);
+      % backward (adaptive): builds up to T.alpha.Delta then falls
+      \draw[wkdark,thick] plot[smooth,tension=0.5] coordinates{(0,0)(0.6,0.5)(1.2,1.0)(1.8,1.5)(2.4,2.0)(3.0,2.5)(3.6,1.9)(4.4,1.2)(5.4,0.6)(7.0,0.15)};
+      \node[wkdark,font=\scriptsize,align=left] at (1.5,2.35){adaptive:\\ \emph{builds up}};
+      % forward (NK): jumps at t then declines
+      \draw[wkaccent,thick] plot[smooth,tension=0.5] coordinates{(0.05,0)(0.1,2.1)(0.8,1.75)(1.6,1.45)(2.4,1.15)(3.0,0.9)(3.8,0.5)(5.0,0.18)(7.0,0.03)};
+      \node[wkaccent,font=\scriptsize,align=left] at (5.3,1.25){\NKPC:\\ \emph{jumps, then falls}};
+    \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \begin{itemize}
+      \item \key{Adaptive}: each period adds the gap, so inflation \key{climbs} to $\approx T\alpha\Delta$ while the gap lasts, then unwinds.
+      \item \key{\NKPC}: firms price in \emph{all} future gaps at once, so inflation \key{jumps on impact} and \key{declines} as fewer future gaps remain.
+      \item Opposite slopes from the \emph{same} shock \textendash\ the clearest signature of forward vs backward expectations.
+    \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{NK monetary policy and transmission}
+  The third equation is a \key{policy rule} \textendash\ a \key{Taylor rule} obeying the \key{Taylor principle} (raise the \emph{real} rate when inflation rises).
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.85]
+      \draw[->,wkgrey] (0,0) -- (7.0,0) node[right,font=\scriptsize]{quarters};
+      \draw[->,wkgrey] (0,-1.1) -- (0,2.2) node[above,font=\scriptsize]{};
+      \draw[dashed,wkgrey] (0,0) -- (6.8,0);
+      % output gap & inflation: jump up then decay
+      \draw[wkaccent,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.15,1.7)(1,1.25)(2.2,0.8)(4,0.35)(6.5,0.08)};
+      \node[wkaccent,font=\scriptsize] at (2.5,1.35){output gap, inflation $\uparrow$};
+      % real rate: dips below natural for ~6q then returns
+      \draw[wkwarn,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.2,-0.9)(1.2,-0.8)(2.6,-0.55)(4.2,-0.25)(6.5,-0.05)};
+      \node[wkwarn,font=\scriptsize] at (3.7,-0.78){$\real_t-\rnat<0$ (surprise cut)};
+    \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \key{A surprise rate cut}:
+    \begin{itemize}
+      \item Real rate falls below $\rnat$ for several quarters.
+      \item Via the Euler equation, households \key{consume more} now $\Rightarrow$ output and inflation \key{jump on impact}.
+      \item The CB then \key{guides} the economy back.
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  {\footnotesize\color{wkgrey}\key{Core NK channel}: transmission runs through the household's consumption response to the real rate \textendash\ hold this thought for \textsc{hank}.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Optimal policy and the trade-off}
+  The CB minimises a \key{dynamic} loss in inflation and output-gap deviations. \key{Absent} any
+  shock to the \NKPC:
+  \[
+     \pi_t=\psi\E_t\pi_{t+1}+\kappa\outgap_t
+     \;\;\Longrightarrow\;\;
+     \text{\key{strict inflation targeting}: set } \outgap_t=0 \Rightarrow \pi_t=0 .
+  \]
+  Zero gap and target inflation \key{together} \textendash\ a ``divine coincidence''. But add a
+  \key{cost-push} shock $u_t$ (e.g.\ a change in wage bargaining power):
+  \begin{importanteq}
+     $\displaystyle \pi_t \;=\; \psi\,\E_t\,\pi_{t+1} \;+\; \kappa\,\outgap_t \;+\; u_t .$
+  \end{importanteq}
+  \begin{itemize}
+    \item Now the CB \key{cannot} hit both at once \textendash\ a genuine \key{trade-off} reappears.
+    \item It must accept \emph{some} inflation \emph{and} \emph{some} output gap \textendash\ and \emph{how} it does so depends on whether it can \key{commit}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Commitment vs discretion: the stabilization bias}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.9]
+      \draw[->,wkgrey] (0,0) -- (7.0,0) node[right,font=\scriptsize]{quarters};
+      \draw[->,wkgrey] (0,-0.9) -- (0,2.4) node[above,font=\scriptsize]{$\pi$};
+      \draw[dashed,wkgrey] (0,0) -- (6.8,0);
+      % discretion: big jump, back to zero
+      \draw[wkwarn,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.15,2.1)(1,1.3)(2.2,0.7)(3.6,0.3)(6.5,0.05)};
+      \node[wkwarn,font=\scriptsize] at (3.0,1.55){discretion};
+      % commitment: smaller jump, dips negative, returns
+      \draw[wkaccent,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.15,1.2)(1,0.55)(2.0,0.05)(2.8,-0.35)(4.0,-0.2)(6.5,-0.03)};
+      \node[wkaccent,font=\scriptsize] at (4.6,-0.55){commitment};
+    \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    After a cost-push shock:
+    \begin{itemize}
+      \item \key{Discretion} (re-optimise each period): a \key{bigger} inflation jump and output cost \textendash\ the \key{stabilization bias}.
+      \item \key{Commitment}: promise future restraint, inflation \key{overshoots downward} then returns; the \key{price level} is pinned.
+      \item \key{Time inconsistency}: once the shock passes, the CB is \key{tempted} to renege \textendash\ which is why credibility pays.
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  {\footnotesize\color{wkgrey}Discretion $\approx$ inflation targeting; commitment $\approx$ price-level targeting (Gal\'i 2008, ch.~5).}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 3 \textendash\ summary}
+  \begin{itemize}
+    \item The \key{\NK} model $=$ \RBC\ $+$ monopolistic competition $+$ Calvo sticky prices: three equations, all \key{forward-looking} under \REH.
+    \item \key{Dynamic \IS}: the whole \emph{expected path} of real rates drives demand \textendash\ forward guidance works.
+    \item \key{\NKPC}: $\pi_t=\psi\E_t\pi_{t+1}+\kappa\outgap_t$ \textendash\ inflation \emph{jumps} on news; disinflation is \emph{costless} if credible; the opposite of Topic 1's inertial \PC.
+    \item \key{Policy}: strict inflation targeting absent shocks; a cost-push term brings back a trade-off, and \key{commitment} beats \key{discretion} (stabilization bias).
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Carlin \& Soskice (2015), ch.~16 \& appendix; Gal\'i (2008); Blanchard (2018).}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 4 — HANK TEASER ==================================
+% ===============================================================
+\section{A glimpse of HANK}
+\sectionintro{4}{The representative agent has one channel. Put \key{heterogeneous households} back in \textendash\ and Topic 1's hand-to-mouth $\lambda$ reappears, from the ground up.}
+
+\begin{frame}{Why heterogeneity? One channel is not enough}
+  In the baseline \NK\ (a \key{representative agent}, \textsc{rank}), monetary policy works through
+  \key{one} channel: the household's \key{intertemporal substitution} \textendash\ the \emph{direct}
+  response to the real rate.
+  \begin{itemize}
+    \item But the \key{\textsc{gfc}} put \key{inequality and balance sheets} at the centre of policy.
+    \item Empirically, most of the consumption response to a rate change is \key{indirect} \textendash\ via \key{labour income} and \key{fiscal} feedbacks \textendash\ which a single representative agent cannot capture.
+    \item We need households that \key{differ} in income risk, wealth and marginal propensity to consume.
+  \end{itemize}
+  \begin{bridge}
+  Topic 1 estimated a \key{hand-to-mouth share $\lambda$} (Campbell\textendash Mankiw) and asked why
+  consumption tracks current income. \textsc{hank} \key{generates} that $\lambda$ from
+  micro heterogeneity.
+  \end{bridge}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{KMV \textsc{hank}, in one slide}
+  \textbf{Kaplan, Moll \& Violante (2018)}: a \NK\ model with \key{incomplete markets} and \key{two assets}.
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+    \begin{itemize}
+      \item Households are \key{ex-ante identical} but face \key{uninsurable} income risk.
+      \item Save in a \key{liquid} (low-return) asset and an \key{illiquid} (high-return) asset \textendash\ moving between them is costly.
+      \item This generates \key{hand-to-mouth} and \key{wealthy hand-to-mouth} households \textendash\ an average quarterly \key{\textsc{mpc} of 15\textendash20\%}, matching the data.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \begin{cbpractice}[Transmission becomes richer]
+    A rate cut now works largely through \key{indirect} channels: higher labour income for high-\textsc{mpc}
+    households, portfolio effects, and the \key{fiscal} response to lower debt-service. The
+    \emph{distribution} of income shapes the multiplier.
+    \end{cbpractice}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \key{Lesson}: the aggregate potency of monetary (and fiscal) policy depends on \emph{who} holds the debt, the wealth and the income risk \textendash\ exactly the $\lambda$ Topic 1 measured.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Topic 4 \textendash\ where we have been, where next}
+  \begin{itemize}
+    \item \key{Microfoundations}: consumption\textendash leisure \& the leisure Euler; Cobb\textendash Douglas production with the Solow residual; persistent technology shocks; Calvo vs menu-cost price-setting.
+    \item \key{\RBC}: technology-driven, efficient cycles \textendash\ a powerful method (\textsc{dsge}) resting on contested assumptions.
+    \item \key{\NK}: \RBC\ $+$ sticky prices $\Rightarrow$ dynamic \IS, the \NKPC, and forward-looking policy; inflation \emph{jumps} and credibility rules.
+    \item \key{\textsc{hank}}: heterogeneity revives Topic 1's hand-to-mouth households \textendash\ richer transmission, distributional policy.
+    \item \key{Next}: take these impulse responses to \key{data} (local projections, high-frequency shocks), as we began in Topic 1.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Carlin \& Soskice (2015), ch.~16 \& web appendix; Gal\'i (2008); Kaplan, Moll \& Violante (2018, \emph{AER}); Kaplan \& Violante (2014).}
+\end{frame}
+
+\end{document}

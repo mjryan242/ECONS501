@@ -33,6 +33,8 @@
 # which MUST stay tracked because Overleaf cannot run R.
 topic1/slides/*.pdf
 topic1/notes/*.pdf
+topic4/slides/*.pdf
+topic4/notes/*.pdf
 
 # ---- R ----------------------------------------------------------
 .Rhistory
@@ -50,8 +52,10 @@ topic1/R/data/processed/
 # Large binaries / third-party copyrighted material: no need to sync
 # these into Overleaf on every pull.
 Topic 1 Slides for ECONS501.pptx
+Topic 4 Slides for ECONS501 (1).pptx
 Jappelli and Pistaferri.pdf
 ECONS301_paperoutline.pdf
+Carlin and Soskice, appendix_ch16, 2015.pdf
 
 # ---- ECONS301 (same conventions as topic1) ----------------------
 # FRED API key — never commit (comment on its own line; inline # is literal)
