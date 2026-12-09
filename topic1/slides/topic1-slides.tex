@@ -253,8 +253,8 @@
     \end{enumerate}
     \end{column}
     \begin{column}{0.46\textwidth}
-    \begin{bridge301}[From a curve to a restriction]
-    This is the shift \textsc{501} asks of you: a model is not a picture, it is a set of \emph{restrictions} you can take to data and reject.
+    \begin{bridge301}[Empirically testab;e]
+    These are   a set of \emph{restrictions} you can take to data and reject.
     \end{bridge301}
     \end{column}
   \end{columns}
@@ -266,43 +266,29 @@
   \begin{itemize}
     \item \key{Excess sensitivity} (Campbell \& Mankiw, 1989): $\Delta c$ \emph{does} respond to
           \emph{predictable} income. Credit-constrained or rule-of-thumb households consume current income.
-    \item \key{Excess smoothness} (Deaton): $\Delta c$ responds \emph{too little} to permanent income news.
+          \item Campbell \& Mankiw (1989) regressed disposable income per person on real purchases of customer nondurables per person and services. Note $$cor(\Delta y_t,\varepsilon_t ) \neq 0 $$, there need IV.
+          \item Campbell \& Mankiw (1989) use lags of consumption as instruments.  As if $\varepsilon_t$ is new information, it should not be known at $t-1$
   \end{itemize}
   \vspace{0.3em}
   A tractable hybrid \textendash\ a fraction $\lambda$ of income goes to rule-of-thumb households:
   \[
      \Delta c_t \;=\; \lambda\,\Delta y_t \;+\; (1-\lambda)\,\varepsilon_t .
   \]
-  $\lambda=0$ is the pure PIH; $\lambda=1$ is the old \textsc{301} rule. \key{The data pick a number in between.}
+  $\lambda=0$ is the pure PIH 
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{Taking $\lambda$ to the data}
-  \begin{columns}[T]
-    \begin{column}{0.54\textwidth}
-      \centering
-      \includegraphics[width=\linewidth]{fig_s2_cm_scatter.pdf}
-    \end{column}
-    \begin{column}{0.44\textwidth}
-      \centering
-      \resizebox{\linewidth}{!}{\input{../figures/tab_s2_cm.tex}}
-      \vspace{0.5em}
-      \raggedright\small
-      \begin{itemize}
-        \item \textsc{ols} is biased ($\Delta y$ correlates with news $\varepsilon$); we \key{instrument} with lagged growth.
-        \item $\lambda$ is large and precise \textendash\ the \key{pure PIH is rejected}, yet $\lambda<1$: part of $\Cons$ \emph{is} forward-looking.
-      \end{itemize}
-    \end{column}
-  \end{columns}
+ [there is a quarto document under topic 1 showing the nz results need to refine this further]
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Why this number matters at a central bank}
+\begin{frame}{Why this number matters for policy makers}
   \begin{cbpractice}[The $\lambda$ you estimate is a policy parameter]
   \begin{itemize}
     \item A \key{higher $\lambda$} means fiscal transfers and income shocks pass more strongly into spending \textendash\ larger short-run multipliers.
     \item It tells you \emph{who} is on the margin: constrained households respond to cash now, not to forward guidance.
-    \item It is why modern models carry \key{hand-to-mouth} households, and why targeted transfers beat broad ones in a liquidity-constrained recession.
+    \item It is why modern models carry \key{hand-to-mouth} households (modern macro models have moved on from a representative consumer to HANK).
   \end{itemize}
   \end{cbpractice}
   \vspace{-0.2em}
@@ -311,25 +297,108 @@
 
 % =============== INVESTMENT =====================================
 \begin{frame}{Forward-looking investment and Tobin's $q$}
-  A firm installing capital weighs the \key{present value} of the profits it will earn against its cost.
+  Tobin (1969): A firm installing capital weighs the \key{present value} of the profits it will earn against its cost.
   Invest while an extra unit of capital adds more market value than it costs to install:
   \[
-     q \;\equiv\; \frac{\text{market value of installed capital}}{\text{replacement cost}}, \qquad
-     \text{invest if } q>1.
+     Q \;\equiv\; \frac{\text{market value of installed capital}}{\text{replacement cost}}, \qquad
+     \text{invest if } Q>1.
   \]
+
+  Carlin and Soskice (hereafter CS)\footnote{Macroeconomics: Institutions, Instability and the Financial Syste} work with marginal $q$
+
+   \[
+     q \;\equiv\; \frac{\text{MB of investment}}{\text{MC of investment}} = \frac{P f_k}{\delta + \real}
+  \]
+
+  
   \begin{itemize}
+  \item $P$ is the price of output, $f_k$ is the marginal product of capital and $\delta$ is depreciation.
     \item $q$ is a \key{forward-looking} summary statistic: it embeds expected future profits and the discount rate $\real$.
     \item Monetary policy moves $\Inv$ by moving $\real$ \textendash\ and hence $q$.
   \end{itemize}
-  \begin{bridge301}[The frictionless benchmark]
-  With $q>1\Rightarrow$ invest, investment should be smooth and rate-sensitive. Section 1's data said the opposite: investment is \emph{lumpy and volatile}. What is missing?
-  \end{bridge301}
+\end{frame}
+
+\begin{frame}{Forward-looking investment and uncertainty}
+ 
+  With $q>1\Rightarrow$ invest, investment should be smooth and rate-sensitive.  Data says the opposite: investment is \emph{lumpy and volatile}. What is missing?
+   [plot standard deviations of C,I,G here]
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Irreversibility and the option to wait (Dixit, 1992)}
-  Most investment is \key{irreversible} and the future is \key{uncertain}. Waiting has value:
-  you keep the option to \emph{not} invest if things turn out badly.
+\begin{frame}{Irreversibility and the option value of waiting}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \small
+      You can make an initial investment of \$2500, which yields a
+      \emph{stochastic} payoff:
+      \begin{itemize}
+        \item At $t=0$ you receive \$200 for sure.
+        \item From $t=1$ onward payoffs are uncertain:
+          \begin{itemize}\small
+            \item good state (prob.\ $Pr$): \$300 \emph{forever};
+            \item bad state (prob.\ $1-Pr$): \$100 \emph{forever}.
+          \end{itemize}
+      \end{itemize}
+      Assume $Pr = 0.5$ and $r = 0.10$.\\[2pt]
+      Note $\mathbb{E}[Pr_1] = 0.5(300)+0.5(100) = 200$.
+    \end{column}
+   
+    
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Investing now }
+  Evaluated at $t=0$, investing \emph{immediately} gives
+  \begin{importanteq}
+    \[
+      \mathrm{NPV} = -2500 + \sum_{t=0}^{\infty}\frac{200}{(1.1)^{t}}
+                   = -2500 + 2200 = -\$300. \tag{13.4}
+    \]
+  \end{importanteq}
+  The expected  payoff does not cover the cost.\footnote{The worked example draws on Campante, F., Sturzenegger, F. and Velasco, A. 2021. Advanced Macroeconomics: An Easy Guide.
+Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
+ }
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The option of waiting one period}
+  Now wait one period, let the uncertainty resolve, and invest
+  \emph{only} if the good state occurs (prob.\ $0.5$):
+\begin{align*}
+  \mathrm{NPV}
+    &= 0.5\left[-\frac{2500}{1.1}
+        + \sum_{t=1}^{\infty}\frac{300}{(1.1)^{t}}\right] \\[2pt]
+    &= 0.5\left[-\frac{2500}{1.1}
+        + \frac{300}{1.1}\left(\frac{1}{\,1-\tfrac{1}{1.1}\,}\right)\right]
+      = \$363.64. \tag{13.5}
+\end{align*}
+  Waiting ($\$363.6$) dominates investing now ($\$0$).
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The option value}
+  \begin{keyconcept}
+    By investing at $t=0$ the entrepreneur forgoes an
+    \alert{option value of \$363.6} --- the value of waiting until the uncertainty to resolve.  
+  \end{keyconcept}
+  \medskip
+  \textbf{Why it matters.} When investment is \emph{irreversible} and the
+  future is \emph{uncertain}, a non‑negative NPV is \emph{not} enough to
+  invest today. The option to wait raises the hurdle: invest only once NPV
+  exceeds the value of the waiting option.
+  Key papers: Dixit, 1992; Dixit, A. & Pindyck, R. S. (1994). Investment under uncertainty. Princeton University Press, Bloom (2014), Fluctuations in Uncertainty
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Tobin's Q and the option to wait  }
+  Romer (ch.~9) extends the $q$ theory of investment to allow for
+  \emph{uncertainty}. The irreversible-investment literature shows that
+  uncertainty opens a \alert{zone of inaction} around the investment
+  threshold --- a band between the trigger for \emph{commencing} a project
+  and the trigger for \emph{abandoning} it. By analogy, we make the same
+  argument for $q$: there is a range around $q = 1$ within which the firm
+  neither invests nor disinvests.
   \vspace{0.3em}
   \begin{center}
   \begin{tikzpicture}[>=Latex]
@@ -355,6 +424,8 @@
   \end{itemize}
 \end{frame}
 
+
+
 % ---------------------------------------------------------------
 \begin{frame}{What irreversibility explains}
   \begin{columns}[T]
@@ -362,18 +433,19 @@
     The option-value view accounts for exactly the Section 1 facts:
     \begin{itemize}
       \item \key{Lumpiness}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
-      \item \key{Volatility}: aggregate $\Inv$ swings as many firms cross the threshold together.
-      \item \key{Weak response to small rate cuts}: inside the band, policy pushes but nothing moves.
+      
+    \item In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$.
     \end{itemize}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-    \begin{cbpractice}[Transmission lesson]
-    In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$.
-    \end{cbpractice}
     \end{column}
   \end{columns}
 \end{frame}
 
+\begin{frame}{Uncertainty and the New Zealand economy}
+
+\end{frame}
+
+
+[feel like I lost something from Carlin, the bit about how permanent and transition income changes affecr the mpc]
 % ---------------------------------------------------------------
 \begin{frame}{Forward-looking behaviour reshapes the \IS\ curve}
   Both margins make today's demand depend on the \key{expected future}:
@@ -384,7 +456,7 @@
   \begin{itemize}
     \item News about the future \key{shifts the \IS\ curve today} \textendash\ before any current variable changes.
     \item \key{Forward guidance} works precisely here: a credible promise about future rates moves spending now.
-    \item This is the hinge into Section 3: policy is about managing \key{expectations}, not just today's rate.
+    \item As we will see policy is about managing \key{expectations}, not just today's policy settings.
   \end{itemize}
 \end{frame}
 
@@ -403,25 +475,23 @@
 % ===============================================================
 % ===  SECTION 3  ===============================================
 % ===============================================================
-\section{The 3-equation model}
-\sectionintro{3}{Demand (S1) $+$ supply (the \PC) $+$ policy (the \MR). We build it, \key{simulate} it, and \key{test} it.}
+\section{Carlin and Soscike [sp?] 3-equation model}
+ 
 
 \begin{frame}{Assembling the model}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
-    Three relationships close the economy:
+    Three relationships describe the economy:
     \begin{itemize}
       \item \key{\IS} \textendash\ demand (Section 1): output responds to the real rate.
       \item \key{\PC} \textendash\ supply: the inflation\textendash output trade-off.
       \item \key{\MR} \textendash\ policy: the central bank's best response.
     \end{itemize}
     \medskip
-    The novelty over \textsc{301}'s \textsc{is-lm-pc}: policy is an \key{optimising central bank}, not a fixed money stock.
+   
     \end{column}
     \begin{column}{0.42\textwidth}
-    \begin{cbpractice}[The course's spine]
-    This is the workhorse a modern central bank reasons with: a demand block, a supply block, and a rule that says how the policy rate should move. Everything later (expectations, finance, debt) bolts onto it.
-    \end{cbpractice}
+
     \end{column}
   \end{columns}
 \end{frame}
