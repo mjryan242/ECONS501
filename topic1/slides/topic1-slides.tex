@@ -49,12 +49,12 @@
 % ===  SECTION 1  ===============================================
 % ===============================================================
 \section{The demand side}
-\sectionintro{1}{The \IS\ curve, revisited \textendash\ a fast recap of \textsc{econs301} before we build on what is new.}
+\sectionintro{1}{The \IS\ curve, extended and augmented with expectations}
 
 \begin{frame}{Where this sits}
   \textbf{Topic 1 in three moves:}
   \begin{enumerate}
-    \item[\textbf{1}] \key{The demand side} — the \IS\ curve \hfill \textit{(this section: a fast recap)}
+    \item[\textbf{1}] \key{The demand side} — the \IS\ curve  again
     \item[\textbf{2}] \key{Forward-looking behaviour} — what 301 left out of $C$ and $I$
     \item[\textbf{3}] \key{The 3-equation model} — \IS\,–\,\PC\,–\,\MR\ and monetary policy
   \end{enumerate}
@@ -83,11 +83,13 @@
   \[
      y \;=\; \AD \;=\; \Cons + \Inv + \Gov .
   \]
-  Behaviour (the \textsc{301} workhorse): with tax rate $t$, autonomous demand $A_0=c_0+b_0+\Gov$,
-  \[
+ With tax rate $t$, 
+   \[
      \Cons = c_0 + \MPC(1-t)\,y, \qquad \Inv = b_0 - a\,\real .
   \]
 
+Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
+\vspace{10pt}
   Solving for equilibrium output — substitute $\Cons$, $\Inv$ and $\Gov$ into $y$:
   \[
      y = c_0 + \MPC(1-t)\,y + b_0 - a\,\real + \Gov ,
@@ -103,7 +105,7 @@
      y \;=\; \underbrace{\frac{1}{\,1-\MPC(1-t)\,}}_{\textstyle k \;=\; \text{multiplier}}\;\bigl(A_0 - a\,\real\bigr).
   \]
   \begin{itemize}
-    \item A \$1 rise in autonomous demand raises output by \key{$k>1$} — induced consumption compounds.
+    \item A \$1 rise in autonomous demand raises output by \key{$k>1$} —  demand induces output which increases income which induces demand.
     \item Leakages (saving, taxes) shrink $k$;
   \end{itemize}
 \end{frame}
@@ -119,7 +121,7 @@
       \textbf{Properties}
       \begin{itemize}
         \item \key{Downward sloping} in $(\real,\,y)$: $\dfrac{\dd y}{\dd \real} = -\,k\,a < 0$.
-        \item \key{Flatter} when demand is more interest-sensitive ($a$ large) or the multiplier $k$ is large.
+        \item \key{Flatter} when demand is more interest-sensitive ($a$ is large) or the multiplier $k$ is large.
         \item \key{Shifts} right with any rise in autonomous demand $A_0$ (fiscal, confidence, world demand).
       \end{itemize}
     \end{column}
@@ -142,7 +144,7 @@
     \item \key{Fiscal policy}: $\Gov$, taxes $t$ $\Rightarrow$ direct shift via $A_0$ and $k$.
     \item \key{Expectations}: future income and profits move $c_0$ and $b_0$ today \hfill {\color{wkwarn}(501 addition)}.
     \item \key{World demand / exchange rate}: open-economy demand (later topic).
-    \item \key{Financial conditions}: the spread between the policy rate and the rate firms and households actually face (later topic).
+    \item \key{Financial conditions}: the spread between the policy rate and the rate firms and households actually face (remember the risk premium from 301).
   \end{itemize}
   \vspace{0.4em}
 
@@ -155,11 +157,11 @@
 \section{Forward-looking behaviour}
 
 \begin{frame}{From Keynes to Friedman and Modigliani}
-  \textbf{The \textsc{301} (Keynesian) consumption function} ties spending to \emph{current} income:
+  \textbf{The \textsc{301} consumption function} ties spending to \emph{current} income (it is Keynesian in spirit):
   \[
      \Cons_t = c_0 + \MPC\,y_t , \qquad 0<\MPC<1 .
   \]
-  Convenient, but it implies households cut consumption one-for-one with even a \emph{temporary} income dip.
+  It implies households cut consumption one-for-one with even a \emph{temporary} income dip. But there are alternative theories of consumption:
   \medskip
 
   \begin{itemize}
@@ -172,29 +174,26 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{Bringing expectations into the model}
-  In Section 1, demand was mechanical:
+ In 301, there was no forward-looking behaviour:
   \[
      \Cons = c_0 + \MPC\,y \quad(\text{only \emph{current} income}), \qquad
      \Inv = b_0 - a\,\real \quad(\text{only the \emph{current} rate}).
   \]
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
+ 
     But households and firms look \key{ahead}:
     \begin{itemize}
-      \item THE PIH says: life time income matters.
-      \item A firm makes an investment decision on the net present value of a project over its life time.
+      \item Wee were told in ECONS101 life time income matters for consumption.
+      \item The finance folks tell us a firm makes an investment decision on the net present value of a project over its life time.
     \end{itemize}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-    \small
+  
+    
     \[
       NPV^E = \sum_{i=0}^{T} \frac{\text{Profit}^{E}_{t+i}}{(1+\real)^{i}}
             = \text{Profit}^{E}_{t}
               + \frac{\text{Profit}^{E}_{t+1}}{1+\real}
               + \frac{\text{Profit}^{E}_{t+2}}{(1+\real)^{2}} + \dots
     \]
-    \end{column}
-  \end{columns}
+  
 \end{frame}
 
 % =============== CONSUMPTION ====================================
@@ -235,12 +234,12 @@
   \[
      \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
   \]
-  Consumption is a \key{random walk}: it moves only on \key{news} $\varepsilon_{t+1}$.
+  
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{The permanent income hypothesis, and its tests}
-  The random walk is the \key{PIH} in motion: consumption equals the annuity value of
+ Consumption is a \key{random walk}: it moves only on \key{news} $\varepsilon_{t+1}$. Intuitively, consumption equals the annuity value of
   \emph{human + financial wealth}, so only revisions to \emph{permanent} income move it.
   \medskip
 
@@ -253,8 +252,8 @@
     \end{enumerate}
     \end{column}
     \begin{column}{0.46\textwidth}
-    \begin{bridge301}[Empirically testab;e]
-    These are   a set of \emph{restrictions} you can take to data and reject.
+    \begin{bridge301}[Empirically testable]
+    These are   a set of \emph{restrictions} you can take to data and test.
     \end{bridge301}
     \end{column}
   \end{columns}
@@ -266,8 +265,8 @@
   \begin{itemize}
     \item \key{Excess sensitivity} (Campbell \& Mankiw, 1989): $\Delta c$ \emph{does} respond to
           \emph{predictable} income. Credit-constrained or rule-of-thumb households consume current income.
-          \item Campbell \& Mankiw (1989) regressed disposable income per person on real purchases of customer nondurables per person and services. Note $$cor(\Delta y_t,\varepsilon_t ) \neq 0 $$, there need IV.
-          \item Campbell \& Mankiw (1989) use lags of consumption as instruments.  As if $\varepsilon_t$ is new information, it should not be known at $t-1$
+          \item Campbell \& Mankiw (1989) regressed disposable income per person on real purchases of customer nondurables per person and services. Note $cor(\Delta y_t,\varepsilon_t ) \neq 0 $, so they use IV.
+          \item Campbell \& Mankiw (1989) use lags of consumption as instruments.  As if $\varepsilon_t$ is new information, it should not be known at $t-1$ thus assuming $cor(\Delta c_{t-i},\varepsilon_t ) = 0 $. We are assuming $cor(\Delta c_{t-i}, \Delta y_t ) \neq 0 $ (the instrument is relevant).
   \end{itemize}
   \vspace{0.3em}
   A tractable hybrid \textendash\ a fraction $\lambda$ of income goes to rule-of-thumb households:
@@ -284,7 +283,7 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{Why this number matters for policy makers}
-  \begin{cbpractice}[The $\lambda$ you estimate is a policy parameter]
+  \begin{cbpractice}[The $\lambda$ you estimate is important information]
   \begin{itemize}
     \item A \key{higher $\lambda$} means fiscal transfers and income shocks pass more strongly into spending \textendash\ larger short-run multipliers.
     \item It tells you \emph{who} is on the margin: constrained households respond to cash now, not to forward guidance.
@@ -304,7 +303,7 @@
      \text{invest if } Q>1.
   \]
 
-  Carlin and Soskice (hereafter CS)\footnote{Macroeconomics: Institutions, Instability and the Financial Syste} work with marginal $q$
+  Carlin and Soskice (hereafter CS)\footnote{\tiny Macroeconomics: Institutions, Instability and the Financial System} work with marginal $q$
 
    \[
      q \;\equiv\; \frac{\text{MB of investment}}{\text{MC of investment}} = \frac{P f_k}{\delta + \real}
@@ -340,7 +339,7 @@
           \end{itemize}
       \end{itemize}
       Assume $Pr = 0.5$ and $r = 0.10$.\\[2pt]
-      Note $\mathbb{E}[Pr_1] = 0.5(300)+0.5(100) = 200$.
+      Note $\mathbb{E}[Profits_1] = 0.5(300)+0.5(100) = 200$.
     \end{column}
    
     
@@ -364,31 +363,116 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
 % ---------------------------------------------------------------
 \begin{frame}{The option of waiting one period}
   Now wait one period, let the uncertainty resolve, and invest
-  \emph{only} if the good state occurs (prob.\ $0.5$):
+  \emph{only} if the good state occurs (prob.\ $0.5$).  
 \begin{align*}
-  \mathrm{NPV}
+  \mathrm{E(NPV_{t+1})}
     &= 0.5\left[-\frac{2500}{1.1}
-        + \sum_{t=1}^{\infty}\frac{300}{(1.1)^{t}}\right] \\[2pt]
+        + \sum_{t=1}^{\infty}\frac{300}{(1.1)^{t}}\right] + 0.5*0 \\[2pt]
     &= 0.5\left[-\frac{2500}{1.1}
         + \frac{300}{1.1}\left(\frac{1}{\,1-\tfrac{1}{1.1}\,}\right)\right]
-      = \$363.64. \tag{13.5}
+      = \$363.64.  
 \end{align*}
-  Waiting ($\$363.6$) dominates investing now ($\$0$).
+  Waiting ($\$363.6$) dominates investing now ($\$0$).\footnote{Recall that the sum of an infinite geometric series is
+$\sum_{j=0}^{\infty} ar^j = \frac{a}{1-r}$, provided that $|r|<1$,
+where $a$ is the first term and $r$ is the common ratio.}
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The option value}
+\begin{frame}{The option value of waiting}
   \begin{keyconcept}
-    By investing at $t=0$ the entrepreneur forgoes an
-    \alert{option value of \$363.6} --- the value of waiting until the uncertainty to resolve.  
+    By investing today ($t=0$), the entrepreneur forgoes an
+    \alert{option value of \$363.64} --- the value of retaining
+    the flexibility to invest once uncertainty has been resolved.
   \end{keyconcept}
+
   \medskip
-  \textbf{Why it matters.} When investment is \emph{irreversible} and the
-  future is \emph{uncertain}, a non‑negative NPV is \emph{not} enough to
-  invest today. The option to wait raises the hurdle: invest only once NPV
-  exceeds the value of the waiting option.
-  Key papers: Dixit, 1992; Dixit, A. & Pindyck, R. S. (1994). Investment under uncertainty. Princeton University Press, Bloom (2014), Fluctuations in Uncertainty
+  \textbf{Why it matters.} When investment is \emph{irreversible}
+  and the future is \emph{uncertain}, a positive NPV is no longer
+  sufficient to justify immediate investment.
+
+  \medskip
+  The option to wait represents an \alert{opportunity cost}
+  of investing today and therefore raises the investment hurdle.
+
+  \begin{itemize}
+    \item Traditional NPV rule: invest if $\mathrm{NPV}>0$.
+    \item Real options rule: invest now if
+          $\mathrm{NPV}>\text{Value of waiting}$.
+  \end{itemize}
+
+  \medskip
+  {\footnotesize\textbf{Further reading:}
+  Dixit (1992), Dixit and Pindyck (1994), and Bloom (2014).}
 \end{frame}
+
+\begin{frame}{How the option value changes the investment decision}
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm, y=1cm, font=\small]
+
+  % Traditional NPV rule
+  \node[anchor=west, font=\bfseries] at (0,3.1)
+    {Traditional NPV rule};
+
+  \fill[red!15]   (0,2.2) rectangle (3,2.8);
+  \fill[green!20] (3,2.2) rectangle (11,2.8);
+
+  \node at (1.5,2.5) {Do not invest};
+  \node at (7,2.5)   {Invest now};
+
+  \draw[->,thick] (0,2.2) -- (11.3,2.2) node[right] {NPV};
+  \draw[thick] (3,2.1) -- (3,2.9);
+  \node[below] at (3,2.1) {\$0};
+
+  % Real options rule
+  \node[anchor=west, font=\bfseries] at (0,1.2)
+    {Real options rule};
+
+  \fill[red!15]    (0,0.3) rectangle (3,0.9);
+  \fill[orange!25] (3,0.3) rectangle (7,0.9);
+  \fill[green!20]  (7,0.3) rectangle (11,0.9);
+
+  \node at (1.5,0.6) {Wait};
+  \node[align=center] at (5,0.6)
+    {\textbf{Wait}\\[-2pt]\scriptsize Despite positive NPV};
+  \node at (9,0.6) {Invest now};
+
+  \draw[->,thick] (0,0.3) -- (11.3,0.3) node[right] {NPV};
+  \draw[dashed] (3,0.2) -- (3,1.0);
+  \draw[thick]  (7,0.2) -- (7,1.0);
+
+  \node[below] at (3,0.2) {\$0};
+  \node[below] at (7,0.2) {\alert{\$363.64}};
+
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\begin{keyconcept}
+  The option value of waiting raises the investment hurdle
+  from \$0 to \$363.64. At the new threshold, the entrepreneur
+  is indifferent between investing today and waiting.
+\end{keyconcept}
+
+\end{frame}
+
+\begin{frame}{NPV and marginal q}
+  \[
+     q \;\equiv\; \frac{\text{MB of investment}}{\text{MC of investment}} = \frac{P f_k}{\delta + \real}
+  \]
+
+    \[
+   NPV \approx  {\text{MB of investment}} -{\text{MC of investment}} 
+  \]
+ \[
+  q \approx  1 + \frac{NPV}{MC}
+\]
+
+ \[
+  q^* \approx  1 + \frac{E(NPV_{t+1})}{MC}
+\]
+
+  \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{Tobin's Q and the option to wait  }
@@ -419,7 +503,7 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
   \vspace{-0.2em}
   \begin{itemize}
     \item The firm invests only when $q$ clears a \key{threshold $q^{*}>1$}, not merely $q>1$.
-    \item Between $q_L$ and $q^{*}$ lies a \key{band of inaction}: small shocks do nothing.
+    \item Between $q_L$ and $q^{*}$ lies a \key{band of inaction}: small changes in the economy (including changes in policy) do nothing.
     \item Uncertainty \key{widens} the band \textendash\ raising uncertainty can stall investment even as rates fall.
   \end{itemize}
 \end{frame}
@@ -430,11 +514,11 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
 \begin{frame}{What irreversibility explains}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
-    The option-value view accounts for exactly the Section 1 facts:
+    The option-value view accounts for some empirical observations:
     \begin{itemize}
-      \item \key{Lumpiness}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
+      \item \key{Lumpiness/ volatility in Investment}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
       
-    \item In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$.
+    \item In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$. Aastveit et. al provide evidence that monetary policy is less effective when uncertainty is high.\footnote{Aastveit, K. A., Natvik, G. J., \& Sola, S. (2017). Economic uncertainty and the influence of monetary policy. Journal of International Money and Finance, 76, 50-67.}
     \end{itemize}
     \end{column}
   \end{columns}
@@ -445,7 +529,6 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
 \end{frame}
 
 
-[feel like I lost something from Carlin, the bit about how permanent and transition income changes affecr the mpc]
 % ---------------------------------------------------------------
 \begin{frame}{Forward-looking behaviour reshapes the \IS\ curve}
   Both margins make today's demand depend on the \key{expected future}:
@@ -460,31 +543,20 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
   \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{Section 2 \textendash\ summary}
-  \begin{itemize}
-    \item \key{Consumption}: the Euler equation makes $\Delta c$ a response to \emph{news}, not current income (Hall/PIH). Data reject the pure PIH \textendash\ a sizeable $\lambda$ of income is consumed hand-to-mouth.
-    \item \key{Investment}: $q$ is forward-looking; irreversibility plus uncertainty create a \emph{band of inaction} that explains lumpy, volatile, rate-insensitive $\Inv$.
-    \item Both make demand depend on \key{expectations} \textendash\ the \IS\ curve moves on news, and policy acts through the future.
-    \item \key{Next}: assemble supply (the \PC) and policy (the \MR) into the \key{3-equation model}.
-  \end{itemize}
-  \vfill
-  {\footnotesize\color{wkgrey}References: Hall (1978); Campbell \& Mankiw (1989); Jappelli \& Pistaferri (2010); Dixit (1992).}
-\end{frame}
 
 % ===============================================================
 % ===  SECTION 3  ===============================================
 % ===============================================================
-\section{Carlin and Soscike [sp?] 3-equation model}
+ 
  
 
-\begin{frame}{Assembling the model}
+\begin{frame}{Carlin and Soskice 3-equation model}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
     Three relationships describe the economy:
     \begin{itemize}
       \item \key{\IS} \textendash\ demand (Section 1): output responds to the real rate.
-      \item \key{\PC} \textendash\ supply: the inflation\textendash output trade-off.
+      \item \key{\PC} \textendash\ the Phillips Curve: the inflation\textendash output relation.
       \item \key{\MR} \textendash\ policy: the central bank's best response.
     \end{itemize}
     \medskip
@@ -497,32 +569,43 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The supply side, in one slide}
-  \begin{bridge301}[Imported from \textsc{econs301} (Blanchard ch.~7)]
-  Wage- and price-setting (the \textsc{ws-ps} model) pin down \key{equilibrium output $\ye$} and the
-  equilibrium rate of unemployment. We do \emph{not} re-derive it \textendash\ you have it. We take two results.
-  \end{bridge301}
+\begin{frame}{The Phillips Curve}
+ 
   \begin{enumerate}
-    \item There is an output level $\ye$ (equilibrium unemployment) at which inflation is \key{stable}.
-    \item Away from $\ye$, inflation moves \textendash\ the \key{Phillips curve} (inherited, inertial form):
+    \item There is an output level $y_p$ (equilibrium/ potential unemployment) at which inflation is \key{stable}.
+    \item Away from $\yp$, inflation moves \textendash\ the \key{Phillips curve}:
     \[
-       \inflt_t \;=\; \inflt_{t-1} \;+\; \alpha\,(y_t - \ye)
+       \inflt_t \;=\; \inflt^e \;+\; \alpha\,(y_t - y_p)
+     
+    \]
+Under adaptive inflation expectations: $\inflt^e\;=\; \inflt_{t-1}$
+     \[
+       \inflt_t \;=\; \inflt^e \;+\; \alpha\,(y_t - y_p)
        \qquad\Longleftrightarrow\qquad
        \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t,
     \]
-    where $\ygap_t \equiv y_t-\ye$ is the \key{output gap}. Above $\ye$, inflation rises; below, it falls.
+    where $\ygap_t \equiv y_t-yp$ is the \key{output gap}. Above $y_p$, inflation rises; below, it falls.
   \end{enumerate}
+\end{frame}
+
+\begin{frame}{IS Curve in output gap from}
+\begin{align*}
+\ygap_t = y_t-y_p \\
+\ygap_t = A-a r_{t-1} - (A-a r_{t-1}^n) \\
+\ygap_t = -\,a\,(\real_{t-1} - \rstab) 
+\end{align*}
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{The three equations}
+[Claude $\rstab$ needs to print as r*]
   \begin{align*}
     \textbf{\IS:}\quad & \ygap_t = -\,a\,(\real_{t-1} - \rstab)            && \text{demand, with a one-period policy lag}\\[2pt]
     \textbf{\PC:}\quad & \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t          && \text{supply / inflation}\\[2pt]
     \textbf{\MR:}\quad & \ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar)      && \text{policy best response (derived next)}
   \end{align*}
   \begin{itemize}
-    \item $\rstab$ is the \key{stabilising real rate}: the rate that holds $\ygap=0$.
+    \item $\rstab$ is the \key{natural rate of interest}: the rate that holds $\ygap=0$.
     \item The \key{lag} matters: today's rate $\real_{t-1}$ sets \emph{tomorrow's} output. The CB must forecast.
   \end{itemize}
 \end{frame}
@@ -532,15 +615,9 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
   The central bank dislikes both inflation gaps and output gaps. Its \key{loss function}:
   \[
      \Lloss_t \;=\; (\,y_t - \ye\,)^2 \;+\; \beta\,(\,\inflt_t - \inftar\,)^2
-             \;=\; \ygap_t^{\,2} \;+\; \beta\,(\inflt_t - \inftar)^2 .
+             \;=\; \ygap_t^{\,2} \;+\; \beta\,(\inflt_t - \inftar)^2 
   \]
-  \begin{itemize}
-    \item Circular \key{indifference curves} around the \key{bliss point} $(\ygap,\inflt)=(0,\inftar)$.
-    \item $\beta$ is the \key{weight on inflation}: a ``hawk'' has high $\beta$, a ``dove'' low $\beta$.
-  \end{itemize}
-  \begin{bridge301}[A rule, not a lever]
-  In \textsc{301} policy was an exogenous shift. Here the interest rate is \emph{chosen} to minimise loss, subject to the Phillips-curve trade-off the CB cannot escape.
-  \end{bridge301}
+
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -564,14 +641,17 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
 
 % ---------------------------------------------------------------
 \begin{frame}{From the \MR to an interest-rate rule}
-  The CB cannot set $\ygap$ directly \textendash\ it sets $\real$. Chain the three equations:
+ Rearranging the IS equation
   \[
-     \inflt_t \xrightarrow{\;\MR\;} \ygap_{t+1}^{\text{target}}
-     \xrightarrow{\;\IS\;} \real_t = \rstab - \frac{\ygap_{t+1}^{\text{target}}}{a}.
+    \real_t = \rstab - \frac{\ygap_{t+1} }{a}.
   \]
-  Because higher inflation calls for a lower output gap, it calls for a \key{higher real rate}:
+
+    \[
+    \real_t = \rstab - \frac{-\,\alpha\beta\,(\inflt_{t+1} - \inftar)\ }{a}.
+  \]
+  At time \textit{t}, $\inflt_{t+1} = E[\inflt_{t+1}] = \inflt_{t}$ (under adaptive expectations). Thus higher inflation calls for a lower output gap, it calls for a \key{higher real rate}:
   \[
-     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inflt_t - \inftar\bigr)\cdot(\text{convergence terms}).
+     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inflt_t - \inftar\bigr) 
   \]
   \begin{cbpractice}[This is a Taylor rule]
   The 3-equation model \emph{derives} what Taylor (1993) wrote down empirically: raise the real rate when inflation exceeds target. Here it falls out of optimisation, so the coefficients have meaning ($\alpha,\beta,a$).
@@ -579,21 +659,14 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Adjustment to a cost-push shock}
-  \begin{columns}[T]
-    \begin{column}{0.6\textwidth}
-      \centering
-      \includegraphics[width=\linewidth]{fig_s3_adjustment.pdf}
-    \end{column}
-    \begin{column}{0.38\textwidth}
-      A $+$inflation shock puts the economy at \key{A} (above target).
-      \begin{itemize}
-        \item The CB picks the point on the \key{\MR} that the current \PC allows.
-        \item Each period inflation falls, the \PC shifts down, and the economy \key{walks down the \MR}.
-        \item It converges to the \key{bliss point Z} $(\,0,\inftar\,)$.
-      \end{itemize}
-    \end{column}
-  \end{columns}
+\begin{frame}{Extending the 301 diagram}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{extended_blanchard.jpg}
+ 
+\end{figure}
+
+How would we show a cost-push shock? A demand shock?
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -640,9 +713,7 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
     \item Change $\alpha$, $\beta$, $a$ and watch the \key{speed of return} and the \key{sacrifice ratio} change.
     \item Compare with the interactive build at \texttt{macrosimulation.org} (3-equation model).
   \end{itemize}
-  \begin{bridge301}[The 501 habit]
-  Don't just assert a model's dynamics \textendash\ \key{compute} them. A model you can simulate is a model you can stress-test and, next, take to data.
-  \end{bridge301}
+  
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -680,6 +751,31 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
   \begin{cbpractice}[What you can now do]
   Take a model's prediction, identify a shock, estimate the empirical response, and judge whether the model survives contact with data. That is the job.
   \end{cbpractice}
+\end{frame}
+
+\begin{frame}{Rational inflation expectations}
+ Rearranging the IS equation
+  \[
+    \real_t = \rstab - \frac{\ygap_{t+1} }{a}
+ = \rstab - \frac{-\,\alpha\beta\,(\inflt_{t+1} - \inftar)\ }{a}.
+  \]
+  Under rational inflation expectations, at time \textit{t}, $ \inflt_{t+1} = E[\inflt_{t+1}] = \inftar\bigr$ \\
+  
+  Thus:
+  \[
+     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inftar\bigr- \inftar\bigr)  = 0 
+  \]
+
+  Thus   \[ \ygap_t = -\,a\,(\real_{t-1} - \rstab) = 0  \] and
+ \[ 
+   \inflt_t = =\inftar + \alpha\,\ygap_t 
+   =  =\inftar + 0
+     \quad\Longrightarrow\quad
+     \boxed{\; (\inflt_t =\inftar)\;}
+ \] 
+
+ A world without business cycles!
+   
 \end{frame}
 
 % ---------------------------------------------------------------
