@@ -1,5 +1,5 @@
 % ===================================================================
-%  ECONS501 — Topic 4 (single deck)
+%  ECONS501 — Topic 2 (single deck)
 %  Microfounded business cycles: RBC -> New Keynesian -> HANK teaser.
 %  Builds the microfoundations (labour, production, pricing) needed to
 %  reach the RBC and NK models, then bridges back to Topic 1.
@@ -11,26 +11,13 @@
 \input{preamble.tex}
 \usetikzlibrary{arrows.meta,positioning,calc,patterns}
 
-\title[ECONS501 \textbullet\ Topic 4]{Topic 4: Microfounded Business Cycles}
+\title[ECONS501 \textbullet\ Topic 2]{Topic 2: Microfounded Business Cycles}
 \subtitle{The \RBC\ model, the New Keynesian model, and a glimpse of \textsc{hank}}
 \author{ECONS501 \textendash\ Macroeconomics}
 \institute{University of Waikato}
 \date{}
 
-% ---- Section divider ---------------------------------------------
-% \sectionintro{<number>}{<tagline>} — call immediately after \section
-\newcommand{\sectionintro}[2]{%
-  \begin{frame}[plain]
-    \vfill
-    \begin{center}
-      {\small\color{wkgrey}SECTION #1}\\[0.4em]
-      {\usebeamercolor[fg]{frametitle}\LARGE\bfseries\insertsection\par}
-      \vspace{0.5em}
-      {\color{wkaccent}\rule{0.45\textwidth}{1.2pt}}\\[1em]
-      \parbox{0.82\textwidth}{\centering\color{wkgrey}#2}
-    \end{center}
-    \vfill
-  \end{frame}}
+% \sectionintro{<number>}{<tagline>} is defined in preamble.tex (shared).
 
 \begin{document}
 
@@ -61,7 +48,7 @@
   there are a \key{disequilibrium} phenomenon. Indeed as soon as we introduced forward looking behaviour we killed the business cycle.
   \medskip
 
-  \textbf{Topic 4} asks a different question: what if \key{every} agent is forward-looking with
+  \textbf{Topic 2} asks a different question: what if \key{every} agent is forward-looking with
   rational expectations, and markets \emph{clear}? Two destinations:
   \begin{itemize}
     \item \key{\RBC} \textendash\ flexible prices; cycles are an \emph{efficient} equilibrium response to technology.
@@ -322,7 +309,7 @@
   Hence, the \key{leisure Euler equation} is:
   \begin{importanteq}
     $\displaystyle \lei_t^\eta=\frac{1+\rho}{1+\real_t}
-    \frac{w_{t+1}}{w_t}\lei_{t+1}^\eta  
+    \frac{w_{t+1}}{w_t}\lei_{t+1}^\eta$
   \end{importanteq}
 \end{frame}
 
@@ -732,10 +719,10 @@
   \end{enumerate}
 
 \end{frame}
-[claude Investment and Leisure look the same, change Leisure to a loopy l please]
 % ---------------------------------------------------------------
 \begin{frame}{The same story as impulse responses}
- get IRF from RBC_impulse_responses
+  \centering
+  \figplaceholder{0.72\textheight}{fig\_rbc\_irf.pdf}{RBC impulse responses to a technology shock (built in \texttt{RBC\_impulse\_responses.R}).}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -2057,9 +2044,7 @@ current and future output gaps}.
 % ---------------------------------------------------------------
 \begin{frame}{Inflation trajectories: backward vs forward}
   Same \key{finite} positive output-gap shock ($\outgap=\Delta$ for $T$ periods), two Phillips curves:
- [claude insert chart from NK_vs_adaptive_inflation]
-
- 
+  \figplaceholder{0.62\textheight}{fig\_nk\_vs\_adaptive.pdf}{Inflation paths under the adaptive \PC\ vs the \NKPC\ (built in \texttt{NK\_vs\_adaptive\_inflation.R}).}
 \end{frame}
 \begin{frame}{Why do the inflation responses differ?}
 \footnotesize
@@ -2564,13 +2549,13 @@ Central banks often adjust interest rates
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Topic 4 \textendash\ where we have been, where next}
+\begin{frame}{Topic 2 \textendash\ where we have been, where next}
   \begin{itemize}
     \item \key{Microfoundations}: consumption\textendash leisure \& the leisure Euler; Cobb\textendash Douglas production with the Solow residual; persistent technology shocks; Calvo vs menu-cost price-setting.
     \item \key{\RBC}: technology-driven, efficient cycles \textendash\ a powerful method (\textsc{dsge}) resting on contested assumptions.
     \item \key{\NK}: \RBC\ $+$ sticky prices $\Rightarrow$ dynamic \IS, the \NKPC, and forward-looking policy; inflation \emph{jumps} and credibility rules.
     \item \key{\textsc{hank}}: heterogeneity revives Topic 1's hand-to-mouth households \textendash\ richer transmission, distributional policy.
-    \item \key{Next}: take these impulse responses to \key{data} (local projections, high-frequency shocks), as we began in Topic 1.
+    \item \key{Next}: take these impulse responses to \key{data} (local projections, high-frequency shocks) \textendash\ the method from Topic 0, first applied in Topic 1.
   \end{itemize}
   \vfill
   {\footnotesize\color{wkgrey}References: Carlin \& Soskice (2015), ch.~16 \& web appendix; Gal\'i (2008); Kaplan, Moll \& Violante (2018, \emph{AER}); Kaplan \& Violante (2014).}

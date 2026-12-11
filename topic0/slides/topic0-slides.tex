@@ -1,0 +1,464 @@
+% ===================================================================
+%  ECONS501 — Topic 0 (single deck)
+%  Foundations: the steady-state concept (via the familiar Solow model)
+%  and local projections (the empirical workhorse for impulse responses).
+%  Two tools used throughout the course, taught up front.
+%  Shared theme + macros live in preamble.tex.
+% ===================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble.tex}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\title[ECONS501 \textbullet\ Topic 0]{Topic 0: Foundations}
+\subtitle{Steady states \textendash\ the theory device \textendash\ and local projections \textendash\ the empirical workhorse}
+\author{ECONS501 \textendash\ Macroeconomics}
+\institute{University of Waikato}
+\date{}
+
+% \sectionintro{<number>}{<tagline>} is defined in preamble.tex (shared).
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  \begin{center}\small\color{wkgrey}
+  Two tools we will use in every topic: the \key{steady state} (how we read a model)
+  and \key{local projections} (how we read the data).
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 1 — STEADY STATES ================================
+% ===============================================================
+\section{Steady states and the dynamics of macro models}
+\sectionintro{1}{\emph{What is a steady state, why does every model in this course have one, and how do we see it?} Use the Solow model \textendash\ which you already know \textendash\ as the worked example.}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why a Topic 0?}
+  Before the models, two \key{tools} that recur in every topic:
+  \begin{enumerate}
+    \item The \key{steady state} \textendash\ the resting point of a dynamic model. It is how we
+          \emph{read} any model: where does it settle, and how does it get there?
+    \item \key{Local projections} \textendash\ how we estimate a model's dynamic predictions
+          \emph{directly from data}, so we can judge whether the model survives contact with reality.
+  \end{enumerate}
+  \begin{bridge301}
+  We illustrate the steady state with the \key{Solow model} \textendash\ built in ECONS301
+  (topics 10\textendash12). Here it is only a familiar vehicle for one idea; the economics of
+  growth itself is Topic 3.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What is a steady state?}
+  A dynamic model gives a \key{law of motion} for some state variable $x_t$:
+  \[
+     \dot{x}_t \;=\; g(x_t)\qquad\text{(how $x$ changes over time).}
+  \]
+  \begin{keyconcept}[Steady state]
+  A \key{steady state} $x^{*}$ is a rest point: $\dot{x}^{*}=g(x^{*})=0$. Left alone, the system
+  stays there.
+  \end{keyconcept}
+  Two forms we meet in this course:
+  \begin{itemize}
+    \item \key{Level steady state}: the variable itself is constant (e.g.\ output per effective worker).
+    \item \key{Balanced growth path (BGP)}: \emph{levels grow} at constant rates while key \emph{ratios}
+          are constant (e.g.\ output grows, but $K/Y$ is flat).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Solow in one slide}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      Output with labour-augmenting technology $A$ (growing at $\techg$) and population (growing at $\popg$):
+      \[
+        Y = F(K,\,A\lab),\qquad \kpe \equiv \tfrac{K}{A\lab}.
+      \]
+      Per effective worker, $\,y\!=\!f(\kpe)$ with diminishing returns. Capital accumulates from saving
+      $\sav$ and depreciates at $\delta$:
+      \begin{importanteq}
+        $\displaystyle \dot{\kpe} \;=\; \sav\,f(\kpe)\;-\;(\popg+\techg+\delta)\,\kpe$
+      \end{importanteq}
+      \key{Saving per effective worker} vs \key{break-even investment} (what keeps $\kpe$ from falling as
+      $A\lab$ grows and capital wears out).
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92]
+        \draw[->] (0,0) -- (4.9,0) node[right]{\footnotesize $\kpe$};
+        \draw[->] (0,0) -- (0,3.7);
+        % break-even line y = 0.75 k
+        \draw[wkgrey,thick,domain=0:4.2] plot (\x,{0.75*\x});
+        \node[wkgrey,font=\scriptsize,above left] at (4.2,3.15) {$(\popg{+}\techg{+}\delta)\kpe$};
+        % saving curve s f(k) = 1.3 sqrt(k), crosses line at (3,2.25)
+        \draw[wkaccent,very thick,domain=0:4.2,samples=60] plot (\x,{1.3*sqrt(\x)});
+        \node[wkaccent,font=\scriptsize,right] at (4.2,2.66) {$\sav f(\kpe)$};
+        \draw[dashed,wkgrey] (3.0,2.25) -- (3.0,0) node[below,font=\scriptsize]{$\kpe^{*}$};
+        \fill[wkwarn] (3.0,2.25) circle (2pt);
+      \end{tikzpicture}
+      \\[0.3em]
+      {\footnotesize\color{wkgrey}The curves cross at the steady state $\kpe^{*}$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Finding the steady state}
+  Set $\dot{\kpe}=0$:
+  \begin{importanteq}
+    $\displaystyle \sav\,f(\kpe^{*}) \;=\; (\popg+\techg+\delta)\,\kpe^{*}$
+  \end{importanteq}
+  \begin{itemize}
+    \item \key{Saving per effective worker} = \key{break-even investment}. Graphically, where the curve
+          meets the line.
+    \item Below $\kpe^{*}$: saving exceeds break-even $\Rightarrow$ $\kpe$ \key{rises}.
+    \item Above $\kpe^{*}$: saving falls short $\Rightarrow$ $\kpe$ \key{falls}.
+  \end{itemize}
+  So $\kpe^{*}$ is not just a solution \textendash\ the economy is \key{pushed towards it} from either side.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Stability: the economy self-corrects}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      Plot the \key{net change} $\dot{\kpe}=\sav f(\kpe)-(\popg+\techg+\delta)\kpe$ against $\kpe$:
+      \begin{itemize}
+        \item It is $>0$ to the left of $\kpe^{*}$, $<0$ to the right.
+        \item Arrows on the axis both point \key{towards} $\kpe^{*}$.
+      \end{itemize}
+      \begin{keyconcept}[Stable attractor]
+      From \emph{any} positive start, $\kpe\to\kpe^{*}$. The steady state is where the model spends its
+      time \textendash\ which is why we study it.
+      \end{keyconcept}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92]
+        \draw[->] (0,-1.5) -- (4.6,-1.5) node[right]{\footnotesize $\kpe$};
+        \draw[->] (0,-1.9) -- (0,1.7) node[above,font=\scriptsize]{$\dot{\kpe}$};
+        % hump crossing zero at k*=2.6
+        \draw[wkaccent,very thick] (0.15,-1.5) .. controls (1.0,1.2) and (2.0,1.1) .. (2.6,0)
+             .. controls (3.3,-0.6) and (3.9,-1.1) .. (4.3,-1.45);
+        \draw[dashed,wkgrey] (2.6,0) -- (2.6,-1.5) node[below,font=\scriptsize]{$\kpe^{*}$};
+        \fill[wkwarn] (2.6,-1.5) circle (2pt);
+        % arrows toward k*
+        \draw[->,wkwarn,thick] (1.0,-1.5) -- (1.7,-1.5);
+        \draw[->,wkwarn,thick] (3.9,-1.5) -- (3.2,-1.5);
+      \end{tikzpicture}
+      \\[0.3em]
+      {\footnotesize\color{wkgrey}$\dot{\kpe}>0$ left of $\kpe^{*}$, $<0$ right of it.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Comparative statics: a permanent rise in saving}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      Raise the saving rate $\sav_0\to\sav_1$. The curve $\sav f(\kpe)$ shifts \key{up}; the break-even
+      line is unchanged:
+      \begin{itemize}
+        \item New, \key{higher} steady state $\kpe^{*}_1>\kpe^{*}_0$ \textendash\ a \key{level effect}.
+        \item During the transition, $\kpe$ (and output per worker) grow \key{faster than $\techg$}
+              \textendash\ but only \key{temporarily}.
+        \item Long-run growth of output per worker is \key{still $\techg$}: saving changes the
+              \emph{level}, not the long-run growth \emph{rate}.
+      \end{itemize}
+      {\footnotesize\color{wkgrey}Whether policy can move the long-run \emph{rate} is exactly the
+      question of Topic 3.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92]
+        \draw[->] (0,0) -- (4.9,0) node[right]{\footnotesize $\kpe$};
+        \draw[->] (0,0) -- (0,3.7);
+        % break-even line y = 0.8 k
+        \draw[wkgrey,thick,domain=0:4.0] plot (\x,{0.8*\x});
+        \node[wkgrey,font=\scriptsize,above left] at (4.0,3.2) {break-even};
+        % s0 f = 1.0 sqrt(k) -> crosses at (1.5625,1.25)
+        \draw[wkaccentL,very thick,domain=0:4.0,samples=60] plot (\x,{1.0*sqrt(\x)});
+        \node[wkaccentL,font=\scriptsize,right] at (4.0,2.0) {$\sav_0 f$};
+        % s1 f = 1.3 sqrt(k) -> crosses at (2.64,2.11)
+        \draw[wkaccent,very thick,domain=0:4.0,samples=60] plot (\x,{1.3*sqrt(\x)});
+        \node[wkaccent,font=\scriptsize,right] at (4.0,2.6) {$\sav_1 f$};
+        \draw[dashed,wkgrey] (1.5625,1.25) -- (1.5625,0) node[below,font=\scriptsize]{$\kpe^{*}_0$};
+        \draw[dashed,wkgrey] (2.64,2.11) -- (2.64,0) node[below,font=\scriptsize]{$\kpe^{*}_1$};
+        \fill[wkwarn] (1.5625,1.25) circle (1.8pt);
+        \fill[wkwarn] (2.64,2.11) circle (1.8pt);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{When the steady state grows: the balanced growth path}
+  On the steady state of $\kpe$, the \emph{levels} are still moving:
+  \begin{itemize}
+    \item Output per worker $y=A\,f(\kpe^{*})$ grows at the rate of technology, $\techg$.
+    \item Aggregate output $Y$ grows at $\popg+\techg$; the capital\textendash output ratio $K/Y$ is constant.
+    \item The real return to capital is constant.
+  \end{itemize}
+  \begin{keyconcept}[Balanced growth path]
+  A \key{BGP} is a steady state in \key{ratios}: levels grow at constant rates, the great ratios are flat.
+  It is the moving analogue of a resting point \textendash\ and it is what the \key{Kaldor growth facts}
+  describe (Topic 3).
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The general lesson \textendash\ and where it recurs}
+  Almost every model in this course has a steady state or BGP. For each we ask \key{two questions}:
+  \begin{enumerate}
+    \item \key{Where is it?} \textendash\ comparative statics: how does the rest point move when a
+          parameter or policy changes?
+    \item \key{Do we get there, and how fast?} \textendash\ stability and transitional dynamics.
+  \end{enumerate}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      {\footnotesize \key{Topic 1.} The 3-equation model settles at equilibrium output $\ye$ and the
+      stabilising rate $\rstab$ \textendash\ what the central bank steers towards.}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      {\footnotesize \key{Topic 2.} The RBC / New Keynesian economy fluctuates \emph{around} a steady
+      state we linearise about.}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      {\footnotesize \key{Topic 3.} Growth is about the \emph{BGP} itself \textendash\ and whether its
+      rate can be changed.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 1 \textendash\ summary}
+  \begin{itemize}
+    \item A \key{steady state} solves $\dot{x}=0$: the resting point of a dynamic model.
+    \item In Solow, $\sav f(\kpe^{*})=(\popg+\techg+\delta)\kpe^{*}$, and the economy \key{converges}
+          to it \textendash\ a stable attractor.
+    \item Comparative statics move the \key{level} ($\kpe^{*}$); the long-run growth rate stays $\techg$.
+    \item A growing steady state is a \key{balanced growth path}: levels grow, ratios are flat.
+    \item We will ask \key{where} the steady state is and \key{how we reach it} in every topic.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 2 — LOCAL PROJECTIONS ============================
+% ===============================================================
+\section{Local projections: reading dynamics from data}
+\sectionintro{2}{\emph{A model predicts how the economy responds to a shock over time. How do we measure that response in the data?} Local projections do it directly \textendash\ and they are the workhorse at modern central banks.}
+
+% ---------------------------------------------------------------
+\begin{frame}{From model predictions to data}
+  Every model in this course makes a \key{dynamic} prediction: after a shock, output, inflation and the
+  interest rate trace out a \key{path} over time \textendash\ an \key{impulse response}.
+  \medskip
+
+  To take a model to data we must \key{measure} that path. Two problems:
+  \begin{itemize}
+    \item We need a genuine \key{shock} \textendash\ an exogenous surprise, not the economy's routine
+          co-movement.
+    \item We need the \key{whole path}, horizon by horizon, not a single number.
+  \end{itemize}
+  \begin{cbpractice}[Why this matters]
+  Estimating impulse responses to monetary and fiscal shocks is daily work at a central bank: it is how
+  policy effects are quantified.
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The impulse response function (IRF)}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      The \key{IRF} is the path of the response of an outcome $z_{t+h}$, for horizons $h=0,1,2,\dots$,
+      to a \key{one-unit shock} $\shock_t$ today.
+      \medskip
+
+      It is a \key{picture of dynamic causal effect}: not ``does $x$ affect $z$?'' but ``by how much,
+      and \emph{when}?''
+      \medskip
+
+      {\footnotesize\color{wkgrey}Example: a contractionary monetary shock $\Rightarrow$ output dips over
+      1\textendash2 years, then recovers; inflation drifts down more slowly.}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92]
+        \draw[->] (0,0) -- (4.6,0) node[right]{\footnotesize $h$};
+        \draw[->] (0,-1.7) -- (0,1.0) node[above,font=\scriptsize]{response};
+        \draw[dashed,wkgrey] (0,0) -- (4.3,0);
+        % dip and recovery
+        \draw[wkaccent,very thick] (0,0) .. controls (0.8,-1.2) and (1.6,-1.55) .. (2.4,-1.2)
+             .. controls (3.2,-0.8) and (3.9,-0.2) .. (4.3,-0.03);
+        % bands (light)
+        \draw[wkaccentL,thin] (0,0) .. controls (0.8,-0.7) and (1.6,-1.0) .. (2.4,-0.7)
+             .. controls (3.2,-0.4) and (3.9,0.0) .. (4.3,0.15);
+        \draw[wkaccentL,thin] (0,0) .. controls (0.8,-1.7) and (1.6,-2.0) .. (2.4,-1.7)
+             .. controls (3.2,-1.2) and (3.9,-0.45) .. (4.3,-0.2);
+      \end{tikzpicture}
+      \\[0.2em]
+      {\footnotesize\color{wkgrey}$\{\lpbeta\}$ with a confidence band.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The identification problem}
+  Interest rates and output move together for many reasons \textendash\ mostly because the central bank
+  is \key{reacting} to the economy. Raw correlation tells us \key{nothing causal}.
+  \begin{keyconcept}[We need a shock]
+  To measure a causal response we need an \key{exogenous surprise} $\shock_t$: the part of the policy
+  move that was \emph{not} a systematic response to current conditions.
+  \end{keyconcept}
+  Everything in local projections rests on having a credible $\shock_t$. The estimator is easy; the
+  \key{identification} is the hard part.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Local projections (Jord\`a, 2005)}
+  For \key{each horizon} $\hor=0,1,\dots,H$, run \key{one} regression of the future outcome on today's
+  shock:
+  \begin{importanteq}
+    $\displaystyle z_{t+\hor}-z_{t-1} \;=\; \lpbeta\,\shock_t \;+\; \text{(controls)} \;+\; u_{t+\hor}$
+  \end{importanteq}
+  \begin{itemize}
+    \item The sequence of coefficients $\{\lpbeta\}_{\hor=0}^{H}$ \key{is} the impulse response.
+    \item \key{One regression per horizon} \textendash\ no model structure imposed on the dynamics.
+    \item Controls (lags of $z$ and other variables) soak up what the shock is not responsible for.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why local projections?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \key{Strengths}
+      \begin{itemize}
+        \item \key{Flexible}: nonlinearities and state-dependence (recessions vs booms) are easy to add.
+        \item \key{Robust}: no need to get a full system's dynamics right.
+        \item \key{Transparent}: the identifying assumption sits in one place \textendash\ the shock.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \key{Costs}
+      \begin{itemize}
+        \item \key{Less efficient} than a correctly specified system; wider bands, especially at long horizons.
+        \item Horizon-by-horizon estimates can look \key{jagged}.
+      \end{itemize}
+      \smallskip
+      {\footnotesize\color{wkgrey}A VAR imposes more structure and is tighter \emph{if} that structure is
+      right. Local projections trade efficiency for robustness.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Identification in practice}
+  Where does a credible shock $\shock_t$ come from?
+  \begin{itemize}
+    \item \key{Recursive / timing assumptions}: order variables so the shock is the ``surprise'' after
+          controlling for what the CB could see. A useful \key{teaching device}.
+    \item \key{High-frequency surprises} (best practice): the jump in \key{interest-rate futures} in a
+          tight window around a policy announcement \textendash\ movement that can only be news about policy.
+  \end{itemize}
+  \begin{cbpractice}[For New Zealand]
+  Build surprises around \key{OCR} announcement windows; the local-projection machinery is unchanged
+  \textendash\ swap in the shock series and re-run.
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Inference: the confidence band}
+  \begin{itemize}
+    \item Each $\lpbeta$ is just an \key{OLS} coefficient \textendash\ easy to estimate.
+    \item But overlapping horizons make the errors $u_{t+\hor}$ \key{serially correlated}, so plain OLS
+          standard errors are wrong.
+    \item Use \key{Newey\textendash West (HAC)} standard errors; the band around $\{\lpbeta\}$ is the
+          honest statement of what we do and do not know.
+  \end{itemize}
+  \begin{keyconcept}[Read the band, not just the line]
+  A response is only evidence against a model if the band \key{excludes} the model's prediction. Wide
+  bands at long horizons are a feature, not a bug.
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A worked impulse response}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      A contractionary \key{monetary} shock, estimated by local projections:
+      \begin{itemize}
+        \item Output \key{falls}, trough near two years, then recovers.
+        \item The price level \key{drifts down} more slowly.
+      \end{itemize}
+      {\footnotesize\color{wkgrey}The \emph{shape} is the prediction we test; magnitudes and lags are what
+      a central bank calibrates to.}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering
+      \figplaceholder{0.62\textheight}{fig\_lp\_irf.pdf}{Local-projection IRF to a contractionary monetary
+      shock (output and prices), from the Topic 1 estimation (\texttt{s3\_lp\_irf.csv}).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The method we will use again and again}
+  \begin{keyconcept}[The validation loop]
+  Take a model's prediction $\to$ identify a shock $\to$ estimate the empirical IRF with local projections
+  $\to$ ask whether the model's response \key{matches}. Does the model survive contact with data?
+  \end{keyconcept}
+  \begin{itemize}
+    \item \key{Topic 1}: the 3-equation model's disinflation is tested against an estimated monetary IRF.
+    \item \key{Topic 2}: the RBC and New Keynesian impulse responses meet the same data.
+    \item Local projections are now the \key{workhorse} for impulse responses at central banks.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 2 \textendash\ summary}
+  \begin{itemize}
+    \item An \key{impulse response} is a model's dynamic causal prediction: the path of $z_{t+\hor}$ after
+          a shock.
+    \item \key{Local projections} estimate it directly: one regression per horizon,
+          $z_{t+\hor}-z_{t-1}=\lpbeta\,\shock_t+\text{controls}+u_{t+\hor}$, and $\{\lpbeta\}$ is the IRF.
+    \item The hard part is \key{identification} \textendash\ a credible shock (high-frequency surprises;
+          OCR windows for NZ).
+    \item Use \key{HAC} bands; read the band, not just the point estimate.
+    \item This is how we \key{validate models against data} throughout the course.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Topic 0 \textendash\ summary}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \key{Steady states}
+      \begin{itemize}
+        \item The rest point ($\dot{x}=0$) of a dynamic model; a \key{BGP} when levels grow but ratios are flat.
+        \item We always ask \key{where} it is and \key{how we reach it}.
+        \item Seen via Solow; used in Topics 1\textendash3.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \key{Local projections}
+      \begin{itemize}
+        \item Estimate a model's \key{impulse responses} straight from data.
+        \item Identification \textendash\ a credible shock \textendash\ is everything.
+        \item Our tool for \key{validating} models.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Solow (1956); Jones, \emph{Introduction to Economic Growth};
+  Carlin \& Soskice (2015); Jord\`a (2005). Next: \key{Topic 1 \textendash\ the closed-economy core}.}
+\end{frame}
+
+\end{document}

@@ -1,7 +1,9 @@
 % ===================================================================
-%  ECONS501 Topic 1 — shared Beamer preamble
-%  Loaded after \documentclass{beamer} in each section file.
-%  House style: clean, modern, sans-serif, single accent colour.
+%  ECONS501 — shared Beamer preamble (IDENTICAL across Topics 0–3)
+%  Loaded after \documentclass{beamer} in each deck.
+%  House style: Waikato teal palette, tcolorbox callouts, and the
+%  course-wide maths notation. Keep these four copies in sync — edit
+%  one, copy to the others — so notation never drifts between topics.
 %  NOTE: accent colour is a placeholder for official Waikato branding.
 % ===================================================================
 
@@ -25,7 +27,7 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 
-% Figures live in ../figures (R writes them there)
+% Figures live in ../figures (R writes them there, later pass)
 \graphicspath{{../figures/}{figures/}{./}}
 
 % ---- Colour palette ---------------------------------------------
@@ -78,16 +80,26 @@
 \setbeamercolor{block title}{bg=wkaccent,fg=white}
 \setbeamercolor{block body}{bg=wkbg,fg=wkdark}
 
-% "From ECONS301" bridge callout and "Central bank practice" callout
-% Usage: \begin{bridge301}{Title} ... \end{bridge301}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins}
+
+% "From ECONS301" bridge callout (kept for continuity)
 \newtcolorbox{bridge301}[1][From \textsc{econs301}]{%
   enhanced, colback=wkbg, colframe=wkaccentL, boxrule=0.6pt, arc=2pt,
   left=6pt,right=6pt,top=4pt,bottom=4pt,
   fonttitle=\bfseries\footnotesize\color{wkdark}, title={#1}, coltitle=wkdark,
   attach boxed title to top left={xshift=6pt,yshift=-2pt},
   boxed title style={colback=wkaccentL,colframe=wkaccentL,arc=1pt}}
+
+% "From Topic 1" bridge callout — same skin, relabelled for 501 continuity
+\newtcolorbox{bridge}[1][From \textsc{Topic 1}]{%
+  enhanced, colback=wkbg, colframe=wkaccentL, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{wkdark}, title={#1}, coltitle=wkdark,
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkaccentL,colframe=wkaccentL,arc=1pt}}
+
+% "At the central bank" practice callout
 \newtcolorbox{cbpractice}[1][At the central bank]{%
   enhanced, colback=white, colframe=wkwarn, boxrule=0.8pt, arc=2pt,
   left=6pt,right=6pt,top=4pt,bottom=4pt,
@@ -95,30 +107,97 @@
   attach boxed title to top left={xshift=6pt,yshift=-2pt},
   boxed title style={colback=wkwarn,colframe=wkwarn,arc=1pt}}
 
-% Headline "key equation" box. Minimal: off-white fill, thin grey rule.
-% (Stand-in for the \importanteq from econs301-template.sty; replace with
-%  the real template when that style package is in the repo.)
+% Headline "key equation" box.
 \newtcolorbox{importanteq}{%
   enhanced, colback=wkbg, colframe=wkgrey!55, boxrule=0.5pt, arc=2pt,
   left=6pt, right=6pt, top=3pt, bottom=3pt, halign=center}
 
-% ---- Maths macros (shared notation across all sections) ---------
+% "Key concept" callout — for definitions / scope statements we want to flag.
+\newtcolorbox{keyconcept}[1][Key concept]{%
+  enhanced, colback=wkbg, colframe=wkaccent, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white}, title={#1}, coltitle=white,
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkaccent,colframe=wkaccent,arc=1pt}}
+
+% Small tag for optional / extension frames (used in frame titles).
+\newcommand{\exttag}{{\normalfont\footnotesize\color{wkwarn}\,[extension]}}
+
+% Placeholder for a data-driven figure to be generated in R (later pass).
+% Usage: \figplaceholder{height}{fig_name.pdf}{caption line}
+\newcommand{\figplaceholder}[3]{%
+  \begin{tcolorbox}[enhanced, colback=wkbg, colframe=wkaccentL!60,
+      boxrule=0.5pt, arc=2pt, sharp corners=downhill,
+      borderline={0.5pt}{0pt}{wkaccentL!60, dashed},
+      height=#1, halign=center, valign=center, left=4pt,right=4pt]
+    {\color{wkgrey}\footnotesize
+     \textbf{[ figure to come ]}\\[0.3em]
+     \texttt{#2}\\[0.3em]
+     #3}
+  \end{tcolorbox}}
+
+% ---- Maths macros (shared notation) -----------------------------
 \newcommand{\E}{\mathbb{E}}                     % expectation
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\dd}{\mathrm{d}}
-\newcommand{\real}{r}                           % real interest rate
-\newcommand{\rstab}{r_{S}}                       % stabilising real rate
-\newcommand{\ye}{y_{e}}                          % equilibrium output
-\newcommand{\ygap}{\tilde{y}}                     % output gap (y - y_e)
-\newcommand{\inflt}{\pi}                          % inflation
-\newcommand{\inftar}{\pi^{T}}                     % inflation target
-\newcommand{\Lloss}{\mathcal{L}}                 % CB loss function
-\newcommand{\MPC}{c_{1}}                          % marginal propensity to consume
-% Demand-side components
-\newcommand{\Cons}{C}\newcommand{\Inv}{I}\newcommand{\Gov}{G}\newcommand{\NX}{N\!X}
-\newcommand{\AD}{\mathit{AD}}
+\newcommand{\real}{\ensuremath{r}}                % real interest rate
+\newcommand{\rnat}{\ensuremath{r^{n}}}            % natural / steady-state real rate
+\newcommand{\rstab}{\ensuremath{r_{S}}}           % stabilising real rate (Topic 1)
+\newcommand{\ye}{\ensuremath{y_{e}}}              % equilibrium output
+\newcommand{\ygap}{\ensuremath{\tilde{y}}}        % output gap (Topic 1 notation)
+\newcommand{\outgap}{\ensuremath{x}}              % NK output gap
+\newcommand{\inflt}{\ensuremath{\pi}}             % inflation
+\newcommand{\inftar}{\ensuremath{\pi^{T}}}        % inflation target
+\newcommand{\Lloss}{\ensuremath{\mathcal{L}}}     % loss function
+\newcommand{\MPC}{\ensuremath{c_{1}}}             % marginal propensity to consume
+% RBC / NK primitives (all \ensuremath so they work in text and math)
+\newcommand{\Cons}{\ensuremath{C}}\newcommand{\Inv}{\ensuremath{I}}\newcommand{\Gov}{\ensuremath{G}}\newcommand{\NX}{\ensuremath{N\!X}}
+\newcommand{\lei}{\ensuremath{\ell}}              % leisure (loopy ell — distinct from Investment I)
+\newcommand{\lab}{\ensuremath{N}}                 % labour (hours)
+\newcommand{\Bt}{\ensuremath{B}}                  % technology / TFP
+\newcommand{\MPL}{\ensuremath{\mathit{MPL}}}
+\newcommand{\MPK}{\ensuremath{\mathit{MPK}}}
+\newcommand{\mrs}{\ensuremath{\mathit{MRS}}}
+\newcommand{\mrt}{\ensuremath{\mathit{MRT}}}
+\newcommand{\AD}{\ensuremath{\mathit{AD}}}
 \newcommand{\IS}{\textsc{is}\xspace}\newcommand{\PC}{\textsc{pc}\xspace}\newcommand{\MR}{\textsc{mr}\xspace}
+\newcommand{\NKPC}{\textsc{nkpc}\xspace}
+\newcommand{\RBC}{\textsc{rbc}\xspace}
+\newcommand{\NK}{\textsc{nk}\xspace}
+\newcommand{\REH}{\textsc{reh}\xspace}
+
+% ---- Growth notation (Topic 3) ----------------------------------
+\newcommand{\ideas}{\ensuremath{A}}               % technology / ideas (stock)
+\newcommand{\LA}{\ensuremath{L_{A}}}              % researchers
+\newcommand{\LY}{\ensuremath{L_{Y}}}              % goods-sector workers
+\newcommand{\sr}{\ensuremath{s_{R}}}             % research share of labour
+\newcommand{\gA}{\ensuremath{g_{A}}}             % growth rate of ideas
+\newcommand{\popg}{\ensuremath{n}}               % population growth rate
+\newcommand{\techg}{\ensuremath{g}}              % rate of technical progress
+
+% ---- Steady state & local projections (Topic 0) -----------------
+\newcommand{\sav}{\ensuremath{s}}                % saving rate (Solow)
+\newcommand{\kpe}{\ensuremath{\tilde{k}}}        % capital per effective worker
+\newcommand{\hor}{\ensuremath{h}}                % local-projection horizon
+\newcommand{\lpbeta}{\ensuremath{\beta_{h}}}     % local-projection IRF coefficient
+\newcommand{\shock}{\ensuremath{\varepsilon}}    % structural shock
+\newcommand{\irf}{\textsc{irf}\xspace}           % impulse-response function
+
+% Section divider macro (shared across all topics):
+% \sectionintro{<number>}{<tagline>} — call immediately after \section
+\newcommand{\sectionintro}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\small\color{wkgrey}SECTION #1}\\[0.4em]
+      {\usebeamercolor[fg]{frametitle}\LARGE\bfseries\insertsection\par}
+      \vspace{0.5em}
+      {\color{wkaccent}\rule{0.45\textwidth}{1.2pt}}\\[1em]
+      \parbox{0.82\textwidth}{\centering\color{wkgrey}#2}
+    \end{center}
+    \vfill
+  \end{frame}}
 
 % Emphasis helper
 \newcommand{\key}[1]{{\color{wkaccent}\textbf{#1}}}

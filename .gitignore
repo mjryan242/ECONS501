@@ -31,12 +31,14 @@
 # Overleaf (and local pdflatex) regenerate these from source.
 # NB: this does NOT touch topic1/figures/ — the R-built figures,
 # which MUST stay tracked because Overleaf cannot run R.
+topic0/slides/*.pdf
+topic0/notes/*.pdf
 topic1/slides/*.pdf
 topic1/notes/*.pdf
-topic4/slides/*.pdf
-topic4/notes/*.pdf
-topic5/slides/*.pdf
-topic5/notes/*.pdf
+topic2/slides/*.pdf
+topic2/notes/*.pdf
+topic3/slides/*.pdf
+topic3/notes/*.pdf
 # Quarto/knitr local renders (docs/index.html is the tracked preview)
 topic1/quarto/*.html
 

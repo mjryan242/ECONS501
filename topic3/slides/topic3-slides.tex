@@ -1,5 +1,5 @@
 % ===================================================================
-%  ECONS501 — Topic 5 (single deck)
+%  ECONS501 — Topic 3 (single deck)
 %  Economic growth: the Kaldor facts, a Solow recap, the economics of
 %  ideas, Romer's endogenous growth model, Jones's semi-endogenous
 %  refinement, research allocation & policy, and AI as a
@@ -16,7 +16,7 @@
 \input{preamble.tex}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
-\title[ECONS501 \textbullet\ Topic 5]{Topic 5: Economic Growth}
+\title[ECONS501 \textbullet\ Topic 3]{Topic 3: Economic Growth}
 \subtitle{From Solow's residual to Romer's ideas \textendash\ and AI as a meta-technology}
 \author{ECONS501 \textendash\ Macroeconomics}
 \institute{University of Waikato}
@@ -165,12 +165,19 @@
     \end{tikzpicture}
     \end{column}
   \end{columns}
-  \vspace{0.1em}
-  \begin{itemize}\small
+  \vspace{0.4em}
+  {\footnotesize\color{wkgrey}The residual is a \emph{measurement}: $(1-\alpha)$ times the growth of ideas \textendash\ nothing more.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The residual measures growth; it does not explain it}
+  \begin{itemize}
     \item If \key{$B\equiv\ideas^{\,1-\alpha}$} is total factor productivity, then $g_B=(1-\alpha)\gA$,
           while on the \textsc{bgp} output per worker grows at $g_y=\gA$.
     \item Turn $\techg$ off and growth \key{stops}: all long-run growth is the growth of $\ideas$ \textendash\
-          the \key{one thing Solow does not explain}. Accounting \emph{measures} it; it does not \emph{explain} it.
+          the \key{one thing Solow does not explain}.
+    \item Growth accounting \emph{measures} the residual; it does not say \emph{where} $\ideas$ comes from.
+          That question \textendash\ the economics of ideas \textendash\ is the rest of this topic.
   \end{itemize}
 \end{frame}
 
@@ -279,7 +286,7 @@
   Under \key{marginal-cost pricing} $P=c$:\; $\Pi=PQ-F-cQ=-F<0$ \textendash\ the inventor \key{cannot recover}
   $F$. With a \key{markup} $P>c$,\; $\Pi=(P-c)Q-F$, and a large enough markup covers $F$. Rewarding ideas
   needs \key{market power} plus some \key{excludability}.
-  \begin{bridge}[From Topic 4]
+  \begin{bridge}[From Topic 2]
   \key{Monopolistic competition} gives price-setting power; in the \NK model \key{Calvo} then adds
   \emph{nominal} rigidity. Here that market power is what \emph{pays for ideas}.
   \end{bridge}
@@ -320,13 +327,19 @@
     \end{itemize}
     \end{column}
   \end{columns}
-  \vspace{0.3em}
-  \begin{itemize}\small
+  \vspace{0.6em}
+  {\footnotesize\color{wkgrey}Two forces pulling opposite ways \textendash\ so the sign of the market's error is not obvious.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Externalities: so does the market under- or over-invest?}
+  \begin{itemize}
     \item The \key{net} effect depends on the relative size of these forces \textendash\ it is \key{not}
           unconditionally ``too little research''.
     \item The idea-function parameters $\phi$ (shoulders) and $\lambda<1$ (toes) are \key{reduced-form}:
           reading $\lambda<1$ as a duplication \emph{externality} needs assumptions about how researchers interact.
-    \item \key{Policy}: subsidies may be justified, but their optimal size cannot be inferred from spillovers alone.
+    \item \key{Policy}: subsidies may be justified, but their optimal size \key{cannot} be inferred from
+          spillovers alone.
   \end{itemize}
 \end{frame}
 
@@ -654,42 +667,62 @@
 \section{Research allocation and policy}
 \sectionintro{5}{\emph{How much research should an economy do, and what can research policy achieve?} Transitions, level effects, and the opportunity cost of pulling workers out of production.}
 
-\begin{frame}{A permanent rise in $\sr$: transitional dynamics}
+\begin{frame}{A permanent rise in $\sr$: the growth rate}
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}
     At the instant $\sr$ rises, the stock $\ideas$ is \key{predetermined}, so
-    $\gA=\chi(\sr L)^{\lambda}\ideas^{\phi-1}$ \key{jumps up}. But the \textsc{bgp} rate is unchanged
-    ($\gA^{*}=\lambda\popg/(1-\phi)$), and $\dot{\gA}=(1-\phi)\gA(\gA^{*}-\gA)<0$ now pulls it \key{back down}.
-    \medskip
-
-    Output can \key{fall on impact} \textendash\ fewer goods workers, $K,\ideas$ fixed:
     \[
-       \frac{Y_{\text{new}}}{Y_{\text{old}}}=\left(\frac{1-s_{R,\text{new}}}{1-s_{R,\text{old}}}\right)^{1-\alpha}<1 .
+       \gA=\chi(\sr L)^{\lambda}\ideas^{\phi-1}\ \key{\text{jumps up.}}
     \]
+    But the \textsc{bgp} rate is unchanged, $\gA^{*}=\lambda\popg/(1-\phi)$, and
+    \[
+       \dot{\gA}=(1-\phi)\gA(\gA^{*}-\gA)<0
+    \]
+    now pulls growth \key{back down} to $\gA^{*}$.
     \end{column}
     \begin{column}{0.44\textwidth}
     \centering
-    \begin{tikzpicture}[>=Latex,scale=0.74]
-      % Panel A: growth rate
-      \draw[->,wkgrey] (0,2.4) -- (3.8,2.4) node[right,font=\scriptsize]{$t$};
-      \draw[->,wkgrey] (0,2.4) -- (0,4.0) node[above,font=\scriptsize]{$\gA$};
-      \draw[wkgrey,thick] (0.1,3.0) -- (1.2,3.0);
-      \draw[wkwarn,thick] (1.2,3.0) -- (1.2,3.7);
-      \draw[wkwarn,thick] plot[smooth,tension=0.6] coordinates{(1.2,3.7)(2.1,3.25)(3.0,3.05)(3.6,3.0)};
-      \node[font=\scriptsize,wkgrey] at (2.9,3.7){jump, then back};
-      % Panel B: log y
+    \begin{tikzpicture}[>=Latex,scale=0.9]
       \draw[->,wkgrey] (0,0) -- (3.8,0) node[right,font=\scriptsize]{$t$};
-      \draw[->,wkgrey] (0,0) -- (0,1.9) node[above,font=\scriptsize]{$\ln y$};
+      \draw[->,wkgrey] (0,0) -- (0,1.7) node[above,font=\scriptsize]{$\gA$};
+      \draw[wkgrey,thick] (0.1,0.6) -- (1.2,0.6);
+      \draw[wkwarn,thick] (1.2,0.6) -- (1.2,1.3);
+      \draw[wkwarn,thick] plot[smooth,tension=0.6] coordinates{(1.2,1.3)(2.1,0.85)(3.0,0.65)(3.6,0.6)};
+      \node[font=\scriptsize,wkgrey] at (2.6,1.5){jump, then back};
+    \end{tikzpicture}
+    \\[0.4em]
+    {\footnotesize\color{wkgrey}Growth jumps on impact, then returns to $\gA^{*}$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A permanent rise in $\sr$: the path of output}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    Output can \key{fall on impact} \textendash\ fewer goods workers, with $K,\ideas$ fixed:
+    \[
+       \frac{Y_{\text{new}}}{Y_{\text{old}}}=\left(\frac{1-s_{R,\text{new}}}{1-s_{R,\text{old}}}\right)^{1-\alpha}<1 .
+    \]
+    \medskip
+
+    Faster transitional growth then lifts output to a \key{permanently higher level}.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.9]
+      \draw[->,wkgrey] (0,0) -- (3.8,0) node[right,font=\scriptsize]{$t$};
+      \draw[->,wkgrey] (0,0) -- (0,2.1) node[above,font=\scriptsize]{$\ln y$};
       \draw[wkgrey,thick] (0.1,0.3) -- (3.6,1.3);
       \draw[wkaccent,thick] (0.1,0.3) -- (1.2,0.6) -- (1.2,0.45)
             .. controls (2.0,1.0) and (2.6,1.3) .. (3.6,1.7);
       \node[font=\scriptsize,wkaccent] at (2.7,1.95){level $\uparrow$};
-      \node[font=\scriptsize,wkwarn] at (1.25,0.08){dip};
+      \node[font=\scriptsize,wkwarn] at (1.3,0.08){dip};
     \end{tikzpicture}
+    \\[0.4em]
+    {\footnotesize\color{wkgrey}Schematic: a one-off dip, then a higher path.}
     \end{column}
   \end{columns}
-  \vspace{0.1em}
-  {\footnotesize\color{wkgrey}Schematic (not a numerical solution): faster growth during transition, a one-off output dip, then a permanently higher level.}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -737,11 +770,11 @@
     \begin{importanteq}
        $\displaystyle \sr^{*}=\frac{\lambda}{\lambda+1-\phi}.$
     \end{importanteq}
-    {\footnotesize Second-order condition $<0$: a maximum. Stronger shoulders raise $\sr^{*}$.}
+    {\footnotesize Second-order condition $<0$: a maximum. Stronger shoulders (higher $\phi$) raise $\sr^{*}$.}
     \end{column}
     \begin{column}{0.42\textwidth}
     \centering
-    \begin{tikzpicture}[>=Latex,scale=0.78]
+    \begin{tikzpicture}[>=Latex,scale=0.85]
       \draw[->,wkgrey] (0,0) -- (4.0,0) node[right,font=\scriptsize]{$\sr$};
       \draw[->,wkgrey] (0,0) -- (0,2.9) node[above,font=\scriptsize]{$y^{*}$};
       \draw[wkaccent,thick,domain=0.05:3.5,samples=60] plot (\x,{2.3*(1-\x/3.9)*((\x/3.9)^0.5)*2.1});
@@ -750,11 +783,19 @@
     \end{tikzpicture}
     \end{column}
   \end{columns}
-  \vspace{-0.4em}
-  \begin{cbpractice}[Output-max $\neq$ welfare-max]
-  $\sr^{*}$ maximises the \textsc{bgp} \emph{level of output} here \textendash\ not welfare (consumption,
-  discounting, transition costs, private incentives), and not a policy recommendation.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Output-maximising $\neq$ welfare-maximising \exttag}
+  \begin{cbpractice}[A mechanism, not a prescription]
+  $\sr^{*}$ maximises the \textsc{bgp} \emph{level of output} in this model \textendash\ \key{not} welfare.
   \end{cbpractice}
+  \begin{itemize}
+    \item Welfare depends on \key{consumption}, not output \textendash\ and on \key{discounting} and the
+          \key{transition} path, not only the destination.
+    \item It ignores \key{private incentives} and the market/social wedge from Section 2.
+    \item So $\sr^{*}$ is a useful \key{benchmark}, not a policy recommendation.
+  \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -762,7 +803,7 @@
   \begin{itemize}
     \item A permanent rise in $\sr$: growth \key{jumps} then returns to $\gA^{*}$; a one-off \key{output dip}; a permanently \key{higher level}.
     \item \key{Level effects can be large} even with no change in the long-run rate (the $\times4$ / $\times3.79$ example).
-    \item Output is \key{not} monotincreasing in $\sr$: $y^{*}\propto(1-\sr)\sr^{\lambda/(1-\phi)}$, maximised at $\sr^{*}=\lambda/(\lambda+1-\phi)$.
+    \item Output is \key{not} monotonically increasing in $\sr$: $y^{*}\propto(1-\sr)\sr^{\lambda/(1-\phi)}$, maximised at $\sr^{*}=\lambda/(\lambda+1-\phi)$.
     \item \key{Output-max $\neq$ welfare-max}: this is a mechanism, not a policy prescription.
   \end{itemize}
 \end{frame}
@@ -1009,7 +1050,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Topic 5 \textendash\ summary}
+\begin{frame}{Topic 3 \textendash\ summary}
   \begin{itemize}\small
     \item \key{Solow} fits the Kaldor facts but leaves long-run growth $=\gA$ unexplained; measured \textsc{tfp} growth is the residual $(1-\alpha)\gA$, \key{not} $\gA$.
     \item Ideas are \key{non-rival} $\Rightarrow$ increasing returns (in rival \emph{and} non-rival inputs) $\Rightarrow$ imperfect competition; research externalities cut \key{both} ways.

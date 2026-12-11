@@ -14,20 +14,7 @@
 \institute{University of Waikato}
 \date{}
 
-% ---- Section divider ---------------------------------------------
-% \sectionintro{<number>}{<tagline>} — call immediately after \section
-\newcommand{\sectionintro}[2]{%
-  \begin{frame}[plain]
-    \vfill
-    \begin{center}
-      {\small\color{wkgrey}SECTION #1}\\[0.4em]
-      {\usebeamercolor[fg]{frametitle}\LARGE\bfseries\insertsection\par}
-      \vspace{0.5em}
-      {\color{wkaccent}\rule{0.45\textwidth}{1.2pt}}\\[1em]
-      \parbox{0.82\textwidth}{\centering\color{wkgrey}#2}
-    \end{center}
-    \vfill
-  \end{frame}}
+% \sectionintro{<number>}{<tagline>} is defined in preamble.tex (shared).
 
 \begin{document}
 
@@ -570,21 +557,17 @@ where $a$ is the first term and $r$ is the common ratio.}
 
 % ---------------------------------------------------------------
 \begin{frame}{The Phillips Curve}
- 
   \begin{enumerate}
-    \item There is an output level $y_p$ (equilibrium/ potential unemployment) at which inflation is \key{stable}.
-    \item Away from $\yp$, inflation moves \textendash\ the \key{Phillips curve}:
+    \item There is an \key{equilibrium output} level $\ye$ at which inflation is stable.
+    \item Away from $\ye$, inflation moves \textendash\ the \key{Phillips curve}:
     \[
-       \inflt_t \;=\; \inflt^e \;+\; \alpha\,(y_t - y_p)
-     
+       \inflt_t \;=\; \inflt^e \;+\; \alpha\,(y_t - \ye).
     \]
-Under adaptive inflation expectations: $\inflt^e\;=\; \inflt_{t-1}$
+    Under adaptive expectations $\inflt^e = \inflt_{t-1}$, so
      \[
-       \inflt_t \;=\; \inflt^e \;+\; \alpha\,(y_t - y_p)
-       \qquad\Longleftrightarrow\qquad
        \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t,
     \]
-    where $\ygap_t \equiv y_t-yp$ is the \key{output gap}. Above $y_p$, inflation rises; below, it falls.
+    where $\ygap_t \equiv y_t-\ye$ is the \key{output gap}. Above $\ye$, inflation rises; below, it falls.
   \end{enumerate}
 \end{frame}
 
@@ -719,7 +702,7 @@ How would we show a cost-push shock? A demand shock?
 % ---------------------------------------------------------------
 \begin{frame}{Does the real world behave like this?}
   The model predicts: a contractionary monetary shock $\Rightarrow$ output falls, then inflation falls.
-  We can \key{test the shape} of that response with \key{local projections} (Jord\`a, 2005).
+  We can \key{test the shape} of that response with \key{local projections} (Jord\`a, 2005) \textendash\ the method introduced in Topic 0.
   \begin{itemize}
     \item For each horizon $h$, regress the \emph{future} outcome on \emph{today's} policy shock:
     \[
@@ -754,28 +737,24 @@ How would we show a cost-push shock? A demand shock?
 \end{frame}
 
 \begin{frame}{Rational inflation expectations}
- Rearranging the IS equation
+  Rearranging the \IS\ curve and substituting the \MR\ relation
+  $\ygap_{t+1} = -\,\alpha\beta\,(\inflt_{t+1}-\inftar)$,
   \[
-    \real_t = \rstab - \frac{\ygap_{t+1} }{a}
- = \rstab - \frac{-\,\alpha\beta\,(\inflt_{t+1} - \inftar)\ }{a}.
+    \real_t = \rstab - \frac{\ygap_{t+1}}{a}
+            = \rstab + \frac{\alpha\beta\,(\inflt_{t+1} - \inftar)}{a}.
   \]
-  Under rational inflation expectations, at time \textit{t}, $ \inflt_{t+1} = E[\inflt_{t+1}] = \inftar\bigr$ \\
-  
-  Thus:
+  Under rational expectations at time $t$, $\;\inflt_{t+1} = \E_t[\inflt_{t+1}] = \inftar$, so
   \[
-     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inftar\bigr- \inftar\bigr)  = 0 
+     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inftar - \inftar\bigr) \;=\; 0 .
   \]
-
-  Thus   \[ \ygap_t = -\,a\,(\real_{t-1} - \rstab) = 0  \] and
- \[ 
-   \inflt_t = =\inftar + \alpha\,\ygap_t 
-   =  =\inftar + 0
+  Then $\ygap_t = -\,a\,(\real_{t-1} - \rstab) = 0$, and
+ \[
+   \inflt_t = \inftar + \alpha\,\ygap_t = \inftar
      \quad\Longrightarrow\quad
-     \boxed{\; (\inflt_t =\inftar)\;}
- \] 
-
- A world without business cycles!
-   
+     \boxed{\;\inflt_t = \inftar\;}.
+ \]
+ \medskip
+ \centerline{\key{A world without business cycles!}}
 \end{frame}
 
 % ---------------------------------------------------------------

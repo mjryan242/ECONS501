@@ -1,8 +1,9 @@
 % ===================================================================
-%  ECONS501 Topic 5 — shared Beamer preamble
-%  Loaded after \documentclass{beamer} in the deck file.
-%  House style copied from Topic 1/4 (same Waikato palette + blocks),
-%  with extra notation for the economic-growth material.
+%  ECONS501 — shared Beamer preamble (IDENTICAL across Topics 0–3)
+%  Loaded after \documentclass{beamer} in each deck.
+%  House style: Waikato teal palette, tcolorbox callouts, and the
+%  course-wide maths notation. Keep these four copies in sync — edit
+%  one, copy to the others — so notation never drifts between topics.
 %  NOTE: accent colour is a placeholder for official Waikato branding.
 % ===================================================================
 
@@ -152,7 +153,7 @@
 \newcommand{\MPC}{\ensuremath{c_{1}}}             % marginal propensity to consume
 % RBC / NK primitives (all \ensuremath so they work in text and math)
 \newcommand{\Cons}{\ensuremath{C}}\newcommand{\Inv}{\ensuremath{I}}\newcommand{\Gov}{\ensuremath{G}}\newcommand{\NX}{\ensuremath{N\!X}}
-\newcommand{\lei}{\ensuremath{l}}                 % leisure
+\newcommand{\lei}{\ensuremath{\ell}}              % leisure (loopy ell — distinct from Investment I)
 \newcommand{\lab}{\ensuremath{N}}                 % labour (hours)
 \newcommand{\Bt}{\ensuremath{B}}                  % technology / TFP
 \newcommand{\MPL}{\ensuremath{\mathit{MPL}}}
@@ -166,7 +167,7 @@
 \newcommand{\NK}{\textsc{nk}\xspace}
 \newcommand{\REH}{\textsc{reh}\xspace}
 
-% ---- Growth notation (Topic 5) ----------------------------------
+% ---- Growth notation (Topic 3) ----------------------------------
 \newcommand{\ideas}{\ensuremath{A}}               % technology / ideas (stock)
 \newcommand{\LA}{\ensuremath{L_{A}}}              % researchers
 \newcommand{\LY}{\ensuremath{L_{Y}}}              % goods-sector workers
@@ -175,7 +176,15 @@
 \newcommand{\popg}{\ensuremath{n}}               % population growth rate
 \newcommand{\techg}{\ensuremath{g}}              % rate of technical progress
 
-% Section divider macro (shared with Topic 1/4):
+% ---- Steady state & local projections (Topic 0) -----------------
+\newcommand{\sav}{\ensuremath{s}}                % saving rate (Solow)
+\newcommand{\kpe}{\ensuremath{\tilde{k}}}        % capital per effective worker
+\newcommand{\hor}{\ensuremath{h}}                % local-projection horizon
+\newcommand{\lpbeta}{\ensuremath{\beta_{h}}}     % local-projection IRF coefficient
+\newcommand{\shock}{\ensuremath{\varepsilon}}    % structural shock
+\newcommand{\irf}{\textsc{irf}\xspace}           % impulse-response function
+
+% Section divider macro (shared across all topics):
 % \sectionintro{<number>}{<tagline>} — call immediately after \section
 \newcommand{\sectionintro}[2]{%
   \begin{frame}[plain]
