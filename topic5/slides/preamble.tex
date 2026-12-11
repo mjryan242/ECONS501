@@ -1,0 +1,183 @@
+% ===================================================================
+%  ECONS501 Topic 5 — shared Beamer preamble
+%  Loaded after \documentclass{beamer} in the deck file.
+%  House style copied from Topic 1/4 (same Waikato palette + blocks),
+%  with extra notation for the economic-growth material.
+%  NOTE: accent colour is a placeholder for official Waikato branding.
+% ===================================================================
+
+% ---- Fonts & encoding -------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% NB: do NOT load lmodern here — under T1 + helvet it breaks uppercase
+% Greek in maths (\Delta, \Gamma, ...) on this MiKTeX. cm-super + helvet
+% keep everything vector without it.
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---- Maths ------------------------------------------------------
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xspace}
+\usepackage{microtype}
+
+% ---- Graphics / tables ------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+% Figures live in ../figures (R writes them there, later pass)
+\graphicspath{{../figures/}{figures/}{./}}
+
+% ---- Colour palette ---------------------------------------------
+% Placeholder "Waikato" teal accent + supporting greys.
+\definecolor{wkaccent}{HTML}{0C6E5C}   % deep teal (accent)
+\definecolor{wkaccentL}{HTML}{57A598}   % light teal
+\definecolor{wkdark}{HTML}{1A2B2B}      % near-black text
+\definecolor{wkgrey}{HTML}{5B6B6B}      % muted grey
+\definecolor{wkbg}{HTML}{F5F7F6}        % off-white block bg
+\definecolor{wkwarn}{HTML}{C45A2A}      % warm accent (data/practice callouts)
+
+% ---- Beamer theme -----------------------------------------------
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{structure}{fg=wkaccent}
+\setbeamercolor{frametitle}{fg=wkdark}
+\setbeamercolor{title}{fg=wkdark}
+\setbeamercolor{normal text}{fg=wkdark}
+\setbeamercolor{itemize item}{fg=wkaccent}
+\setbeamercolor{itemize subitem}{fg=wkaccentL}
+
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+
+% Thin accent rule under each frame title
+\setbeamertemplate{frametitle}{%
+  \vspace{0.6em}%
+  \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle%
+  \par\vspace{-0.3em}%
+  {\color{wkaccent}\rule{\textwidth}{1.2pt}}%
+}
+
+% Minimal footline: short title | section | frame number
+\setbeamertemplate{footline}{%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,leftskip=1.2em]{}%
+      {\scriptsize\color{wkgrey}\insertshorttitle}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,rightskip=1.2em]{}%
+      \hfill{\scriptsize\color{wkgrey}\insertsectionhead\quad\insertframenumber}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ---- Custom block styles ----------------------------------------
+\setbeamercolor{block title}{bg=wkaccent,fg=white}
+\setbeamercolor{block body}{bg=wkbg,fg=wkdark}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% "From ECONS301" bridge callout (kept for continuity)
+\newtcolorbox{bridge301}[1][From \textsc{econs301}]{%
+  enhanced, colback=wkbg, colframe=wkaccentL, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{wkdark}, title={#1}, coltitle=wkdark,
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkaccentL,colframe=wkaccentL,arc=1pt}}
+
+% "From Topic 1" bridge callout — same skin, relabelled for 501 continuity
+\newtcolorbox{bridge}[1][From \textsc{Topic 1}]{%
+  enhanced, colback=wkbg, colframe=wkaccentL, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{wkdark}, title={#1}, coltitle=wkdark,
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkaccentL,colframe=wkaccentL,arc=1pt}}
+
+% "At the central bank" practice callout
+\newtcolorbox{cbpractice}[1][At the central bank]{%
+  enhanced, colback=white, colframe=wkwarn, boxrule=0.8pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white}, title={#1},
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkwarn,colframe=wkwarn,arc=1pt}}
+
+% Headline "key equation" box.
+\newtcolorbox{importanteq}{%
+  enhanced, colback=wkbg, colframe=wkgrey!55, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, halign=center}
+
+% Placeholder for a data-driven figure to be generated in R (later pass).
+% Usage: \figplaceholder{height}{fig_name.pdf}{caption line}
+\newcommand{\figplaceholder}[3]{%
+  \begin{tcolorbox}[enhanced, colback=wkbg, colframe=wkaccentL!60,
+      boxrule=0.5pt, arc=2pt, sharp corners=downhill,
+      borderline={0.5pt}{0pt}{wkaccentL!60, dashed},
+      height=#1, halign=center, valign=center, left=4pt,right=4pt]
+    {\color{wkgrey}\footnotesize
+     \textbf{[ figure to come ]}\\[0.3em]
+     \texttt{#2}\\[0.3em]
+     #3}
+  \end{tcolorbox}}
+
+% ---- Maths macros (shared notation) -----------------------------
+\newcommand{\E}{\mathbb{E}}                     % expectation
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\real}{\ensuremath{r}}                % real interest rate
+\newcommand{\rnat}{\ensuremath{r^{n}}}            % natural / steady-state real rate
+\newcommand{\rstab}{\ensuremath{r_{S}}}           % stabilising real rate (Topic 1)
+\newcommand{\ye}{\ensuremath{y_{e}}}              % equilibrium output
+\newcommand{\ygap}{\ensuremath{\tilde{y}}}        % output gap (Topic 1 notation)
+\newcommand{\outgap}{\ensuremath{x}}              % NK output gap
+\newcommand{\inflt}{\ensuremath{\pi}}             % inflation
+\newcommand{\inftar}{\ensuremath{\pi^{T}}}        % inflation target
+\newcommand{\Lloss}{\ensuremath{\mathcal{L}}}     % loss function
+\newcommand{\MPC}{\ensuremath{c_{1}}}             % marginal propensity to consume
+% RBC / NK primitives (all \ensuremath so they work in text and math)
+\newcommand{\Cons}{\ensuremath{C}}\newcommand{\Inv}{\ensuremath{I}}\newcommand{\Gov}{\ensuremath{G}}\newcommand{\NX}{\ensuremath{N\!X}}
+\newcommand{\lei}{\ensuremath{l}}                 % leisure
+\newcommand{\lab}{\ensuremath{N}}                 % labour (hours)
+\newcommand{\Bt}{\ensuremath{B}}                  % technology / TFP
+\newcommand{\MPL}{\ensuremath{\mathit{MPL}}}
+\newcommand{\MPK}{\ensuremath{\mathit{MPK}}}
+\newcommand{\mrs}{\ensuremath{\mathit{MRS}}}
+\newcommand{\mrt}{\ensuremath{\mathit{MRT}}}
+\newcommand{\AD}{\ensuremath{\mathit{AD}}}
+\newcommand{\IS}{\textsc{is}\xspace}\newcommand{\PC}{\textsc{pc}\xspace}\newcommand{\MR}{\textsc{mr}\xspace}
+\newcommand{\NKPC}{\textsc{nkpc}\xspace}
+\newcommand{\RBC}{\textsc{rbc}\xspace}
+\newcommand{\NK}{\textsc{nk}\xspace}
+\newcommand{\REH}{\textsc{reh}\xspace}
+
+% ---- Growth notation (Topic 5) ----------------------------------
+\newcommand{\ideas}{\ensuremath{A}}               % technology / ideas (stock)
+\newcommand{\LA}{\ensuremath{L_{A}}}              % researchers
+\newcommand{\LY}{\ensuremath{L_{Y}}}              % goods-sector workers
+\newcommand{\sr}{\ensuremath{s_{R}}}             % research share of labour
+\newcommand{\gA}{\ensuremath{g_{A}}}             % growth rate of ideas
+\newcommand{\popg}{\ensuremath{n}}               % population growth rate
+\newcommand{\techg}{\ensuremath{g}}              % rate of technical progress
+
+% Section divider macro (shared with Topic 1/4):
+% \sectionintro{<number>}{<tagline>} — call immediately after \section
+\newcommand{\sectionintro}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\small\color{wkgrey}SECTION #1}\\[0.4em]
+      {\usebeamercolor[fg]{frametitle}\LARGE\bfseries\insertsection\par}
+      \vspace{0.5em}
+      {\color{wkaccent}\rule{0.45\textwidth}{1.2pt}}\\[1em]
+      \parbox{0.82\textwidth}{\centering\color{wkgrey}#2}
+    \end{center}
+    \vfill
+  \end{frame}}
+
+% Emphasis helper
+\newcommand{\key}[1]{{\color{wkaccent}\textbf{#1}}}

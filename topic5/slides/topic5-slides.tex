@@ -1,0 +1,481 @@
+% ===================================================================
+%  ECONS501 — Topic 5 (single deck)
+%  Economic growth: the Kaldor facts, a Solow recap, Romer's endogenous
+%  growth model (ideas), Jones's semi-endogenous refinement, and a
+%  closing look at AI as a "meta-technology" for the production of ideas.
+%  Presumes Blanchard-level growth theory (ECONS301 topics 10-13).
+%  Source for the ideas model: C. Jones, Introduction to Economic
+%  Growth, chs 4-5.  Shared theme + macros live in preamble.tex.
+% ===================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble.tex}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\title[ECONS501 \textbullet\ Topic 5]{Topic 5: Economic Growth}
+\subtitle{From Solow's residual to Romer's ideas \textendash\ and AI as a meta-technology}
+\author{ECONS501 \textendash\ Macroeconomics}
+\institute{University of Waikato}
+\date{}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  \begin{center}\small\color{wkgrey}
+  The \key{Kaldor facts} $\to$ what \key{Solow} explains $\to$ the unexplained residual $\to$
+  \key{Romer's ideas} $\to$ \key{semi-endogenous} growth $\to$ \key{AI}.
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 1 — FACTS + SOLOW ================================
+% ===============================================================
+\section{The facts, and what Solow explains}
+\sectionintro{1}{Start from the stylised facts of growth, recap Solow, and find the one thing it \key{cannot} explain \textendash\ the engine of long-run growth itself.}
+
+\begin{frame}{Where this sits}
+  \textbf{The plan for this topic:}
+  \begin{enumerate}
+    \item[\textbf{1}] \key{The Kaldor facts} and what \key{Solow} accounts for.
+    \item[\textbf{2}] \key{The economics of ideas} \textendash\ why ideas are special (Jones, ch.~4).
+    \item[\textbf{3}] \key{Romer's model} of endogenous growth, and Jones's \key{semi-endogenous} fix (ch.~5).
+    \item[\textbf{4}] Growth as \key{recombining ideas} \textendash\ and \key{AI} as a meta-technology.
+  \end{enumerate}
+  \vspace{0.5em}
+  \begin{bridge301}
+  You built the \key{growth facts} and the \key{Solow model} in \textsc{econs301} (Blanchard; topics
+  10\textendash12). We recap fast and spend our time on what Solow \emph{leaves unexplained}.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The Kaldor facts}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    Kaldor's (1961) \key{stylised facts} \textendash\ the targets any growth model must hit:
+    \begin{enumerate}
+      \item Output per worker $y$ grows at a \key{roughly constant} rate.
+      \item Capital per worker $k$ \key{grows} over time.
+      \item The capital\textendash output ratio $K/Y$ is \key{roughly constant}.
+      \item The return to capital $\real$ is \key{roughly constant}.
+      \item Capital and labour \key{income shares} are roughly constant.
+      \item Growth rates \key{differ widely} across countries.
+    \end{enumerate}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \figplaceholder{4.4cm}{fig\_kaldor\_facts.pdf}{PWT panel: $K/Y$ and factor shares broadly flat; wide cross-country growth dispersion.}
+    \end{column}
+  \end{columns}
+  \footnotesize\color{wkgrey}Facts 1\textendash5 describe a \emph{balanced growth path}; fact 6 is the cross-country puzzle.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Solow, in one slide}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+    \key{Labour-augmenting} technology $\ideas$:
+    \[
+       Y = K^{\alpha}(\ideas L)^{1-\alpha}.
+    \]
+    Capital per \emph{effective} worker $\tilde k = K/(\ideas L)$ accumulates as
+    \[
+       \dot{\tilde k} = s\,f(\tilde k) - (\popg+\techg+\delta)\,\tilde k .
+    \]
+    Diminishing returns $\Rightarrow$ a stable $\tilde k^{*}$.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.8]
+      \draw[->,wkgrey] (0,0) -- (5.6,0) node[right,font=\scriptsize]{$\tilde k$};
+      \draw[->,wkgrey] (0,0) -- (0,3.6) node[above,font=\scriptsize]{};
+      % break-even line
+      \draw[wkwarn,thick,domain=0:5.2] plot (\x,{0.56*\x}) ;
+      \node[wkwarn,font=\scriptsize] at (4.7,3.05){$(\popg{+}\techg{+}\delta)\tilde k$};
+      % production f(k)
+      \draw[wkdark,thick,domain=0:5.2,samples=60] plot (\x,{1.55*sqrt(\x)});
+      \node[wkdark,font=\scriptsize] at (4.9,3.55){$f(\tilde k)$};
+      % savings s f(k)
+      \draw[wkaccent,thick,domain=0:5.2,samples=60] plot (\x,{0.95*sqrt(\x)});
+      \node[wkaccent,font=\scriptsize] at (5.0,2.35){$s f(\tilde k)$};
+      % k*: where 0.95 sqrt(k) = 0.56 k -> sqrt(k)=0.95/0.56=1.696 -> k=2.88
+      \draw[dotted,wkgrey] (2.88,0) -- (2.88,1.61);
+      \node[below,font=\scriptsize] at (2.88,0){$\tilde k^{*}$};
+    \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \begin{bridge301}
+  Steady state $s f(\tilde k^{*})=(\popg+\techg+\delta)\tilde k^{*}$; on the \textsc{bgp}, output per worker $Y/L$ grows at \key{$\techg$}.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Which Kaldor facts does Solow fit?}
+  On the balanced growth path, Solow matches facts 1\textendash5 cleanly:
+  \begin{itemize}
+    \item \key{Facts 1\,\&\,2}: $y=Y/L$ and $k=K/L$ both grow at the constant rate $\techg$. \checkmark
+    \item \key{Fact 3}: $K$ and $Y$ grow together ($\popg+\techg$), so $K/Y$ is \key{constant}. \checkmark
+    \item \key{Fact 4}: $\real = \MPK = \alpha\,Y/K$; with $K/Y$ constant, $\real$ is \key{constant}. \checkmark
+    \item \key{Fact 5}: Cobb\textendash Douglas $\Rightarrow$ capital share $=\real K/Y=\alpha$ constant. \checkmark
+    \item \key{Fact 6}: cross-country differences come from $s$, $\popg$ and \emph{especially} the level and growth of $\ideas$. \checkmark (partly)
+  \end{itemize}
+  \vspace{0.3em}
+  \begin{cbpractice}[A genuine success]
+  The Solow model is \emph{consistent} with the balanced-growth facts. That is exactly why its one
+  silence is so telling.
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The gap: where does growth come from?}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    In Solow, \key{all} long-run growth in $y$ is $\techg$ \textendash\ the growth of $\ideas$.
+    \begin{itemize}
+      \item Turn $\techg$ off: diminishing returns pull $\tilde k\!\to\!\tilde k^{*}$ and growth \key{stops}.
+      \item Capital deepening alone \key{cannot} sustain growth.
+      \item So growth is driven by the \key{one thing the model does not explain}.
+    \end{itemize}
+    \key{Growth accounting} just \emph{measures} it \textendash\ the \key{Solow residual} (\textsc{tfp}):
+    \[
+       \underbrace{\hat A}_{\text{residual}} = \hat Y - \alpha\hat K - (1-\alpha)\hat L .
+    \]
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.9]
+      \draw[->,wkgrey] (0,0) -- (5.4,0) node[right,font=\scriptsize]{time};
+      \draw[->,wkgrey] (0,0) -- (0,3.1) node[above,font=\scriptsize]{$g_y$};
+      % with tech: constant positive
+      \draw[wkaccent,thick] (0.1,1.9) -- (5.0,1.9);
+      \node[wkaccent,font=\scriptsize] at (3.3,2.2){with $\techg>0$};
+      % without tech: decays to zero
+      \draw[wkwarn,thick] plot[smooth,tension=0.7] coordinates{(0.1,2.7)(1,1.7)(2,0.95)(3.2,0.45)(5.0,0.12)};
+      \node[wkwarn,font=\scriptsize] at (3.6,0.8){$\techg=0$: growth $\to 0$};
+    \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  \key{Endogenous growth} asks: what determines $\techg$? \emph{Where do new ideas come from?}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 1 \textendash\ summary}
+  \begin{itemize}
+    \item The \key{Kaldor facts} are the targets: constant growth, constant $K/Y$ and $\real$, constant factor shares, wide cross-country dispersion.
+    \item \key{Solow} fits facts 1\textendash5 on its balanced growth path, and speaks to fact 6 through $s,\popg,\ideas$.
+    \item But long-run growth $=\techg$, the \key{exogenous} growth of technology \textendash\ \emph{unexplained}.
+    \item \key{Next}: to explain $\techg$ we need the economics of \key{ideas}.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 2 — THE ECONOMICS OF IDEAS =======================
+% ===============================================================
+\section{The economics of ideas}
+\sectionintro{2}{Ideas are not like ordinary goods. \key{Non-rivalry} drives increasing returns, forces imperfect competition, and makes research a matter of externalities. (Jones, ch.~4.)}
+
+\begin{frame}{Ideas vs objects}
+  Jones's central distinction:
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \key{Objects} (capital, labour, goods)
+    \begin{itemize}
+      \item \key{Rival}: if I use a machine or an hour of work, you cannot.
+      \item The economics you know assumes rivalry.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \key{Ideas} (designs, recipes, blueprints)
+    \begin{itemize}
+      \item \key{Non-rival}: we can \emph{both} use the Pythagorean theorem, or a chip design, at once.
+      \item Usually only \key{partially excludable} (patents, secrecy).
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{cbpractice}[Non-rivalry is the whole game]
+  A non-rival idea is produced \key{once} and then used at \key{zero marginal cost}, at any scale, by
+  anyone. This single property reshapes production, market structure and policy.
+  \end{cbpractice}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Non-rivalry $\Rightarrow$ increasing returns}
+  Write output as a function of objects $(K,L)$ \key{and} the non-rival idea $\ideas$:
+  \[
+     Y = \ideas\,F(K,L) \qquad\text{(or } Y=K^{\alpha}(\ideas L)^{1-\alpha}).
+  \]
+  \begin{itemize}
+    \item \key{Replication argument}: to double output with objects alone, duplicate the whole firm \textendash\ constant returns in $(K,L)$.
+    \item But $\ideas$ need \emph{not} be duplicated \textendash\ it is non-rival. So doubling $K,L$ \emph{and} using the \emph{same} $\ideas$ still doubles output; raising $\ideas$ on top gives \key{more}.
+    \item Hence \key{increasing returns} in $(\ideas,K,L)$ together.
+  \end{itemize}
+  \begin{importanteq}
+     $F(\ideas, \mu K, \mu L) > \mu\,F(\ideas,K,L)$ \quad for $\mu>1$: \key{increasing returns to scale}.
+  \end{importanteq}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Increasing returns $\Rightarrow$ imperfect competition}
+  Increasing returns break the competitive benchmark:
+  \begin{itemize}
+    \item With \textsc{irs}, \key{marginal-cost pricing} cannot cover the fixed cost of \emph{inventing} the idea \textendash\ firms would \key{lose money}.
+    \item So inventors need \key{market power}: price above marginal cost (a \key{markup}), funded by some \key{excludability} (patents, secrecy, first-mover advantage).
+    \item Growth theory must therefore be built on \key{monopolistic competition}, not perfect competition.
+  \end{itemize}
+  \begin{bridge}[From Topic 4]
+  You already met \key{monopolistic competition} as the real rigidity behind the \NKPC. Here it plays
+  a different role: it is what \emph{pays for ideas} and makes research privately worthwhile.
+  \end{bridge}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Two externalities in research}
+  Because ideas spill over, the \emph{private} return to research differs from the \emph{social} one:
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+    \key{Standing on shoulders} ($+$)
+    \begin{itemize}
+      \item Past ideas raise \emph{today's} research productivity.
+      \item The \key{$\phi$} term in the idea production function (next section).
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \key{Stepping on toes} ($-$)
+    \begin{itemize}
+      \item \key{Duplication}/congestion: many researchers chase the same idea.
+      \item The \key{$\lambda$} term ($\lambda<1$).
+    \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Add incomplete \key{appropriability} (inventors capture only part of the surplus) and the market
+          typically \key{under-provides} research \textendash\ a role for R\&D subsidies, patents, public science.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 2 \textendash\ summary}
+  \begin{itemize}
+    \item Ideas are \key{non-rival} (and partially excludable) \textendash\ unlike rival objects.
+    \item Non-rivalry $\Rightarrow$ \key{increasing returns} $\Rightarrow$ \key{imperfect competition}: growth needs markups to reward inventors.
+    \item Research carries offsetting externalities \textendash\ \key{standing on shoulders} ($\phi$) vs \key{stepping on toes} ($\lambda$) \textendash\ and is generally \key{under-provided}.
+    \item \key{Next}: put ideas into a model and let profit-seeking firms \emph{produce} them.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 3 — THE ROMER MODEL ==============================
+% ===============================================================
+\section{Romer's model, and Jones's refinement}
+\sectionintro{3}{Two sectors: one makes goods, one makes ideas. The \key{idea production function} pins down long-run growth \textendash\ and tells us whether policy can raise it. (Jones, ch.~5.)}
+
+\begin{frame}{The Romer model: setup}
+  The economy splits labour between \key{making goods} and \key{making ideas}:
+  \[
+     \text{Goods:}\quad Y = K^{\alpha}(\ideas\,\LY)^{1-\alpha},
+     \qquad
+     L = \LY + \LA,\qquad \sr \equiv \tfrac{\LA}{L}.
+  \]
+  \begin{itemize}
+    \item $\LY$ work in the goods sector; $\LA$ are \key{researchers}; $\sr$ is the \key{research share}.
+    \item Population $L$ grows at rate \key{$\popg$}; capital accumulates as in Solow.
+    \item The novelty is a second production function \textendash\ for \key{ideas themselves}.
+  \end{itemize}
+  \begin{bridge301}
+  Set $\sr=0$ (no research) and fix $\ideas$: this collapses back to the \textsc{econs301} Solow
+  model. Romer \emph{endogenises} the growth of $\ideas$.
+  \end{bridge301}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The idea production function}
+  New ideas are produced by researchers, standing on the existing stock of ideas:
+  \begin{importanteq}
+     $\displaystyle \dot{\ideas} \;=\; \delta\,\LA^{\lambda}\,\ideas^{\phi}$
+  \end{importanteq}
+  \begin{itemize}
+    \item \key{$\lambda\in(0,1]$} \textendash\ \key{stepping on toes}: $\lambda<1$ means duplication, so doubling researchers less-than-doubles new ideas.
+    \item \key{$\phi$} \textendash\ \key{standing on shoulders}: how the existing stock $\ideas$ helps make new ideas.
+    \begin{itemize}
+      \item $\phi<1$: ideas get \emph{harder} to find (diminishing).
+      \item $\phi=1$: each idea is as easy as the last \textendash\ Romer's knife-edge.
+      \item $\phi>1$: explosive \textendash\ growth accelerates without bound.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The long-run growth rate}
+  Along a balanced growth path $\gA=\dot{\ideas}/\ideas$ is constant. From
+  $\gA=\delta\,\LA^{\lambda}\ideas^{\phi-1}$, take logs and differentiate:
+  \[
+     0 \;=\; \lambda\,\frac{\dot{\LA}}{\LA} \;+\; (\phi-1)\,\gA
+     \quad\Longrightarrow\quad
+     \gA \;=\; \frac{\lambda}{1-\phi}\,\frac{\dot{\LA}}{\LA}.
+  \]
+  With researchers growing with the population ($\dot{\LA}/\LA=\popg$):
+  \begin{importanteq}
+     $\displaystyle \gA \;=\; \frac{\lambda\,\popg}{1-\phi},
+       \qquad\text{and on the \textsc{bgp}}\quad g_{y}=\gA .$
+  \end{importanteq}
+  \begin{itemize}
+    \item Output per worker inherits the growth rate of ideas.
+    \item Everything now hinges on \key{$\phi$} \textendash\ the "standing on shoulders" parameter.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Romer: fully endogenous growth ($\phi=1$)}
+  At Romer's knife-edge $\phi=1$, the stock term drops out of $\dot{\ideas}=\delta\LA^{\lambda}\ideas$:
+  \[
+     \gA \;=\; \delta\,\LA^{\lambda}
+     \qquad(\text{with }\lambda=1:\;\gA=\delta\,\LA).
+  \]
+  \begin{itemize}
+    \item Growth rises with the \key{number of researchers} \textendash\ and with the \key{research share} $\sr$.
+    \item \key{Policy can raise the long-run growth rate}: subsidise R\&D, train more scientists, and $\gA$ rises \emph{permanently}. This is genuinely \key{endogenous} growth.
+    \item \key{But} it implies a \key{scale effect}: larger economies should grow \emph{faster}, and a rising researcher count should keep \emph{accelerating} growth.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The scale-effect problem, and Jones's fix ($\phi<1$)}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    The scale effect is \key{rejected} by data: the number of researchers has risen
+    \key{enormously}, yet growth has \key{not accelerated}.
+    \medskip
+
+    Jones (1995): take \key{$\phi<1$}. Then long-run growth is
+    \[
+       \gA \;=\; \frac{\lambda\,\popg}{1-\phi}.
+    \]
+    \begin{itemize}
+      \item Growth is pinned to \key{population growth} $\popg$, not the research share.
+      \item A higher $\sr$ raises the \key{level} of income, not the long-run \key{growth rate}.
+      \item Called \key{semi-endogenous} growth.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \figplaceholder{4.4cm}{fig\_ideas\_harder.pdf}{Research effort rises sharply while \textsc{tfp} growth is flat/declining (Bloom et al.\ 2020).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What is endogenous, and what policy can do}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+    \begin{itemize}
+      \item Romer makes the \key{production of ideas} a deliberate, profit-seeking choice \textendash\ that is the lasting contribution.
+      \item Jones's version pins the \emph{long-run growth rate} to $\popg$; the research share sets the \key{level} and drives \key{decades-long transition} growth.
+      \item So R\&D policy still matters \key{enormously} \textendash\ large \key{level effects}, even if not a permanently steeper path.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.9]
+      \draw[->,wkgrey] (0,0) -- (5.2,0) node[right,font=\scriptsize]{time};
+      \draw[->,wkgrey] (0,0) -- (0,3.4) node[above,font=\scriptsize]{$\ln y$};
+      % baseline BGP
+      \draw[wkgrey,thick] (0.1,0.5) -- (5.0,2.3);
+      \node[wkgrey,font=\scriptsize] at (4.0,1.55){baseline};
+      % semi-endogenous: level shift, same slope
+      \draw[wkaccent,thick] (0.1,0.5) .. controls (1.6,1.5) and (2.2,1.9) .. (2.6,2.0) -- (5.0,2.9);
+      \node[wkaccent,font=\scriptsize] at (3.6,2.95){higher $\sr$: level $\uparrow$};
+      % Romer: steeper slope
+      \draw[wkwarn,thick,densely dashed] (0.1,0.5) -- (5.0,3.3);
+      \node[wkwarn,font=\scriptsize] at (3.0,3.25){Romer: slope $\uparrow$};
+    \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 3 \textendash\ summary}
+  \begin{itemize}
+    \item Romer: two sectors; new ideas come from $\dot{\ideas}=\delta\LA^{\lambda}\ideas^{\phi}$, so long-run growth is $\gA=\lambda\popg/(1-\phi)$.
+    \item \key{Romer} ($\phi=1$): growth rises with the research share \textendash\ fully endogenous, but with a \key{scale effect} the data reject.
+    \item \key{Jones} ($\phi<1$): \key{semi-endogenous} \textendash\ long-run growth tracks \key{population growth}; policy moves the \key{level} and transition, not the long-run slope.
+    \item \key{Next}: \emph{what} are these ideas, and what might speed up their production?
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Jones, \emph{Introduction to Economic Growth}, chs 4\textendash5; Romer (1990); Jones (1995).}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 4 — RECIPES + AI =================================
+% ===============================================================
+\section{Ideas as recipes, and AI as a meta-technology}
+\sectionintro{4}{Ideas are recipes for recombining what we already have \textendash\ and AI may be a new tool for \emph{producing} them.}
+
+\begin{frame}{Growth as recombining ideas into recipes}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+    Romer's metaphor: ideas are \key{recipes} \textendash\ instructions for arranging raw materials
+    into more valuable configurations.
+    \begin{itemize}
+      \item The number of \key{possible combinations} of existing ingredients is \emph{astronomical}.
+      \item Growth is \key{combinatorial}: new ideas come from \key{recombining} old ones into better blueprints (Weitzman 1998, "recombinant growth").
+      \item We are \key{nowhere near} exhausting the possibilities \textendash\ scarcity of ideas is not the binding constraint.
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex,scale=0.9,
+        dot/.style={circle,fill=wkaccent,inner sep=1.6pt},
+        new/.style={circle,fill=wkwarn,inner sep=1.8pt}]
+      \node[dot] (a) at (0,2.4){};
+      \node[dot] (b) at (0,1.2){};
+      \node[dot] (c) at (0,0){};
+      \node[new] (d) at (2.1,1.8){};
+      \node[new] (e) at (2.1,0.6){};
+      \node[new] (f) at (3.9,1.2){};
+      \draw[wkgrey] (a)--(d) (b)--(d) (b)--(e) (c)--(e);
+      \draw[wkgrey] (d)--(f) (e)--(f);
+      \node[font=\scriptsize,wkgrey,align=center] at (1.95,-0.6){existing ideas\\ $\to$ \textbf{new combinations}};
+    \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{AI as a general-purpose meta-technology}
+  Economists extending Romer treat \key{AI} as a general-purpose \key{``meta-technology''} \textendash\ a
+  tool that enters the \key{production of ideas} itself, $\dot{\ideas}=\delta\,\LA^{\lambda}\ideas^{\phi}$:
+  \begin{itemize}
+    \item AI helps researchers \key{spot patterns}, \key{test hypotheses}, and \key{generate new
+          combinations} of knowledge faster \textendash\ effectively raising \key{$\delta$}.
+    \item If ideas are "getting harder to find" ($\phi<1$), a tool that lifts research productivity is
+          exactly what can \key{offset} the decline \textendash\ an \key{``invention of a method of invention''}.
+  \end{itemize}
+  \begin{cbpractice}[Where this is going]
+  The open questions are quantitative: how much does AI raise $\delta$, does it reach the \emph{idea}
+  sector or just goods, and can it push $\phi$ back toward the knife-edge where growth \key{accelerates}?
+  \end{cbpractice}
+  \vspace{-0.2em}
+  {\scriptsize\color{wkgrey}Cockburn, Henderson \& Stern (2019); Agrawal, McHale \& Oettl (2019); Aghion, Jones \& Jones (2019).}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Topic 5 \textendash\ summary}
+  \begin{itemize}
+    \item The \key{Kaldor facts} are the targets; \key{Solow} fits them but leaves long-run growth $=\techg$ \key{unexplained}.
+    \item \key{Ideas} are non-rival $\Rightarrow$ increasing returns $\Rightarrow$ imperfect competition; research carries offsetting externalities.
+    \item \key{Romer} endogenises idea production; \key{Jones} shows long-run growth is semi-endogenous ($\gA=\lambda\popg/(1-\phi)$), with policy acting on levels and transitions.
+    \item Growth is \key{combinatorial} \textendash\ recombining ideas into recipes \textendash\ and \key{AI} may be a meta-technology that speeds that recombination up.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}References: Jones, \emph{Introduction to Economic Growth}, chs 4\textendash5; Romer (1990, 1993); Weitzman (1998); Jones (1995); Bloom, Jones, Van Reenen \& Webb (2020); Cockburn, Henderson \& Stern (2019); Agrawal, McHale \& Oettl (2019); Aghion, Jones \& Jones (2019).}
+\end{frame}
+
+\end{document}

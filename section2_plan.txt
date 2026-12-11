@@ -1,0 +1,9 @@
+the purpose of this section of slides is to get to the rbc and new Keynesian model in the slides (topic 4 slides for econs501) and web appendix (Carlin and Soskice, appendix_ch16, 2015)
+
+to get there we need some slides about the consumption leisure trade off
+
+then I want to talk about wage and price setting and the different models i.e. time vs state dependence
+
+[cluade are there any other building blocks I need to cover]
+
+then we can get into the rbc and new Keynesian model
