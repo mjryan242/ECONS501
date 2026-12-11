@@ -58,7 +58,7 @@
 \begin{frame}{Where this sits}
   \textbf{Topic 1} built the \key{3-equation model}: \IS\,–\,\PC\,–\,\MR, an \emph{adaptive}
   Phillips curve, and a central bank that steers the economy \key{back to} equilibrium. Cycles
-  there are a \key{disequilibrium} phenomenon.
+  there are a \key{disequilibrium} phenomenon. Indeed as soon as we introduced forward looking behaviour we killed the business cycle.
   \medskip
 
   \textbf{Topic 4} asks a different question: what if \key{every} agent is forward-looking with
@@ -80,12 +80,12 @@
   \begin{center}
   \begin{tabular}{@{}lccc@{}}
     \toprule
-     & \key{3-equation} (Topic 1) & \key{\RBC} & \key{New Keynesian}\\
+     & \key{3-equation} (with adaptive $\pi^e$) & \key{\RBC} & \key{New Keynesian}\\
     \midrule
     Cycle is\dots         & disequilibrium            & equilibrium           & equilibrium\\
-    \dots and is          & inefficient               & \emph{Pareto efficient} & inefficient\\
+ 
     Prices                & sticky (inertial \PC)     & fully flexible        & sticky (Calvo)\\
-    Expectations          & \REH\ for CB \& FX only    & \REH\ for all         & \REH\ for all\\
+    Expectations          &  adaptive   & \REH\ for all         & \REH\ for all\\
     Driving shock         & demand \& supply          & technology (\Bt)      & any; policy matters\\
     Role for policy       & stabilise back to $\ye$   & \emph{none} (no friction) & stabilise the friction\\
     \bottomrule
@@ -98,40 +98,254 @@
   \end{itemize}
 \end{frame}
 
-% =============== CONSUMPTION–LEISURE ============================
-\begin{frame}{Building block 1: the consumption\textendash leisure trade-off}
-  Put \key{leisure} $\lei$ into the household's problem alongside consumption. Over an infinite
-  horizon, with subjective discount rate $\rho$ and \textsc{crra} preferences:
-  \[
-     \max\;\; \E_t \sum_{s=0}^{\infty}\frac{1}{(1+\rho)^{s}}
-       \left(\ln \Cons_{t+s} + \theta\,\frac{\lei_{t+s}^{\,1-\eta}}{1-\eta}\right),
-     \qquad 1 = \lei_{t}+\lab_{t}.
-  \]
-  \textbf{Intratemporal choice} (within a period): trade consumption against leisure. The first-order
-  condition sets the \key{marginal rate of substitution} equal to the real wage:
-  \begin{importanteq}
-     $\displaystyle \mrs_{\Cons,\lei} \;=\; \frac{u_{\lei}}{u_{\Cons}} \;=\; w_t
-       \qquad\Longleftrightarrow\qquad \text{give up leisure until its value} = w_t.$
-  \end{importanteq}
+
+% 01 ------------------------------------------------------------
+\begin{frame}{Building block 1: why do households work?}
+  So far, we have assumed that households derive utility from consumption.
+  \medskip
+
+  But households also value their  \key{leisure}.
   \begin{itemize}
-    \item Hours $\lab_t = 1-\lei_t$: the household's \key{labour supply}.
-    \item \textsc{crra} here makes labour supply \key{near-vertical} \textendash\ a modelling choice that keeps the analysis clean.
+    \item Consumption provides utility.
+    \item Leisure provides utility.
+    \item Working generates income, allowing households to consume more.
+    \item However, working comes at a cost: less leisure.
   \end{itemize}
+   
+  \begin{keyconcept}
+    Labour supply is the outcome of a household choosing between two
+    desirable goods: consumption and leisure.
+  \end{keyconcept}
 \end{frame}
+
+% 02 ------------------------------------------------------------
+\begin{frame}[shrink=0]{The household's time constraint}
+  Normalise the household's total available time in each period to one:
+  \[
+    \boxed{1=\lei_t+\lab_t}
+  \]
+  where:
+  \begin{itemize}
+    \item $\lei_t$ is the fraction of time devoted to leisure.
+    \item $\lab_t$ is the fraction of time devoted to work.
+  \end{itemize}
+  Rearranging:
+  \[
+    \lab_t=1-\lei_t.
+  \]
+  \textbf{The opportunity cost of leisure:} an additional hour of leisure
+  requires giving up an hour of work.
+   
+  \begin{keyconcept}
+    In our model, employment is a \key{choice variable}, rather than
+    something imposed on the household.
+  \end{keyconcept}
+\end{frame}
+
+% 03 ------------------------------------------------------------
+\begin{frame}[shrink=0]{The consumption--leisure budget constraint}
+  For now, ignore saving and borrowing.
+
+  Let $w_t$ denote the real wage per unit of time and $m_t$
+  denote non-labour income.
+  The household's budget constraint is:
+  \[
+    \Cons_t=w_t\lab_t+m_t.
+  \]
+  Substituting the time constraint, $\lab_t=1-\lei_t$:
+  \[
+    \Cons_t=w_t(1-\lei_t)+m_t.
+  \]
+  Rearranging:
+  \[
+    \boxed{\Cons_t+w_t\lei_t=w_t+m_t}
+  \]
+  \begin{itemize}
+    \item The price of consumption is normalised to one.
+    \item The implicit price of leisure is the real wage, $w_t$.
+    \item Full income is $w_t+m_t$: the value of the household's
+          time endowment plus non-labour income.
+  \end{itemize}
+  \begin{keyconcept}
+    Leisure is not free. Its price is the income the household
+    forgoes by not working.
+  \end{keyconcept}
+\end{frame}
+
+% 04 ------------------------------------------------------------
+\begin{frame}[shrink=0]{Consumption and leisure: a familiar diagram}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \begin{tikzpicture}[x=5.4cm,y=4.3cm,font=\small]
+        % Axes (vertical units normalised by the wage)
+        \draw[->] (0,0) -- (1.10,0) node[right] {$\lei_t$};
+        \draw[->] (0,0) -- (0,1.10) node[above] {$\Cons_t$};
+        % Budget constraint
+        \draw[blue,thick] (0,1) -- (1,0);
+        \node[left] at (0,1) {$w_t$};
+        \node[below] at (1,0) {$1$};
+        % Indifference curves (theta=1, eta=1, m=0)
+        \draw[gray,dashed,domain=0.15:1.02,samples=80]
+          plot (\x,{0.14/\x});
+        \draw[green!50!black,very thick,domain=0.26:1.02,samples=80]
+          plot (\x,{0.25/\x});
+        \draw[gray,dashed,domain=0.40:1.02,samples=80]
+          plot (\x,{0.39/\x});
+        % Optimal choice
+        \draw[dashed] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+        \fill (0.5,0.5) circle (1.5pt);
+        \node[left] at (0,0.5) {$\Cons_t^*$};
+        \node[below] at (0.5,0) {$\lei_t^*$};
+        \node[above right] at (0.5,0.5) {$A$};
+        \node[blue,rotate=-38] at (0.76,0.17) {\scriptsize Budget line};
+      \end{tikzpicture}
+
+      {\scriptsize Illustration with $m_t=0$, $\theta=1$ and
+       logarithmic utility over both goods.}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item The budget line describes what is feasible.
+        \item Indifference curves describe what the household prefers.
+        \item The household chooses the highest attainable indifference curve.
+        \item At an interior optimum, the two slopes are equal.
+      \end{itemize}
+      \[
+        \boxed{\mrs=w_t}
+      \]
+    \end{column}
+  \end{columns}
+  \begin{bridge}[Back to ECON101]
+    This is exactly the consumer-choice problem you have encountered before.
+    We have simply replaced one of the consumption goods with leisure.
+  \end{bridge}
+\end{frame}
+
+% 05 ------------------------------------------------------------
+\begin{frame}{Preferences over consumption and leisure}
+  Suppose the household's period utility function is:\footnote{This is Constant Relative Risk Aversion utility function: \textsc{crra} here makes labour supply \key{near-vertical} }
+  \[
+    u(\Cons_t,\lei_t)=\ln\Cons_t+
+    \theta\frac{\lei_t^{\,1-\eta}}{1-\eta},
+    \qquad \theta,\eta>0.
+  \]
+  The marginal utilities are:
+  \[
+    u_{\Cons}=\frac{1}{\Cons_t},\qquad
+    u_{\lei}=\theta\lei_t^{-\eta}.
+  \]
+  \begin{itemize}
+    \item $\theta$ governs the relative importance of leisure in utility.
+    \item $\eta$ governs the curvature of utility with respect to leisure.
+    \item Both consumption and leisure exhibit \key{diminishing marginal utility}.
+  \end{itemize}
+ 
+  
+\end{frame}
+
+ 
+
+% 10 ------------------------------------------------------------
+\begin{frame}{What is the intertemporal price of leisure?}
+  Consider a household deciding whether to take an additional hour of
+  leisure today or tomorrow.
+  \medskip
+
+  \textbf{Taking leisure today:}
+  \begin{itemize}
+    \item Forgo wage income of $w_t$ today.
+    \item This income could have been saved.
+    \item Its value tomorrow would have been $(1+\real_t)w_t$.
+  \end{itemize}
+  \textbf{Taking leisure tomorrow:}
+  \begin{itemize}
+    \item Forgo wage income of $w_{t+1}$ tomorrow.
+  \end{itemize}
+  Therefore, the price of today's leisure relative to tomorrow's leisure is:
+  \[
+    \boxed{\frac{(1+\real_t)w_t}{w_{t+1}}}
+  \]
+  \begin{keyconcept}
+    Leisure today is relatively more expensive when today's wage is high,
+    tomorrow's wage is low, or the real interest rate is high.
+  \end{keyconcept}
+\end{frame}
+
+% 11 ------------------------------------------------------------
+\begin{frame}[shrink=0]{Intertemporal choice is still consumer choice}
+  Recall the standard ECON101 consumer-choice condition:
+  \[
+    \frac{MU_X}{MU_Y}=\frac{P_X}{P_Y}.
+  \]
+  Now reinterpret the two goods:
+  \begin{itemize}
+    \item Good $X$: leisure today, $\lei_t$.
+    \item Good $Y$: leisure tomorrow, $\lei_{t+1}$.
+  \end{itemize}
+  Expressing both prices in today's units (under certainty):
+  \[
+    P_X=w_t,\qquad P_Y=\frac{w_{t+1}}{1+\real_t}.
+  \]
+  Therefore:
+  \[
+    \frac{P_X}{P_Y}=\frac{(1+\real_t)w_t}{w_{t+1}}.
+  \]
+  \begin{bridge}[Back to ECON101]
+    When the relative price of apples increases, consumers substitute
+    towards oranges. Similarly, when leisure today becomes relatively
+    expensive, households substitute towards leisure tomorrow.
+  \end{bridge}
+\end{frame}
+
+% 12 ------------------------------------------------------------
+\begin{frame}{Deriving the leisure Euler equation}
+\footnotesize
+  For intuition, initially assume perfect foresight.
+
+  As in ECON101, optimal choice requires that the marginal rate of
+  substitution equals the relative price:
+  \[
+    \frac{MU_{\text{leisure today}}}{MU_{\text{leisure tomorrow}}}
+    =\frac{P_{\text{leisure today}}}{P_{\text{leisure tomorrow}}}.
+  \]
+  Accounting for subjective discounting:
+  \[
+    \frac{\theta\lei_t^{-\eta}}{\frac{1}{1+\rho}\theta\lei_{t+1}^{-\eta}}
+    =\frac{(1+\real_t)w_t}{w_{t+1}}.
+  \]
+  Cancelling $\theta$ and rearranging:
+  \[
+    (1+\rho)\left(\frac{\lei_{t+1}}{\lei_t}\right)^\eta
+    =(1+\real_t)\frac{w_t}{w_{t+1}}.
+  \]
+  Hence, the \key{leisure Euler equation} is:
+  \begin{importanteq}
+    $\displaystyle \lei_t^\eta=\frac{1+\rho}{1+\real_t}
+    \frac{w_{t+1}}{w_t}\lei_{t+1}^\eta  
+  \end{importanteq}
+\end{frame}
+
+ 
+
+ 
+
+ 
+
+
+ 
 
 % ---------------------------------------------------------------
 \begin{frame}{Building block 1: the leisure Euler equation}
-  \textbf{Intertemporal choice}: the same logic as consumption, now for \emph{leisure}. Equating
-  the \mrs\ of leisure across periods to its \mrt\ gives the \key{leisure Euler equation}:
+  \textbf{Intertemporal choice}: Recognising $w_{t+1}$ is not known at time $t$:
   \[
      \boxed{\;\lei_t^{\,\eta} \;=\; \E_t\,\frac{(1+\rho)}{(1+\real_t)}\,\frac{w_{t+1}}{w_t}\,\lei_{t+1}^{\,\eta}\;}
   \]
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
     \begin{itemize}
-      \item The household moves work \key{towards} periods when the wage is \emph{temporarily high}, or the return $\real_t$ is high.
-      \item ``\key{Make hay while the sun shines}'': a good technology period pulls hours \emph{forward}.
-      \item This is the engine of \key{employment fluctuations} in the \RBC\ model.
+      \item The household moves work \key{towards} periods when the wage is \emph{temporarily high}, or the return on savings $\real_t$ is high.
+     
     \end{itemize}
     \end{column}
     \begin{column}{0.42\textwidth}
@@ -269,18 +483,26 @@
 % ===  SECTION 2 — THE RBC MODEL ================================
 % ===============================================================
 \section{The Real Business Cycle model}
-\sectionintro{2}{Technology drives the cycle; optimising households make it persist. Cycles are an \key{efficient equilibrium} \textendash\ and that is exactly the controversial part.}
+
+\begin{frame}{The \RBC\ in history}
+\begin{itemize}
+    \item Dissatistifaction with the large scale empirical forecasting models in the 1970s.
+    \item Models with backward-looking expectations were subject to the Lucas Critique: \textit{you can't rely on past relationships in the data as they are conditional on the policy regime in place during the sample being analysed. If the policy regime changes, firms and households will change their behaviour and these historical relationships will break down.}
+    \item To guard against the Lucas Critique your model needs rational expectations and microfoundations.
+    \item Our discussion of the RBC model follows Carlin \& Soskice (2015), ch.~16 \& web appendix. Please read.
+\end{itemize}
+\end{frame}
+ 
 
 \begin{frame}{The \RBC\ logic}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
-    A \key{deductive} programme: start from a clean, full-information optimising model and ask how
-    well it \emph{reproduces} the cycle. Core assumptions:
+    RBC model has its roots in New Classical Macroeconomics and early developers were Robert Lucas, Thomas Sargent, Finn Kydland and Edward Prescoot; see Lucas (1972), Sargent and Wallace (1975) and Kydland and Prescott (1977). The key  features are:
     \begin{itemize}
       \item Representative, infinitely-lived \key{optimising} household.
-      \item \key{Flexible} wages and prices \textendash\ only \emph{real} variables matter.
-      \item \key{Rational expectations}; perfect competition.
-      \item Persistent \key{technology shocks} shift the production function.
+      \item \key{Flexible} wages and prices \textendash\ only \emph{real} variables matter. Further, there is  \key{perfect competition}.
+      \item \key{Rational expectations} 
+      \item Persistent \key{technology shocks} drive the business cycle.
     \end{itemize}
     \end{column}
     \begin{column}{0.42\textwidth}
@@ -294,7 +516,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The model, in two intertemporal conditions}
+\begin{frame}{The model: key points}
   Everything reduces to the household's \key{two} Euler equations, closed by production, capital
   accumulation and the technology process:
   \[
@@ -310,68 +532,210 @@
   \]
   \begin{itemize}
     \item With competitive factor prices $w_t=\MPL$, $\real_t=\MPK$, this is a \key{closed dynamic system}.
-    \item A technology surprise $\varepsilon_t$ sets it in motion; the Euler equations propagate it.
+    
   \end{itemize}
+
+  \begin{align*}
+  MPL_t
+  &= \frac{\partial y_t}{\partial \lab_t}
+   = (1-\alpha)\Bt_t K_t^\alpha \lab_t^{-\alpha}
+    \\[6pt]
+  MPK_t
+  &= \frac{\partial y_t}{\partial K_t}
+   = \alpha\Bt_t K_t^{\alpha-1}\lab_t^{1-\alpha} 
+\end{align*}
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Propagation: a positive technology shock}
-  \begin{center}
-  \begin{tikzpicture}[>=Latex,node distance=5mm,
-      box/.style={draw=wkaccentL,fill=wkbg,rounded corners=2pt,inner sep=4pt,
-                  font=\scriptsize,align=center,text width=2.5cm,minimum height=1cm}]
-    \node[box] (shock) {$\varepsilon_t\!\uparrow$\\ $\Bt_t\!\uparrow$ (persistent)};
-    \node[box,right=of shock] (mp) {$\MPL,\MPK\!\uparrow$\\ $w_t,\real_t\!\uparrow$};
-    \node[box,right=of mp] (sub) {hours $\lab_t\!\uparrow$\\ \emph{intertemporal substitution}};
-    \node[box,below=7mm of mp] (save) {$\real_t\!\uparrow\Rightarrow$ saving$\uparrow$\\ $\Cons_t$ up \emph{little}};
-    \node[box,right=of sub] (amp) {$\Inv_t\!\uparrow\Rightarrow K_{t+1}\!\uparrow$\\ labour demand$\uparrow$ \textbf{(amplify)}};
-    \draw[->,wkgrey] (shock)--(mp);
-    \draw[->,wkgrey] (mp)--(sub);
-    \draw[->,wkgrey] (mp)--(save);
-    \draw[->,wkgrey] (sub)--(amp);
-    \draw[->,wkgrey] (save.east) -- ($(amp.south west)+(0,-0.1)$);
-  \end{tikzpicture}
-  \end{center}
-  \begin{itemize}
-    \item \key{Consumption smoothing}: because the wage rise is temporary, $\Cons$ moves little; the windfall goes to \key{saving and investment} \textendash\ so $\Inv$ is far more volatile than $\Cons$.
-    \item \key{Hours} jump because the wage is high \emph{now} (substitute work across time).
-    \item Higher saving $\to$ more capital $\to$ labour demand up again: the shock is \key{amplified}, then \key{peters out} as $\Bt$ returns to trend.
-  \end{itemize}
+\begin{frame}{The RBC model: household behaviour}
+
+  \textbf{Consumption Euler equation (saving)}
+  \begin{equation}
+    \Cons_t = \E_t
+    \frac{1+\rho}{1+\real_t}\Cons_{t+1}
+    \tag{RBC1}\label{eq:RBC1}
+  \end{equation}
+
+  \medskip
+
+  \textbf{Leisure Euler equation (work)}
+  \begin{equation}
+    \lei_t^{\eta} = \E_t
+    \frac{1+\rho}{1+\real_t}
+    \frac{w_{t+1}}{w_t}\lei_{t+1}^{\eta}
+    \tag{RBC2}\label{eq:RBC2}
+  \end{equation}
+
+  \medskip
+
+  \textbf{Time constraint}
+  \begin{equation}
+    1=\lei_t+\lab_t
+    \tag{RBC3}\label{eq:RBC3}
+  \end{equation}
+
 \end{frame}
 
+% ---------------------------------------------------------------
+\begin{frame}{The RBC model: production and capital accumulation}
+
+  \textbf{Production function}
+  \begin{equation}
+    y_t=\Bt_t K_t^{\alpha}\lab_t^{1-\alpha}
+    \tag{RBC4}\label{eq:RBC4}
+  \end{equation}
+
+  \medskip
+
+  \textbf{Capital accumulation}
+  \begin{equation}
+    K_{t+1}=\Inv_t+(1-\delta)K_t
+    \tag{RBC5}\label{eq:RBC5}
+  \end{equation}
+
+  \medskip
+
+  \textbf{Aggregate resource constraint}
+  \begin{equation}
+    y_t=\Cons_t+\Inv_t
+    \tag{RBC6}\label{eq:RBC6}
+  \end{equation}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The RBC model: competitive factor markets}
+
+  \textbf{Marginal product of labour}
+  \begin{equation}
+    MPL_t
+    =\frac{\partial y_t}{\partial \lab_t}
+    =(1-\alpha)\Bt_t K_t^\alpha\lab_t^{-\alpha}
+    \tag{RBC7}\label{eq:RBC7}
+  \end{equation}
+
+  \medskip
+
+  \textbf{Marginal product of capital}
+  \begin{equation}
+    MPK_t
+    =\frac{\partial y_t}{\partial K_t}
+    =\alpha\Bt_t K_t^{\alpha-1}\lab_t^{1-\alpha}
+    \tag{RBC8}\label{eq:RBC8}
+  \end{equation}
+
+  \medskip
+
+  \textbf{Competitive factor prices}
+  \begin{equation}
+    w_t=MPL_t
+    \tag{RBC9}\label{eq:RBC9}
+  \end{equation}
+
+  \begin{equation}
+    \real_t=MPK_t
+    \tag{RBC10}\label{eq:RBC10}
+  \end{equation}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The RBC model: technology}
+
+  \textbf{Technology process}
+  \begin{equation}
+    \Bt_t=\xi\Bt_{t-1}+\varepsilon_t
+    \tag{RBC11}\label{eq:RBC11}
+  \end{equation}
+
+  \begin{itemize}
+    \item $\xi$ governs the persistence of technology shocks.
+    \item $\varepsilon_t$ is an innovation to technology.
+  \end{itemize}
+
+\end{frame}
+% ---------------------------------------------------------------
+ 
+ % ---------------------------------------------------------------
+\begin{frame}{The RBC model: responding to a technology shock}
+
+  A positive shock to $\varepsilon_t$ means that
+  $\Bt_t$ increases \eqref{eq:RBC11}.
+
+  \begin{enumerate}
+    \item \textbf{Output increases.}
+          The improvement in technology raises output,
+          as shown by the production function
+          \eqref{eq:RBC4}.
+
+    \medskip
+
+    \item \textbf{Factor prices increase.}
+          From the first-order conditions of the firm's
+          profit maximisation problem
+          \eqref{eq:RBC7}--\eqref{eq:RBC10},
+          we know that, holding factor inputs constant,
+          both the real wage and the real interest rate
+          rise in response to a higher $\Bt_t$.
+
+    \medskip
+
+    \item \textbf{Saving and investment increase.}
+          The rise in the real interest rate calls for a
+          response via the consumption Euler equation
+          \eqref{eq:RBC1}.
+          The higher return from saving encourages the
+          household to substitute away from current
+          consumption towards future consumption.
+          This encourages saving and, therefore,
+          investment \eqref{eq:RBC6}.
+
+  \end{enumerate}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The RBC model: propagation and return to equilibrium}
+
+  \begin{enumerate}
+    \setcounter{enumi}{3}
+
+    \item \textbf{Labour supply increases.}
+          The leisure Euler equation \eqref{eq:RBC2}
+          has also been disturbed by the increase in
+          the real wage and the real interest rate.
+          The household has an incentive to re-optimise
+          by reducing current leisure and
+          ``making hay while the sun shines'',
+          taking advantage of the temporarily higher wage.
+          Employment consequently increases
+          if substitution effects dominate the income effects \eqref{eq:RBC3}.
+
+    \medskip
+
+    \item \textbf{Capital accumulation propagates the shock.}
+          Higher investment results in a larger capital
+          stock next period \eqref{eq:RBC5}.
+          From the production function \eqref{eq:RBC4}
+          and the marginal product of labour
+          \eqref{eq:RBC7}, the labour demand curve
+          shifts outwards, extending the upswing
+          initiated by the technology shock.
+
+    \medskip
+
+    \item \textbf{Return to the steady state.}
+          As the technology shock gradually dissipates
+          \eqref{eq:RBC11}, the economy converges back
+          towards its steady state.
+
+  \end{enumerate}
+
+\end{frame}
+[claude Investment and Leisure look the same, change Leisure to a loopy l please]
 % ---------------------------------------------------------------
 \begin{frame}{The same story as impulse responses}
-  \begin{columns}[T]
-    \begin{column}{0.6\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Latex,scale=0.95]
-      \draw[->,wkgrey] (0,0) -- (7.4,0) node[right,font=\scriptsize]{quarters};
-      \draw[->,wkgrey] (0,-0.2) -- (0,3.1) node[above,font=\scriptsize]{response};
-      \draw[dashed,wkgrey] (0,0.0) -- (7.2,0.0);
-      % investment: big hump
-      \draw[wkwarn,thick] plot[smooth,tension=0.7] coordinates{(0,0)(0.6,2.7)(1.6,2.0)(3,1.1)(5,0.4)(7,0.1)};
-      \node[wkwarn,font=\scriptsize] at (1.3,2.95){investment / saving};
-      % output: medium hump
-      \draw[wkaccent,thick] plot[smooth,tension=0.7] coordinates{(0,0)(0.6,1.7)(1.6,1.4)(3,0.9)(5,0.4)(7,0.12)};
-      \node[wkaccent,font=\scriptsize] at (3.4,1.25){output};
-      % hours: smaller hump
-      \draw[wkaccentL,thick] plot[smooth,tension=0.7] coordinates{(0,0)(0.6,1.1)(1.6,0.85)(3,0.55)(5,0.25)(7,0.08)};
-      \node[wkaccentL,font=\scriptsize] at (4.9,0.72){hours, real wage};
-      % consumption: small, smooth
-      \draw[wkdark,thick,densely dotted] plot[smooth,tension=0.7] coordinates{(0,0)(0.8,0.45)(2,0.5)(4,0.42)(7,0.25)};
-      \node[wkdark,font=\scriptsize] at (5.6,0.4){consumption};
-    \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.4\textwidth}
-    Response to a \key{one-period} technology increase:
-    \begin{itemize}
-      \item \key{Small, smooth} consumption response.
-      \item \key{Large} saving / investment response.
-      \item \key{Hours} rise on impact with the real wage.
-    \end{itemize}
-    \footnotesize\color{wkgrey}Schematic, after Carlin \& Soskice Fig.~16/18. Magnitudes are illustrative.
-    \end{column}
-  \end{columns}
+ get IRF from RBC_impulse_responses
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -404,7 +768,7 @@
     \key{The shock}
     \begin{itemize}
       \item Are recessions really periods of \key{technological regress}? Hard to believe.
-      \item The Solow residual also picks up \key{capacity utilisation} and \key{labour hoarding} \textendash\ not pure technology.
+      \item The Solow residual also picks up \key{capacity utilisation} and \key{labour hoarding} \textendash\ so there is measurement error in total factor productivity (technological progress).
       \item Persistent shocks are \emph{needed} for the fit, yet are assumed.
     \end{itemize}
     \end{column}
@@ -417,11 +781,7 @@
     \end{itemize}
     \end{column}
   \end{columns}
-  \vspace{0.3em}
-  \begin{bridge}[The opening for sticky prices]
-  If demand shocks and underused capacity drive much of the cycle, we need a model where
-  \key{demand matters} \textendash\ which means \key{prices that do not clear markets instantly}.
-  \end{bridge}
+  
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -479,46 +839,1135 @@
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The NK demand side: a dynamic \IS\ curve}
-  No capital here \textendash\ all output is consumed \textendash\ so the \key{consumption Euler}
-  \emph{is} the demand block. Log-linearise and write in output-gap form:
-  \begin{importanteq}
-     $\displaystyle \outgap_t \;=\; \E_t\,\outgap_{t+1} \;-\; \frac{1}{\sigma}\bigl(\real_t-\rnat\bigr)$
-  \end{importanteq}
+
+% ===============================================================
+% NEW KEYNESIAN MODEL: DERIVING THE DYNAMIC IS CURVE
+% ===============================================================
+
+% ---------------------------------------------------------------
+\begin{frame}{From the \RBC\ to the New Keynesian model}
+
+  In the \RBC\ model, households allocated their income
+  between consumption and saving. Saving financed
+  investment, which increased the capital stock.
+
+  \medskip
+
+  In our baseline New Keynesian (\textsc{nk}) model,
+  we simplify the production side of the economy:
+
   \begin{itemize}
-    \item $\sigma$ is the \key{elasticity of intertemporal substitution}; $\rnat$ the \key{natural} real rate.
-    \item \key{Forward-looking}: today's gap depends on the \emph{expected future} gap and on $\real_t$ relative to $\rnat$.
-    \item Iterating forward, the \key{entire expected path} of real rates matters \textendash\ not just today's:
-    \[
-       \outgap_t = -\,\frac{1}{\sigma}\,\E_t\sum_{i=0}^{\infty}\bigl(\real_{t+i}-\rnat\bigr).
-    \]
-    \item So \key{forward guidance} \textendash\ promises about future rates \textendash\ moves output \emph{now}.
+    \item There is no physical capital and there is no investment expenditure.
+    \item There is no government expenditure.
+    \item The economy is closed to international trade.
   \end{itemize}
+
+  Recall the national income accounting identity:
+  \[
+    Y_t=C_t+I_t+G_t+NX_t.
+  \]
+
+  Under these assumptions, the aggregate resource
+  constraint simplifies to:
+
+  \begin{equation}
+    \boxed{y_t=\Cons_t}
+    \tag{NK1}\label{eq:NK1}
+  \end{equation}
+
+  \begin{keyconcept}
+    Understanding household consumption decisions
+    is therefore sufficient to understand aggregate
+    demand in our simplified economy.
+  \end{keyconcept}
+
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The NK supply side: deriving the \NKPC}
-  \small
-  Calvo: a firm resetting today knows it may be \key{stuck} for a while, so it prices off
-  \emph{expected future} conditions. Present value of profits from reset price $p^*_t$
-  (discount $\psi$, survival $1-\delta$):
-  \[
-     V_t=\sum_{i=0}^{\infty}[(1-\delta)\psi]^{i}\,
-        \bigl\{A-(p^*_t-p_{t+i}-\alpha \outgap_{t+i})^2\bigr\}.
-  \]
-  First-order condition in $p^*_t$, then use $\pi_t=\delta\pi^*_t$ and collect the geometric series
-  (full algebra in the appendix). Replacing next period's inflation by its \key{expectation}:
-  \begin{importanteq}
-     $\displaystyle \pi_t \;=\; \psi\,\E_t\,\pi_{t+1} \;+\; \kappa\,\outgap_t,
-       \qquad \kappa=\frac{\delta[\,1-(1-\delta)\psi\,]}{1-\delta}\,\alpha .$
-  \end{importanteq}
+\begin{frame}{The household's consumption decision}
+
+  As in our earlier models, households are forward-looking
+  and choose consumption to maximise lifetime utility:
+
+  \begin{equation}
+    \max\;\;
+    \E_t\sum_{s=0}^{\infty}
+    \frac{1}{(1+\rho)^s}
+    \frac{\Cons_{t+s}^{1-\sigma}}{1-\sigma}
+    \tag{NK2}\label{eq:NK2}
+  \end{equation}
+
+  where:
+
   \begin{itemize}
-    \item Inflation today $=$ \key{expected future inflation} $+$ pressure from the \key{output gap}.
-    \item More firms free to reset ($\delta\to1$) $\Rightarrow$ \key{steeper} \NKPC; fully flexible prices $\Rightarrow$ \key{vertical}.
+    \item $\rho$ is the subjective discount rate:
+          how impatient is the household?
+
+    \item $\sigma>0$ governs the curvature of utility
+          and the household's willingness to substitute
+          consumption across time.
+
+    \item $1/\sigma$ is the \key{intertemporal elasticity
+          of substitution}.
   \end{itemize}
-  \vspace{-0.3em}
-  {\scriptsize\color{wkgrey}Notation: here $\delta$ is the Calvo reset probability and $\psi$ the discount factor (Carlin \& Soskice). In Section 2, $\delta$ was capital depreciation; the two never appear together.}
+
+  The marginal utility of consumption is:
+
+  \[
+    u_{\Cons}=\Cons_t^{-\sigma}.
+  \]
+
+  When $\sigma=1$, utility becomes logarithmic,
+  as in our earlier \RBC\ model:
+  \[
+    u(\Cons_t)=\ln\Cons_t.
+  \]
+
+  {\scriptsize We suppress the leisure component of utility
+  here to focus on the consumption decision.}
+
 \end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The consumption Euler equation: economic intuition}
+
+  Recall the household's intertemporal choice problem
+  from Topic 1.
+
+  Suppose the household gives up one unit of
+  consumption today and saves it instead.
+
+  \medskip
+
+  \textbf{Marginal cost:} the utility lost by reducing
+  consumption today:
+  \[
+    MU_t=\Cons_t^{-\sigma}.
+  \]
+
+  \textbf{Marginal benefit:} the expected discounted
+  utility gained from additional consumption tomorrow:
+  \[
+    \frac{1+\real_t}{1+\rho}
+    \E_t\left[\Cons_{t+1}^{-\sigma}\right].
+  \]
+
+  At an interior optimum, marginal cost equals
+  marginal benefit:
+
+  \begin{equation}
+    \boxed{
+      \Cons_t^{-\sigma}
+      =
+      \frac{1+\real_t}{1+\rho}
+      \E_t\left[\Cons_{t+1}^{-\sigma}\right]
+    }
+    \tag{NK3}\label{eq:NK3}
+  \end{equation}
+ 
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Log-linearising the consumption Euler equation I}
+
+  Equation~\eqref{eq:NK3} is nonlinear, making the
+  model relatively difficult to solve.
+
+  We therefore approximate it around its steady state.
+
+  \medskip
+
+  In the steady state, consumption is constant:
+  \[
+    \Cons_t=\Cons_{t+1}=\bar{\Cons}.
+  \]
+
+  Substituting into the consumption Euler equation:
+  \[
+    \bar{\Cons}^{-\sigma}
+    =
+    \frac{1+\bar{r}}{1+\rho}
+    \bar{\Cons}^{-\sigma}.
+  \]
+
+  Cancelling terms:
+  \[
+    1+\bar{r}=1+\rho
+    \qquad\Longrightarrow\qquad
+    \boxed{\bar{r}=\rho}.
+  \]
+
+  Define log deviations of consumption from its
+  steady-state value:
+  \[
+    \widehat{c}_t
+    \equiv
+    \ln\Cons_t-\ln\bar{\Cons}.
+  \]
+
+  \begin{keyconcept}
+    For small deviations from the steady state,
+    $\widehat{c}_t$ approximately measures the
+    proportional deviation of consumption from
+    its steady-state value.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Log-linearising the consumption Euler equation II}
+
+  Since
+  \[
+    \Cons_t=\bar{\Cons}\exp(\widehat{c}_t),
+  \]
+  we can use the first-order approximation
+  $\exp(x)\approx1+x$ to obtain:
+
+  \[
+    \Cons_t^{-\sigma}
+    =
+    \bar{\Cons}^{-\sigma}
+    \exp(-\sigma\widehat{c}_t)
+    \approx
+    \bar{\Cons}^{-\sigma}
+    (1-\sigma\widehat{c}_t).
+  \]
+
+  Define the log deviation of the gross real return:
+  \[
+    \widehat{R}_t
+    =
+    \ln(1+\real_t)-\ln(1+\rho).
+  \]
+
+  Therefore:
+  \[
+    \frac{1+\real_t}{1+\rho}
+    =
+    \exp(\widehat{R}_t)
+    \approx1+\widehat{R}_t.
+  \]
+
+  Substituting these approximations into
+  Equation~\eqref{eq:NK3}:
+
+  \[
+    1-\sigma\widehat{c}_t
+    \approx
+    (1+\widehat{R}_t)
+    \E_t[1-\sigma\widehat{c}_{t+1}].
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Log-linearising the consumption Euler equation III}
+
+  Expanding the previous expression:
+
+  \[
+    1-\sigma\widehat{c}_t
+    \approx
+    1+\widehat{R}_t
+    -\sigma\E_t\widehat{c}_{t+1}
+    -\underbrace{
+       \sigma\widehat{R}_t
+       \E_t\widehat{c}_{t+1}
+    }_{\text{second-order term}}.
+  \]
+
+  A first-order approximation ignores products
+  of deviations from the steady state.
+
+  Therefore:
+  \[
+    -\sigma\widehat{c}_t
+    =
+    \widehat{R}_t
+    -\sigma\E_t\widehat{c}_{t+1}.
+  \]
+
+  Dividing through by $-\sigma$:
+
+  \begin{equation}
+    \boxed{
+      \widehat{c}_t
+      =
+      \E_t\widehat{c}_{t+1}
+      -\frac{1}{\sigma}\widehat{R}_t
+    }
+    \tag{NK4}\label{eq:NK4}
+  \end{equation}
+
+  Using the usual small-interest-rate approximation:
+  \[
+    \widehat{R}_t
+    =
+    \ln(1+\real_t)-\ln(1+\rho)
+    \approx\real_t-\rho,
+  \]
+
+  we obtain the familiar linearised consumption equation:
+
+  \[
+    \boxed{
+      \widehat{c}_t
+      =
+      \E_t\widehat{c}_{t+1}
+      -\frac{1}{\sigma}(\real_t-\rho)
+    }
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Interpreting the consumption Euler equation}
+
+  Our linearised consumption Euler equation is:
+
+  \[
+    \widehat{c}_t
+    =
+    \E_t\widehat{c}_{t+1}
+    -\frac{1}{\sigma}(\real_t-\rho).
+  \]
+
+  Current consumption depends on two things:
+
+  \medskip
+
+  \textbf{1. Expected future consumption}
+
+  \[
+    \E_t\widehat{c}_{t+1}\uparrow
+    \quad\Longrightarrow\quad
+    \widehat{c}_t\uparrow.
+  \]
+
+  Households expecting higher future consumption
+  wish to consume more today, consistent with the Permanent Income Hypothesis
+
+  \medskip
+
+  \textbf{2. The real interest rate}
+
+  \[
+    \real_t\uparrow
+    \quad\Longrightarrow\quad
+    \widehat{c}_t\downarrow,
+  \]
+
+  holding expected future consumption fixed.
+
+   
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{From household consumption to aggregate demand}
+\footnotesize
+  Recall our aggregate resource constraint
+  \eqref{eq:NK1}:
+
+  \[
+    y_t=\Cons_t.
+  \]
+
+  Taking logarithms:
+  \[
+    \ln y_t=\ln\Cons_t.
+  \]
+
+  Expressing both variables as deviations from their
+  steady-state values:
+
+  \[
+    \underbrace{\ln y_t-\ln\bar{y}}_{\widehat{y}_t}
+    =
+    \underbrace{
+      \ln\Cons_t-\ln\bar{\Cons}
+    }_{\widehat{c}_t}.
+  \]
+
+  Therefore:
+  \[
+    \widehat{y}_t=\widehat{c}_t.
+  \]
+
+  Substitute this into the linearised consumption
+  Euler equation:
+
+  \begin{equation}
+    \boxed{
+      \widehat{y}_t
+      =
+      \E_t\widehat{y}_{t+1}
+      -\frac{1}{\sigma}(\real_t-\rho)
+    }
+    \tag{NK5}\label{eq:NK5}
+  \end{equation}
+
+  \begin{keyconcept}
+    The household's consumption Euler equation
+    becomes the economy's aggregate demand equation.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Actual output versus natural output}
+
+  The defining feature of the New Keynesian model
+  is the presence of \key{nominal rigidities}.
+
+  Not all firms can immediately adjust their prices.
+
+  \medskip
+
+  We therefore distinguish between two levels of output:
+
+  \begin{itemize}
+
+    \item \key{Actual output}, $y_t$:
+
+          The level of output produced in an economy
+          with sticky prices.
+
+    \item \key{Natural output}, $y_t^n$:
+
+          The level of output that would prevail
+          if prices were fully flexible.
+
+  \end{itemize}
+
+  Define the output gap:
+
+  \begin{equation}
+    \boxed{
+      \ygap_t
+      \equiv
+      \ln y_t-\ln y_t^n
+      =
+      \widehat{y}_t-\widehat{y}_t^n
+    }
+    \tag{NK6}\label{eq:NK6}
+  \end{equation}
+ 
+   
+
+\end{frame}
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+% ---------------------------------------------------------------
+\begin{frame}{Deriving the New Keynesian IS curve}
+\footnotesize
+  We now have two aggregate demand equations.
+
+  \medskip
+
+  \textbf{The actual economy, with sticky prices:}
+  \[
+    \widehat{y}_t
+    =
+    \E_t\widehat{y}_{t+1}
+    -\frac{1}{\sigma}(\real_t-\rho).
+    \qquad\text{(NK5)}
+  \]
+
+  \textbf{The hypothetical economy, with flexible prices:}
+  \[
+    \widehat{y}_t^n
+    =
+    \E_t\widehat{y}_{t+1}^n
+    -\frac{1}{\sigma}(\real_t^n-\rho).
+    \qquad\text{(NK7)}
+  \]
+
+  Subtract the second equation from the first:
+
+  \[
+    \underbrace{
+      \widehat{y}_t-\widehat{y}_t^n
+    }_{\ygap_t}
+    =
+    \E_t
+    \underbrace{
+      (\widehat{y}_{t+1}-\widehat{y}_{t+1}^n)
+    }_{\ygap_{t+1}}
+    -
+    \frac{1}{\sigma}
+    \underbrace{
+      (\real_t-\real_t^n)
+    }_{\text{real interest rate gap}}.
+  \]
+
+  Therefore:
+  \begin{equation}
+    \boxed{
+      \ygap_t
+      =
+      \E_t\ygap_{t+1}
+      -\frac{1}{\sigma}(\real_t-\real_t^n)
+    }
+    \tag{NK9}\label{eq:NK9}
+  \end{equation}
+
+  This is the \key{dynamic New Keynesian IS curve}.
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Interpreting the dynamic IS curve}
+
+  \begin{importanteq}
+    $\displaystyle
+    \ygap_t
+    =
+    \underbrace{\E_t\ygap_{t+1}}_{\text{expectations}}
+    -
+    \frac{1}{\sigma}
+    \underbrace{(\real_t-\real_t^n)}
+                _{\text{monetary policy stance}}$
+  \end{importanteq}
+
+  The current output gap depends on two components:
+
+  \medskip
+
+  \textbf{1. Expected future economic activity}
+
+  If households expect economic activity to be
+  stronger tomorrow, they wish to consume more today.
+
+  \[
+    \E_t\ygap_{t+1}\uparrow
+    \quad\Longrightarrow\quad
+    \ygap_t\uparrow.
+  \]
+
+  \textbf{2. The real interest rate gap}
+
+  A real interest rate above its natural level
+  encourages households to postpone consumption.
+
+  \[
+    (\real_t-\real_t^n)\uparrow
+    \quad\Longrightarrow\quad
+    \ygap_t\downarrow.
+  \]
+
+  \begin{keyconcept}
+    Aggregate demand depends on both current
+    monetary conditions and expectations about
+    future economic conditions.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What determines the stance of monetary policy?}
+\footnotesize
+  The dynamic IS curve is:
+  \[
+    \ygap_t
+    =
+    \E_t\ygap_{t+1}
+    -\frac{1}{\sigma}(\real_t-\real_t^n).
+  \]
+
+  Suppose households expect the future output gap
+  to be zero:
+  \[
+    \E_t\ygap_{t+1}=0.
+  \]
+
+  Then:
+  \[
+    \ygap_t=-\frac{1}{\sigma}(\real_t-\real_t^n).
+  \]
+
+  \begin{center}
+    \begin{tabular}{ccc}
+      \hline
+      Real rate & Output gap & Policy stance\\
+      \hline
+      $\real_t>\real_t^n$ & $\ygap_t<0$ & Restrictive\\[5pt]
+      $\real_t=\real_t^n$ & $\ygap_t=0$ & Neutral\\[5pt]
+      $\real_t<\real_t^n$ & $\ygap_t>0$ & Expansionary\\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \begin{keyconcept}
+    Monetary policy is not restrictive simply
+    because interest rates are high.
+
+    What matters is whether the real interest rate
+    is high \key{relative to its natural level}.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The role of the intertemporal elasticity of substitution}
+\footnotesize
+  From the dynamic IS curve:
+
+  \[
+    \boxed{
+      \frac{\partial\ygap_t}{\partial\real_t}
+      =
+      -\frac{1}{\sigma}
+    }
+  \]
+
+  holding the natural rate and expected future
+  output gap constant.
+
+  \begin{columns}[T]
+
+    \begin{column}{0.48\textwidth}
+
+      \textbf{Low $\sigma$}
+
+      \begin{itemize}
+        \item High intertemporal elasticity
+              of substitution.
+        \item Households readily reschedule
+              consumption.
+        \item Aggregate demand is highly
+              responsive to interest rates.
+      \end{itemize}
+
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+
+      \textbf{High $\sigma$}
+
+      \begin{itemize}
+        \item Low intertemporal elasticity
+              of substitution.
+        \item Households prefer smoother
+              consumption paths.
+        \item Aggregate demand is less
+              responsive to interest rates.
+      \end{itemize}
+
+    \end{column}
+
+  \end{columns}
+ 
+  \begin{bridge}[Back to ECON101]
+    Recall price elasticity of demand.
+
+    Here, we are asking how responsive the timing of
+    consumption is to changes in its intertemporal price.
+  \end{bridge}
+
+\end{frame}
+
+ 
+
+% ---------------------------------------------------------------
+\begin{frame}{From the traditional IS curve to the dynamic IS curve}
+\footnotesize
+  Recall the IS curve from our earlier three-equation
+  monetary policy model:
+
+  \[
+    \ygap_t=-a(\real_{t-1}-\rstab).
+  \]
+
+  Compare this with the New Keynesian IS curve:
+
+  \[
+    \boxed{
+      \ygap_t
+      =
+      \E_t\ygap_{t+1}
+      -\frac{1}{\sigma}(\real_t-\real_t^n)
+    }
+  \]
+
+  What has changed?
+
+  \begin{enumerate}
+
+    \item \key{Microfoundations:}
+
+          The responsiveness of aggregate demand
+          to interest rates is now derived from
+          household preferences:
+        $   
+            a\quad\longleftrightarrow\quad\frac{1}{\sigma}.
+          $
+
+    \item \key{Expectations:}
+
+          Expected future economic activity influences
+          aggregate demand today.
+
+    \item \key{A time-varying natural rate:}
+
+          The neutral real interest rate can change
+          in response to economic shocks.
+
+  
+
+  \end{enumerate}
+
+\end{frame}
+
+\begin{frame}{The natural rate of interest}
+
+  Imagine the same economy, but without sticky prices.
+
+  Output would be at its natural level, $y_t^n$.
+
+  Households would still satisfy their consumption
+  Euler equation:
+
+  \begin{equation}
+    \boxed{
+      \widehat{y}_t^n
+      =
+      \E_t\widehat{y}_{t+1}^n
+      -\frac{1}{\sigma}(\real_t^n-\rho)
+    }
+    \tag{NK7}\label{eq:NK7}
+  \end{equation}
+
+  where $\real_t^n$ is the \key{natural rate of interest}.
+
+  Rearranging:
+
+  \begin{equation}
+    \boxed{
+      \real_t^n
+      =
+      \rho+\sigma
+      \E_t\left[
+        \widehat{y}_{t+1}^n-\widehat{y}_t^n
+      \right]
+    }
+    \tag{NK8}\label{eq:NK8}
+  \end{equation}
+
+  \begin{keyconcept}
+    The natural rate of interest is the real interest
+    rate consistent with the equilibrium allocation
+    of the economy under flexible prices.
+  \end{keyconcept}
+
+  Notice that the natural rate is not necessarily
+  constant: it depends on expected natural output growth.
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why do expectations about future monetary policy matter?}
+\footnotesize
+  Today's dynamic IS curve is:
+
+  \[
+    \ygap_t
+    =
+    \E_t\ygap_{t+1}
+    -\frac{1}{\sigma}(\real_t-\real_t^n).
+  \]
+
+  Tomorrow's dynamic IS curve is:
+
+  \[
+    \ygap_{t+1}
+    =
+    \E_{t+1}\ygap_{t+2}
+    -\frac{1}{\sigma}
+      (\real_{t+1}-\real_{t+1}^n).
+  \]
+
+  Substituting tomorrow's equation into today's
+  equation and applying the law of iterated expectations:
+
+  \[
+    \ygap_t
+    =
+    \E_t\ygap_{t+2}
+    -\frac{1}{\sigma}
+      \E_t\sum_{s=0}^{1}
+      (\real_{t+s}-\real_{t+s}^n).
+  \]
+
+  Repeating this substitution $T$ times:
+
+  \[
+    \ygap_t
+    =
+    \E_t\ygap_{t+T}
+    -\frac{1}{\sigma}
+    \E_t\sum_{s=0}^{T-1}
+      (\real_{t+s}-\real_{t+s}^n).
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The forward-looking IS curve}
+\footnotesize
+  Assuming the expected future output gap eventually
+  returns to zero:
+
+  \[
+    \lim_{T\rightarrow\infty}
+    \E_t\ygap_{t+T}=0,
+  \]
+
+  and the following sum converges, we obtain:
+
+  \begin{equation}
+    \boxed{
+      \ygap_t
+      =
+      -\frac{1}{\sigma}
+      \E_t\sum_{s=0}^{\infty}
+      (\real_{t+s}-\real_{t+s}^n)
+    }
+    \tag{NK10}\label{eq:NK10}
+  \end{equation}
+
+  This reveals an important feature of the
+  New Keynesian model.
+
+  \begin{itemize}
+    \item Today's output gap depends on today's
+          monetary policy stance.
+    \item It also depends on the \emph{expected future}
+          stance of monetary policy.
+    \item An announcement about future interest rates
+          can therefore affect aggregate demand today.
+  \end{itemize}
+
+  \begin{cbpractice}[Forward guidance]
+    Central banks can influence economic activity
+    not only by changing interest rates today,
+    but also by influencing expectations about
+    future interest rates.
+  \end{cbpractice}
+
+\end{frame}
+\ 
+% ===============================================================
+% NEW KEYNESIAN SUPPLY SIDE: DERIVING THE NKPC
+% ===============================================================
+
+% ---------------------------------------------------------------
+\begin{frame}{The NK supply side: Calvo pricing}
+
+  In the \RBC\ model, firms could adjust their prices
+  freely in response to changing economic conditions.
+
+  In the New Keynesian model, prices are \key{sticky}.
+
+  \medskip
+
+  Under \key{Calvo pricing}, in each period:
+
+  \begin{itemize}
+    \item A fraction $\delta$ of firms can reset their prices.
+    \item A fraction $1-\delta$ must leave their prices unchanged.
+    \item The opportunity to reset is random and independent
+          of how long a firm's price has been fixed.
+  \end{itemize}
+
+  \medskip
+
+  Suppose $\delta=0.25$ and each period is one quarter.
+  The expected duration of a price is:
+  \[
+    \frac{1}{\delta}=\frac{1}{0.25}=4
+    \quad\text{quarters}.
+  \]
+
+  \begin{keyconcept}
+    A firm resetting its price today knows that it may
+    be stuck with that price for several periods.
+    It must therefore consider not only today's economic
+    conditions, but also expected future conditions.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Calvo pricing: what price would the firm like to set?}
+
+  Let $p_t$ denote the aggregate log price level.
+
+  If the firm could freely adjust its price in every period,
+  its desired log price is assumed to be:
+  \[
+    \boxed{p_t^{\,d}=p_t+\alpha\ygap_t},
+    \qquad \alpha>0.
+  \]
+
+  \begin{itemize}
+    \item If $\ygap_t=0$, the firm wishes to charge
+          the prevailing aggregate price.
+
+    \item If $\ygap_t>0$, strong demand and rising
+          marginal costs encourage the firm to charge
+          a higher relative price.
+
+    \item If $\ygap_t<0$, weak demand encourages the
+          firm to charge a lower relative price.
+  \end{itemize}
+
+  We approximate the firm's profits in period $t$ by:
+  \[
+    \Pi_t=A-(p_t^*-p_t-\alpha\ygap_t)^2,
+  \]
+  where $p_t^*$ is the price chosen by a resetting firm.\footnote{This is Carlin and Soskice's equation 16.9. It is saying $A$ is the maximin profits that firm could earn if prices where always at their optimal (profit maxising) price; any departures of prices from the optimal price lowers profits. }
+
+ 
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Calvo pricing: looking into the future}
+\footnotesize
+  A firm resetting its price today must consider how long
+  that price might remain in place.
+
+  \begin{center}
+    \begin{tabular}{ccc}
+      \hline
+      Period & Probability price survives & Discount factor\\
+      \hline
+      $t$   & $1$             & $1$\\
+      $t+1$ & $1-\delta$      & $\psi$\\
+      $t+2$ & $(1-\delta)^2$  & $\psi^2$\\
+      $t+3$ & $(1-\delta)^3$  & $\psi^3$\\
+      $\vdots$ & $\vdots$     & $\vdots$\\
+      $t+i$ & $(1-\delta)^i$  & $\psi^i$\\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  Therefore, the weight attached to profits in period $t+i$ is:
+  \[
+    \underbrace{\psi^i}_{\text{discounting}}
+    \underbrace{(1-\delta)^i}_{\text{probability of survival}}
+    =
+    [(1-\delta)\psi]^i.
+  \]
+
+  The firm chooses its reset price $p_t^*$ to maximise
+  expected discounted profits:
+  \[
+    \max_{p_t^*}\;V_t=
+    \E_t\sum_{i=0}^{\infty}[(1-\delta)\psi]^i
+    \left\{A-(p_t^*-p_{t+i}-\alpha\ygap_{t+i})^2\right\}.
+  \]
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Calvo pricing: deriving the optimal reset price}
+\footnotesize
+  For notational convenience, define:
+  \[
+    q=(1-\delta)\psi.
+  \]
+
+  Differentiating expected discounted profits with
+  respect to the reset price:
+  \[
+    \frac{\partial V_t}{\partial p_t^*}
+    =
+    -2\E_t\sum_{i=0}^{\infty}
+    q^i(p_t^*-p_{t+i}-\alpha\ygap_{t+i})=0.
+  \]
+
+  Rearranging:
+  \[
+    p_t^*\sum_{i=0}^{\infty}q^i
+    =
+    \E_t\sum_{i=0}^{\infty}
+    q^i(p_{t+i}+\alpha\ygap_{t+i}).
+  \]
+
+  Using the infinite geometric series:
+  \[
+    \sum_{i=0}^{\infty}q^i=\frac{1}{1-q},
+    \qquad |q|<1,
+  \]
+\end{frame}
+\begin{frame}{Calvo pricing: deriving the optimal reset price}
+\footnotesize
+  we obtain the \key{optimal reset price}:
+  \begin{importanteq}
+    $\displaystyle
+    p_t^*=(1-q)\E_t\sum_{i=0}^{\infty}
+    q^i(p_{t+i}+\alpha\ygap_{t+i}).$
+  \end{importanteq}
+
+  The firm sets its price equal to a weighted average
+  of its current and expected future desired prices.
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Reset price continued}
+\footnotesize
+  Separate the current period from the future terms
+  in the optimal reset price:
+
+  \begin{align*}
+    p_t^*
+    &=(1-q)(p_t+\alpha\ygap_t)\\
+    &\quad+q(1-q)\E_t\sum_{i=0}^{\infty}
+       q^i(p_{t+1+i}+\alpha\ygap_{t+1+i}).
+  \end{align*}
+
+  Recognising the second term as $q\E_t p_{t+1}^*$:
+  \[
+    \boxed{
+      p_t^*=(1-q)(p_t+\alpha\ygap_t)
+      +q\E_t p_{t+1}^*
+    }
+  \]
+
+  \end{frame}
+\begin{frame}{From individual prices to aggregate inflation}
+  \textbf{How does individual pricing affect the price level?}
+
+  To a first-order approximation, the aggregate log
+  price level is a weighted average of old and reset prices:
+  \[
+    p_t=(1-\delta)p_{t-1}+\delta p_t^*.
+  \]
+
+  Subtracting $p_{t-1}$ from both sides:
+  \[
+    \pi_t
+    =\underbrace{p_t-p_{t-1}}_{\text{aggregate inflation}}
+    =\delta(p_t^*-p_{t-1})
+    =\delta\pi_t^*.
+  \]
+
+  Only a fraction $\delta$ of firms change their prices,
+  so aggregate inflation reflects both the size and
+  frequency of individual price adjustments.
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Deriving the New Keynesian Phillips curve}
+  \small
+\footnotesize
+  Recall the recursive optimal reset price:
+  \[
+    p_t^*=(1-q)(p_t+\alpha\ygap_t)
+    +q\E_t p_{t+1}^*.
+  \]
+
+  Subtract $p_t$ from both sides:
+  \[
+    p_t^*-p_t
+    =(1-q)\alpha\ygap_t
+    +q\E_t(p_{t+1}^*-p_t).
+  \]
+
+  From the aggregate price-setting equation:
+  \[
+    p_t^*-p_t=\frac{1-\delta}{\delta}\pi_t,
+    \qquad
+    p_{t+1}^*-p_t=\frac{1}{\delta}\pi_{t+1}.
+  \]
+
+  Substituting:
+  \[
+    \frac{1-\delta}{\delta}\pi_t
+    =(1-q)\alpha\ygap_t
+    +\frac{q}{\delta}\E_t\pi_{t+1}.
+  \]
+
+  Multiplying through by $\delta/(1-\delta)$ and
+  recalling that $q=(1-\delta)\psi$:
+
+  \begin{importanteq}
+    $\displaystyle
+    \pi_t=\psi\E_t\pi_{t+1}+\kappa\ygap_t,
+    \qquad
+    \kappa=
+    \frac{\delta[1-(1-\delta)\psi]}{1-\delta}\alpha.$
+  \end{importanteq}
+
+  This is the \key{New Keynesian Phillips curve}
+  (\NKPC).
+
+  {\scriptsize\color{wkgrey}
+  Notation: $\delta$ is the Calvo reset probability
+  and $\psi$ is the discount factor (Carlin \& Soskice).
+  Here $\delta$ does not refer to capital depreciation.}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Understanding the New Keynesian Phillips curve}
+
+  \begin{importanteq}
+    $\displaystyle
+    \pi_t=
+    \underbrace{\psi\E_t\pi_{t+1}}_{\text{expected future inflation}}
+    +
+    \underbrace{\kappa\ygap_t}_{\text{current demand pressure}}$
+  \end{importanteq}
+
+  \textbf{Why does expected future inflation matter?}
+
+  Firms expecting higher future prices set higher prices
+  today because they may be unable to adjust them later.
+
+  \medskip
+
+  \textbf{Why does the output gap matter?}
+
+  Strong demand and rising marginal costs encourage
+  firms to increase their desired prices.
+
+  \medskip
+
+  \textbf{What determines the slope of the Phillips curve?}
+  \[
+    \kappa=
+    \frac{\delta[1-(1-\delta)\psi]}{1-\delta}\alpha.
+  \]
+
+  \begin{itemize}
+    \item Lower $\delta$: stickier prices, flatter \NKPC.
+    \item Higher $\delta$: more flexible prices, steeper \NKPC.
+    \item As $\delta\to1$, $\kappa\to\infty$:
+          the flexible-price limit implies $\ygap_t=0$
+          for bounded inflation and inflation expectations.
+  \end{itemize}
+
+  \begin{keyconcept}
+    Inflation is forward-looking because firms'
+    price-setting decisions are forward-looking.
+  \end{keyconcept}
+
+\end{frame}
+ 
 
 % ---------------------------------------------------------------
 \begin{frame}{\NKPC\ vs the adaptive-expectations \PC}
@@ -546,8 +1995,45 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{Forward iteration and credibility}
+\footnotesize
   Repeatedly substitute the \NKPC\ into itself: inflation is the \key{discounted sum of expected
   future output gaps}:
+  Recall the \NKPC\ at time $t$:
+\[
+  \pi_t = \psi\E_t\pi_{t+1}+\kappa\ygap_t.
+\]
+
+Moving forward one period:
+\[
+  \pi_{t+1}=\psi\E_{t+1}\pi_{t+2}
+             +\kappa\ygap_{t+1}.
+\]
+
+Substituting the second equation into the first and
+using the law of iterated expectations:
+\begin{align*}
+  \pi_t
+  &= \psi\E_t\left[
+       \psi\E_{t+1}\pi_{t+2}+\kappa\ygap_{t+1}
+     \right]+\kappa\ygap_t\\[4pt]
+  &= \kappa\ygap_t
+     +\kappa\psi\E_t\ygap_{t+1}
+     +\psi^2\E_t\pi_{t+2}.
+\end{align*}
+
+Repeatedly substituting the \NKPC\ into itself, and
+assuming $\lim_{T\to\infty}\psi^T\E_t\pi_{t+T}=0$,
+we obtain:
+\begin{importanteq}
+  $\displaystyle
+  \pi_t=\kappa\,\E_t\sum_{i=0}^{\infty}
+  \psi^i\ygap_{t+i}.$
+\end{importanteq}
+
+\end{frame}
+\begin{frame}{Forward iteration and credibility}
+Inflation today is the \key{discounted sum of expected
+current and future output gaps}.
   \[
      \pi_t \;=\; \kappa\,\E_t\sum_{i=0}^{\infty}\psi^{\,i}\,\outgap_{t+i}.
   \]
@@ -571,114 +2057,453 @@
 % ---------------------------------------------------------------
 \begin{frame}{Inflation trajectories: backward vs forward}
   Same \key{finite} positive output-gap shock ($\outgap=\Delta$ for $T$ periods), two Phillips curves:
-  \begin{columns}[T]
-    \begin{column}{0.58\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Latex,scale=0.95]
-      \draw[->,wkgrey] (0,0) -- (7.6,0) node[right,font=\scriptsize]{time};
-      \draw[->,wkgrey] (0,0) -- (0,3.0) node[above,font=\scriptsize]{$\pi$};
-      \draw[dashed,wkgrey] (0,0) -- (7.4,0);
-      \node[font=\scriptsize,wkgrey] at (3.3,-0.33){$t$ \hspace{2.3cm} $t+T$};
-      \draw[dotted,wkgrey] (3.0,0)--(3.0,2.8);
-      % backward (adaptive): builds up to T.alpha.Delta then falls
-      \draw[wkdark,thick] plot[smooth,tension=0.5] coordinates{(0,0)(0.6,0.5)(1.2,1.0)(1.8,1.5)(2.4,2.0)(3.0,2.5)(3.6,1.9)(4.4,1.2)(5.4,0.6)(7.0,0.15)};
-      \node[wkdark,font=\scriptsize,align=left] at (1.5,2.35){adaptive:\\ \emph{builds up}};
-      % forward (NK): jumps at t then declines
-      \draw[wkaccent,thick] plot[smooth,tension=0.5] coordinates{(0.05,0)(0.1,2.1)(0.8,1.75)(1.6,1.45)(2.4,1.15)(3.0,0.9)(3.8,0.5)(5.0,0.18)(7.0,0.03)};
-      \node[wkaccent,font=\scriptsize,align=left] at (5.3,1.25){\NKPC:\\ \emph{jumps, then falls}};
-    \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-    \begin{itemize}
-      \item \key{Adaptive}: each period adds the gap, so inflation \key{climbs} to $\approx T\alpha\Delta$ while the gap lasts, then unwinds.
-      \item \key{\NKPC}: firms price in \emph{all} future gaps at once, so inflation \key{jumps on impact} and \key{declines} as fewer future gaps remain.
-      \item Opposite slopes from the \emph{same} shock \textendash\ the clearest signature of forward vs backward expectations.
-    \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
+ [claude insert chart from NK_vs_adaptive_inflation]
 
+ 
+\end{frame}
+\begin{frame}{Why do the inflation responses differ?}
+\footnotesize
+  \textbf{Adaptive expectations (Chapter 3):}
+  \[
+    \pi_t=\alpha\sum_{j=0}^{t}\ygap_j.
+  \]
+
+  \begin{itemize}
+    \item Inflation is \key{backward-looking}.
+    \item The number of past positive output gaps increases.
+    \item Inflation builds up over time.
+    \item Returning output to equilibrium stops inflation
+          rising, but does not reduce inflation. Disinflation is costly.
+  \end{itemize}
+
+  \medskip
+
+  \textbf{New Keynesian model (Chapter 16):}
+  \[
+    \pi_t=\kappa\E_t\sum_{j=0}^{\infty}
+          \psi^j\ygap_{t+j}.
+  \]
+
+  \begin{itemize}
+    \item Inflation is \key{forward-looking}.
+    \item Firms immediately incorporate expected future
+          demand pressures into their prices.
+    \item The number of remaining positive output gaps
+          decreases over time.
+    \item Inflation falls as the expected end of the
+          demand boom approaches.
+  \end{itemize}
+
+\end{frame}
 % ---------------------------------------------------------------
 \begin{frame}{NK monetary policy and transmission}
-  The third equation is a \key{policy rule} \textendash\ a \key{Taylor rule} obeying the \key{Taylor principle} (raise the \emph{real} rate when inflation rises).
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Latex,scale=0.85]
-      \draw[->,wkgrey] (0,0) -- (7.0,0) node[right,font=\scriptsize]{quarters};
-      \draw[->,wkgrey] (0,-1.1) -- (0,2.2) node[above,font=\scriptsize]{};
-      \draw[dashed,wkgrey] (0,0) -- (6.8,0);
-      % output gap & inflation: jump up then decay
-      \draw[wkaccent,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.15,1.7)(1,1.25)(2.2,0.8)(4,0.35)(6.5,0.08)};
-      \node[wkaccent,font=\scriptsize] at (2.5,1.35){output gap, inflation $\uparrow$};
-      % real rate: dips below natural for ~6q then returns
-      \draw[wkwarn,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.2,-0.9)(1.2,-0.8)(2.6,-0.55)(4.2,-0.25)(6.5,-0.05)};
-      \node[wkwarn,font=\scriptsize] at (3.7,-0.78){$\real_t-\rnat<0$ (surprise cut)};
-    \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.42\textwidth}
+  The third equation is a \key{policy rule} \textendash\ a \key{Taylor rule} obeying the \key{Taylor principle} (raise the \emph{real} rate when inflation rises). $r_t = r^n   +\phi_\pi(\pi_t-\inftar)
+        +\phi_y\ygap_t $
+   
+    \vspace{0.2em}
+    
     \key{A surprise rate cut}:
     \begin{itemize}
       \item Real rate falls below $\rnat$ for several quarters.
       \item Via the Euler equation, households \key{consume more} now $\Rightarrow$ output and inflation \key{jump on impact}.
       \item The CB then \key{guides} the economy back.
     \end{itemize}
-    \end{column}
-  \end{columns}
+   
   \vspace{0.2em}
-  {\footnotesize\color{wkgrey}\key{Core NK channel}: transmission runs through the household's consumption response to the real rate \textendash\ hold this thought for \textsc{hank}.}
+   
+\end{frame}
+
+\begin{frame}{Modifications: the hybrid New Keynesian Phillips curve}
+In the baseline NKPC inflation can be unrealistically forward-looking, whereas observed inflation often exhibits considerable persistence. This has led to the hybrid New Keynesian Phillips curve (Gal´ı and Gertler (1999)):
+\begin{importanteq}
+  $\displaystyle
+    \pi_t =
+    \underbrace{\gamma_b\pi_{t-1}}_{\text{backward-looking}}
+    + \underbrace{\gamma_f\E_t\pi_{t+1}}_{\text{forward-looking}}
+    + \underbrace{\kappa\ygap_t}_{\text{demand pressure}}.$
+\end{importanteq}
+The theoretical justification is some wages and prices are indexed.
+\end{frame}
+
+
+\begin{frame}{Modifications: Interest rate smoothing}
+Central banks often adjust interest rates
+  \key{gradually}.
+
+  Why might they do this?
+
+  \begin{itemize}
+    \item Uncertainty about the state of the economy.
+    \item Uncertainty about the transmission of monetary policy.
+    \item A desire to avoid unnecessarily disruptive
+          changes in financial conditions.
+    \item A desire to communicate a predictable path
+          for monetary policy.
+  \end{itemize}
+
+  \begin{keyconcept}
+    The interest rate prescribed by the Taylor rule
+    can be interpreted as the central bank's desired
+    interest rate, rather than the rate it sets immediately.
+  \end{keyconcept}
+
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Optimal policy and the trade-off}
-  The CB minimises a \key{dynamic} loss in inflation and output-gap deviations. \key{Absent} any
-  shock to the \NKPC:
+\begin{frame}{Deriving the Taylor rule with interest rate smoothing}
+
+  Suppose the central bank closes a fraction
+  $1-\lambda$ of the gap between its desired
+  interest rate and the previous interest rate:
+
   \[
-     \pi_t=\psi\E_t\pi_{t+1}+\kappa\outgap_t
-     \;\;\Longrightarrow\;\;
-     \text{\key{strict inflation targeting}: set } \outgap_t=0 \Rightarrow \pi_t=0 .
+    i_t=\lambda i_{t-1}+(1-\lambda)i_t^*.
   \]
-  Zero gap and target inflation \key{together} \textendash\ a ``divine coincidence''. But add a
-  \key{cost-push} shock $u_t$ (e.g.\ a change in wage bargaining power):
+
+  Substituting the desired interest rate:
+
   \begin{importanteq}
-     $\displaystyle \pi_t \;=\; \psi\,\E_t\,\pi_{t+1} \;+\; \kappa\,\outgap_t \;+\; u_t .$
+    $\displaystyle
+      r_t=
+      \underbrace{\lambda r_{r-1}}_{\text{policy inertia}}
+      +(1-\lambda)
+      \left[
+     r^n   +\phi_\pi(\pi_t-\inftar)
+        +\phi_y\ygap_t
+      \right].$
   \end{importanteq}
+
   \begin{itemize}
-    \item Now the CB \key{cannot} hit both at once \textendash\ a genuine \key{trade-off} reappears.
-    \item It must accept \emph{some} inflation \emph{and} \emph{some} output gap \textendash\ and \emph{how} it does so depends on whether it can \key{commit}.
+    \item $\lambda=0$: the standard Taylor rule.
+    \item $0<\lambda<1$: gradual adjustment.
+    \item $\lambda\rightarrow1$: greater policy inertia.
   \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Commitment vs discretion: the stabilization bias}
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Latex,scale=0.9]
-      \draw[->,wkgrey] (0,0) -- (7.0,0) node[right,font=\scriptsize]{quarters};
-      \draw[->,wkgrey] (0,-0.9) -- (0,2.4) node[above,font=\scriptsize]{$\pi$};
-      \draw[dashed,wkgrey] (0,0) -- (6.8,0);
-      % discretion: big jump, back to zero
-      \draw[wkwarn,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.15,2.1)(1,1.3)(2.2,0.7)(3.6,0.3)(6.5,0.05)};
-      \node[wkwarn,font=\scriptsize] at (3.0,1.55){discretion};
-      % commitment: smaller jump, dips negative, returns
-      \draw[wkaccent,thick] plot[smooth,tension=0.6] coordinates{(0.05,0)(0.15,1.2)(1,0.55)(2.0,0.05)(2.8,-0.35)(4.0,-0.2)(6.5,-0.03)};
-      \node[wkaccent,font=\scriptsize] at (4.6,-0.55){commitment};
-    \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-    After a cost-push shock:
-    \begin{itemize}
-      \item \key{Discretion} (re-optimise each period): a \key{bigger} inflation jump and output cost \textendash\ the \key{stabilization bias}.
-      \item \key{Commitment}: promise future restraint, inflation \key{overshoots downward} then returns; the \key{price level} is pinned.
-      \item \key{Time inconsistency}: once the shock passes, the CB is \key{tempted} to renege \textendash\ which is why credibility pays.
-    \end{itemize}
-    \end{column}
-  \end{columns}
-  \vspace{0.2em}
-  {\footnotesize\color{wkgrey}Discretion $\approx$ inflation targeting; commitment $\approx$ price-level targeting (Gal\'i 2008, ch.~5).}
+ 
+
+% - 
+% ---------------------------------------------------------------
+\begin{frame}{Optimal monetary policy: the central bank's objective}
+
+  The New Keynesian model is forward-looking.
+  The central bank therefore minimises a \key{dynamic}
+  loss function:
+
+  \[
+    \min\;\;
+    \E_t\sum_{s=0}^{\infty}\psi^s
+    \left[
+      \ygap_{t+s}^{\,2}
+      +\beta\pi_{t+s}^{\,2}
+    \right].
+  \]
+
+  \begin{itemize}
+    \item $\pi_t$ denotes inflation relative to target.
+    \item $\ygap_t$ denotes the output gap.
+    \item $\beta$ measures the relative importance
+          attached to inflation stabilisation.
+    \item $\psi$ discounts future losses.
+  \end{itemize}
+
+  The central bank faces a constraint on what it
+  can achieve: the \NKPC.
+
+  \begin{keyconcept}
+    The central bank would ideally like to achieve
+    $\pi_t=0$ and $\ygap_t=0$ in every period.
+    But is this always possible?
+  \end{keyconcept}
+
 \end{frame}
 
+% ---------------------------------------------------------------
+\begin{frame}{Optimal policy: the divine coincidence}
+\footnotesize
+  Recall the New Keynesian Phillips curve:
+  \[
+    \pi_t=\psi\E_t\pi_{t+1}+\kappa\ygap_t.
+  \]
+
+  Solving forwards, under the usual terminal condition:
+  \[
+    \pi_t=\kappa\E_t\sum_{s=0}^{\infty}
+          \psi^s\ygap_{t+s}.
+  \]
+
+  Suppose the central bank stabilises the output gap
+  at zero today and in every future period:
+  \[
+    \ygap_{t+s}=0
+    \qquad\text{for all }s\geq0.
+  \]
+
+  It follows that:
+  \[
+    \pi_t=\kappa\E_t\sum_{s=0}^{\infty}
+          \psi^s(0)=0.
+  \]
+
+  Therefore, the central bank can achieve both objectives:
+  \begin{importanteq}
+    $\displaystyle
+      \ygap_t=0
+      \qquad\text{and}\qquad
+      \pi_t=0.$
+  \end{importanteq}
+
+  \begin{keyconcept}
+    This is known as the \key{divine coincidence}:
+    stabilising inflation also stabilises the output gap.
+    There is no trade-off between the two objectives.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{What happens when the divine coincidence breaks down?}
+\footnotesize
+  Suppose the economy experiences a \key{cost-push shock},
+  $u_t$, such as an unexpected increase in oil prices
+  that raises firms' marginal costs.
+
+  The \NKPC\ becomes:
+  \begin{importanteq}
+    $\displaystyle
+      \pi_t=\psi\E_t\pi_{t+1}+\kappa\ygap_t+u_t.$
+  \end{importanteq}
+
+  For intuition, suppose $u_t>0$ and expected future
+  inflation is at target, $\E_t\pi_{t+1}=0$.
+
+  The central bank now faces two possibilities:
+
+  \medskip
+  \textbf{1. Strict inflation targeting: set $\pi_t=0$.}
+  \[
+    0=\kappa\ygap_t+u_t
+    \quad\Longrightarrow\quad
+    \boxed{\ygap_t=-\frac{u_t}{\kappa}<0.}
+  \]
+
+  \textbf{2. Strict output-gap stabilisation: set $\ygap_t=0$.}
+  \[
+    \boxed{\pi_t=u_t>0.}
+  \]
+
+  \begin{keyconcept}
+    Eliminating inflation requires creating a recessionary
+    output gap. Eliminating the output gap requires
+    tolerating above-target inflation.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Flexible inflation targeting: managing the trade-off}
+
+  Rather than pursuing either objective exclusively,
+  a central bank can pursue \key{flexible inflation targeting}.
+
+  It balances two competing costs:
+
+  \begin{itemize}
+    \item The cost of allowing inflation to remain
+          above target.
+
+    \item The cost of reducing aggregate demand
+          and creating a recessionary output gap
+          to bring inflation down.
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Flexible inflation targeting: managing the trade-off}
+
+  However, there is an additional consideration
+  in the New Keynesian model:
+  \[
+    \pi_t=
+    \underbrace{\psi\E_t\pi_{t+1}}
+                _{\text{expected future inflation}}
+    +\kappa\ygap_t+u_t.
+  \]
+
+  If the central bank can influence expected future
+  inflation, it can also influence inflation today.
+
+  \begin{itemize}
+    \item \key{Discretion:} the central bank re-optimises
+          each period, taking expectations as given.
+
+    \item \key{Commitment:} the central bank can credibly
+          commit to future policy actions, thereby
+          influencing expectations today.
+  \end{itemize}
+
+  \begin{keyconcept}
+    The ability to commit to future monetary policy
+    can improve the trade-off between inflation
+    and output stabilisation.
+  \end{keyconcept}
+
+\end{frame}
+
+% ===============================================================
+% OPTIMAL MONETARY POLICY: COMMITMENT AND DISCRETION
+% ===============================================================
+
+
+% ---------------------------------------------------------------
+\begin{frame}{Optimal monetary policy under discretion}
+\footnotesize
+  Under \key{discretion}, the central bank re-optimises
+  in every period, without being bound by previous promises.
+
+  It takes private-sector expectations of future
+  inflation as given when choosing current policy.
+
+  Recall the central bank's period loss function:
+  \[
+    \Lloss_t=\ygap_t^2+\beta\pi_t^2.
+  \]
+
+  Substituting the \NKPC:
+  \[
+    \min_{\ygap_t}\quad
+    \ygap_t^2+
+    \beta\left(
+      \psi\E_t\pi_{t+1}+\kappa\ygap_t+u_t
+    \right)^2.
+  \]
+
+  The first-order condition is:
+  \[
+    2\ygap_t+2\beta\kappa\pi_t=0.
+  \]
+
+  Therefore, the optimal targeting rule under discretion is:
+  \begin{importanteq}
+    $\displaystyle \ygap_t=-\beta\kappa\pi_t.$
+  \end{importanteq}
+
+ 
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Optimal monetary policy under commitment}
+\footnotesize
+  Under \key{commitment}, the central bank can credibly
+  commit to a future path of monetary policy.
+
+  Recall the forward-looking representation of the \NKPC:
+  \[
+    \pi_t=
+    \E_t\sum_{s=0}^{\infty}
+    \psi^s\left(\kappa\ygap_{t+s}+u_{t+s}\right).
+  \]
+
+  Inflation today depends on the entire expected future
+  path of output gaps and cost-push shocks.
+
+  Suppose the central bank credibly promises to maintain
+  restrictive monetary policy even after the original
+  inflation shock has disappeared.
+
+  \begin{enumerate}
+    \item Firms anticipate weaker future demand.
+    \item Expected future inflation falls.
+    \item Firms setting prices today choose lower prices
+          than they otherwise would.
+    \item Current inflation falls.
+  \end{enumerate}
+
+  \begin{keyconcept}
+    Under commitment, the central bank can spread the
+    adjustment over time, reducing the need for a large
+    recession today.
+
+    Future policy actions influence current inflation
+    through expectations.
+  \end{keyconcept}
+
+\end{frame}
+
+% 
+
+% ---------------------------------------------------------------
+\begin{frame}{The problem of time consistency}
+
+  Under commitment, the central bank has promised to
+  maintain restrictive policy tomorrow. This promise reduces expected future inflation,
+  helping to reduce inflation today.
+
+  \medskip
+
+  But what happens when tomorrow arrives?
+
+  \begin{itemize}
+    \item The original cost-push shock has disappeared.
+    \item Yesterday's inflation is now history.
+    \item Firms' previous pricing decisions cannot be undone.
+    \item The central bank would now prefer to set:
+          \[
+            \ygap_{t+1}=0,\qquad \pi_{t+1}=0.
+          \]
+  \end{itemize}
+
+  The central bank has an incentive to \key{renege}
+  on its earlier promise.
+
+  \begin{keyconcept}
+    A policy is \key{time inconsistent} if a plan that
+    is optimal when announced is no longer optimal
+    to follow when the time comes to implement it.
+
+    The optimal commitment policy is generally
+    time inconsistent if the central bank can
+    freely re-optimise.
+  \end{keyconcept}
+
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Time consistency, rational expectations and credibility}
+
+  Suppose households and firms have
+  \key{rational expectations}.
+
+  They understand that the central bank will have an
+  incentive to abandon its promise tomorrow.
+
+  \begin{enumerate}
+    \item The central bank promises restrictive future policy.
+    \item Firms recognise that the promise is not credible.
+    \item Expected future inflation does not fall as promised.
+    \item Firms do not moderate their price increases today
+          to the extent desired by the central bank.
+    \item The economy instead experiences the
+          discretionary outcome.
+  \end{enumerate}
+
+  \begin{keyconcept}
+    Announcing a policy is not the same as committing to it.
+
+    Rational agents take account of the central bank's
+    future incentives, not simply its current announcements.
+  \end{keyconcept}
+
+  \textbf{Institutional implications:}
+
+  Policy frameworks, reputation, transparent objectives
+  and credible policy strategies can help central banks
+  overcome commitment problems.
+
+\end{frame}
 % ---------------------------------------------------------------
 \begin{frame}{Section 3 \textendash\ summary}
   \begin{itemize}
