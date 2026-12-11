@@ -111,6 +111,17 @@
   enhanced, colback=wkbg, colframe=wkgrey!55, boxrule=0.5pt, arc=2pt,
   left=6pt, right=6pt, top=3pt, bottom=3pt, halign=center}
 
+% "Key concept" callout — for definitions / scope statements we want to flag.
+\newtcolorbox{keyconcept}[1][Key concept]{%
+  enhanced, colback=wkbg, colframe=wkaccent, boxrule=0.6pt, arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white}, title={#1}, coltitle=white,
+  attach boxed title to top left={xshift=6pt,yshift=-2pt},
+  boxed title style={colback=wkaccent,colframe=wkaccent,arc=1pt}}
+
+% Small tag for optional / extension frames (used in frame titles).
+\newcommand{\exttag}{{\normalfont\footnotesize\color{wkwarn}\,[extension]}}
+
 % Placeholder for a data-driven figure to be generated in R (later pass).
 % Usage: \figplaceholder{height}{fig_name.pdf}{caption line}
 \newcommand{\figplaceholder}[3]{%
