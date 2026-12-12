@@ -142,13 +142,14 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
 % ===  SECTION 2  ===============================================
 % ===============================================================
 \section{Forward-looking behaviour}
+\sectionintro{2}{Consumption, investment and $q$ \textendash\ why demand depends on the expected future}
 
 \begin{frame}{From Keynes to Friedman and Modigliani}
   \textbf{The \textsc{301} consumption function} ties spending to \emph{current} income (it is Keynesian in spirit):
   \[
      \Cons_t = c_0 + \MPC\,y_t , \qquad 0<\MPC<1 .
   \]
-  It implies households cut consumption one-for-one with even a \emph{temporary} income dip. But there are alternative theories of consumption:
+  It makes consumption respond to \emph{current} income \textendash\ even a purely \key{temporary} dip cuts spending by the \MPC\ ($\MPC<1$ per dollar, not one-for-one). But there are alternative theories of consumption:
   \medskip
 
   \begin{itemize}
@@ -217,11 +218,20 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
   \[
      \frac{1}{c_t} \;=\; \beta\,(1+\real)\;\E_t\!\left[\frac{1}{c_{t+1}}\right].
   \]
-  When $\beta\,(1+\real)=1$ the expected growth term drops out:
+  When $\beta\,(1+\real)=1$: \key{expected marginal utility is constant}, $\E_t[1/c_{t+1}]=1/c_t$. (By Jensen, $\E_t c_{t+1}\ge c_t$ \textendash\ the seed of \key{precautionary} saving.)
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Hall (1978): the consumption random walk}
+  The clean \emph{level} result needs \key{linear} marginal utility. With \key{quadratic} utility $u'(c)=a-bc$, the Euler condition at $\beta(1+\real)=1$ gives
   \[
-     \E_t\,c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
+     a-bc_t = \E_t[a-bc_{t+1}] \quad\Longrightarrow\quad
+     \boxed{\;\E_t\,c_{t+1} = c_t\;} \quad\Longrightarrow\quad c_{t+1} = c_t + \varepsilon_{t+1}.
   \]
-  
+  \begin{itemize}
+    \item Consumption is a \key{random walk}: exact under quadratic utility, a first-order approximation under log.
+    \item Only \key{news} $\varepsilon_{t+1}$ moves consumption \textendash\ the basis for the PIH tests next.
+  \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -252,8 +262,8 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
   \begin{itemize}
     \item \key{Excess sensitivity} (Campbell \& Mankiw, 1989): $\Delta c$ \emph{does} respond to
           \emph{predictable} income. Credit-constrained or rule-of-thumb households consume current income.
-          \item Campbell \& Mankiw (1989) regressed disposable income per person on real purchases of customer nondurables per person and services. Note $cor(\Delta y_t,\varepsilon_t ) \neq 0 $, so they use IV.
-          \item Campbell \& Mankiw (1989) use lags of consumption as instruments.  As if $\varepsilon_t$ is new information, it should not be known at $t-1$ thus assuming $cor(\Delta c_{t-i},\varepsilon_t ) = 0 $. We are assuming $cor(\Delta c_{t-i}, \Delta y_t ) \neq 0 $ (the instrument is relevant).
+          \item Campbell \& Mankiw (1989) regress \key{consumption growth} $\Delta c_t$ on \key{income growth} $\Delta y_t$, using \key{IV} because income growth correlates with the consumption innovation: $cor(\Delta y_t,\varepsilon_t)\neq0$.
+          \item A valid instrument $Z_t$ (lagged income growth) is \key{relevant}, $cor(Z_t,\Delta y_t)\neq0$, and \key{orthogonal}, $cor(Z_t,\varepsilon_t)=0$ \textendash\ true for anything known at $t-1$, since $\varepsilon_t$ is date-$t$ news.
   \end{itemize}
   \vspace{0.3em}
   A tractable hybrid \textendash\ a fraction $\lambda$ of income goes to rule-of-thumb households:
@@ -264,8 +274,15 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Taking $\lambda$ to the data}
- [there is a quarto document under topic 1 showing the nz results need to refine this further]
+\begin{frame}{Taking $\lambda$ to the data: New Zealand}
+  Estimating $\Delta c_t=\lambda\,\Delta y_t+(1-\lambda)\varepsilon_t$ on NZ data (IV, with lagged income growth as the instrument):
+  \begin{center}\small
+  \input{../figures/tab_s2_cm_nz.tex}
+  \end{center}
+  \begin{itemize}
+    \item The data \key{reject} the pure PIH ($\lambda=0$), $p<0.001$.
+    \item But $\lambda$ is \key{imprecise}: the IV estimate is $0.35$ (SE $0.27$), and the first-stage $F\approx9.6$ warns of a \key{weak instrument} \textendash\ so we cannot pin down a precise hand-to-mouth share.
+  \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -290,7 +307,7 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
      \text{invest if } Q>1.
   \]
 
-  Carlin and Soskice (hereafter CS)\footnote{\tiny Macroeconomics: Institutions, Instability and the Financial System} work with marginal $q$
+  Carlin and Soskice (hereafter CS)\footnote{\tiny Macroeconomics: Institutions, Instability and the Financial System} work with marginal $q$\footnote{\tiny Average $Q$ equals marginal $q$ only under \textbf{Hayashi (1982)}: constant returns and competition; the formula also assumes a constant expected marginal product and capital-good price.}
 
    \[
      q \;\equiv\; \frac{\text{MB of investment}}{\text{MC of investment}} = \frac{P f_k}{\delta + \real}
@@ -298,7 +315,7 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
 
   
   \begin{itemize}
-  \item $P$ is the price of output, $f_k$ is the marginal product of capital and $\delta$ is depreciation.
+  \item $P$ is output price, $f_k$ the \textsc{mpk}, $\delta$ depreciation.
     \item $q$ is a \key{forward-looking} summary statistic: it embeds expected future profits and the discount rate $\real$.
     \item Monetary policy moves $\Inv$ by moving $\real$ \textendash\ and hence $q$.
   \end{itemize}
@@ -306,8 +323,10 @@ Autonomous demand is thus: $A_0=c_0+b_0+\Gov$ \\
 
 \begin{frame}{Forward-looking investment and uncertainty}
  
-  With $q>1\Rightarrow$ invest, investment should be smooth and rate-sensitive.  Data says the opposite: investment is \emph{lumpy and volatile}. What is missing?
-   [plot standard deviations of C,I,G here]
+  With $q>1\Rightarrow$ invest, investment should be smooth and rate-sensitive. The data show the opposite \textendash\ investment is \emph{lumpy and volatile}. What is missing?
+  \begin{center}
+    \includegraphics[height=0.40\textheight]{fig_s1_investment_vol.pdf}
+  \end{center}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -359,7 +378,7 @@ Ch. 13. ‘Investment’, pp. 189–202. London: LSE Press.
         + \frac{300}{1.1}\left(\frac{1}{\,1-\tfrac{1}{1.1}\,}\right)\right]
       = \$363.64.  
 \end{align*}
-  Waiting ($\$363.6$) dominates investing now ($\$0$).\footnote{Recall that the sum of an infinite geometric series is
+  \key{Waiting} ($\$363.64$) beats both \key{investing now} ($-\$300$) and \key{never investing} ($\$0$) \textendash\ plain NPV already rejects investing now, and the \key{option value} of waiting is what this adds.\footnote{Recall that the sum of an infinite geometric series is
 $\sum_{j=0}^{\infty} ar^j = \frac{a}{1-r}$, provided that $|r|<1$,
 where $a$ is the first term and $r$ is the common ratio.}
 \end{frame}
@@ -499,22 +518,12 @@ where $a$ is the first term and $r$ is the common ratio.}
 
 % ---------------------------------------------------------------
 \begin{frame}{What irreversibility explains}
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-    The option-value view accounts for some empirical observations:
-    \begin{itemize}
-      \item \key{Lumpiness/ volatility in Investment}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
-      
-    \item In uncertain times (a crisis, a trade war) the inaction band is wide. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$. Aastveit et. al provide evidence that monetary policy is less effective when uncertainty is high.\footnote{Aastveit, K. A., Natvik, G. J., \& Sola, S. (2017). Economic uncertainty and the influence of monetary policy. Journal of International Money and Finance, 76, 50-67.}
-    \end{itemize}
-    \end{column}
-  \end{columns}
+  The option-value view accounts for some empirical observations:
+  \begin{itemize}
+    \item \key{Lumpiness / volatility in investment}: firms stay put, then invest in bursts when $q$ clears $q^{*}$.
+    \item In uncertain times (a crisis, a trade war) the inaction band is \key{wide}. Rate cuts alone may not restart investment \textendash\ \key{resolving uncertainty} can matter more than the level of $\real$.\footnote{\tiny Aastveit, Natvik \& Sola (2017), \emph{J.\ International Money \& Finance} 76, 50--67: monetary policy is less effective when uncertainty is high.}
+  \end{itemize}
 \end{frame}
-
-\begin{frame}{Uncertainty and the New Zealand economy}
-
-\end{frame}
-
 
 % ---------------------------------------------------------------
 \begin{frame}{Forward-looking behaviour reshapes the \IS\ curve}
@@ -534,8 +543,8 @@ where $a$ is the first term and $r$ is the common ratio.}
 % ===============================================================
 % ===  SECTION 3  ===============================================
 % ===============================================================
- 
- 
+\section{The 3-equation model}
+\sectionintro{3}{\IS\,–\,\PC\,–\,\MR\ and optimising monetary policy}
 
 \begin{frame}{Carlin and Soskice 3-equation model}
   \begin{columns}[T]
@@ -561,34 +570,34 @@ where $a$ is the first term and $r$ is the common ratio.}
     \item There is an \key{equilibrium output} level $\ye$ at which inflation is stable.
     \item Away from $\ye$, inflation moves \textendash\ the \key{Phillips curve}:
     \[
-       \inflt_t \;=\; \inflt^e \;+\; \alpha\,(y_t - \ye).
+       \inflt_t \;=\; \inflt^e \;+\; \kappa\,(y_t - \ye).
     \]
     Under adaptive expectations $\inflt^e = \inflt_{t-1}$, so
      \[
-       \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t,
+       \inflt_t = \inflt_{t-1} + \kappa\,\ygap_t,
     \]
     where $\ygap_t \equiv y_t-\ye$ is the \key{output gap}. Above $\ye$, inflation rises; below, it falls.
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{IS Curve in output gap from}
+\begin{frame}{The IS curve in output-gap form}
 \begin{align*}
-\ygap_t = y_t-y_p \\
-\ygap_t = A-a r_{t-1} - (A-a r_{t-1}^n) \\
-\ygap_t = -\,a\,(\real_{t-1} - \rstab) 
+\ygap_t &= y_t-\ye \\
+        &= k\,(A_0-a_I \real_{t-1}) - k\,(A_0-a_I \rnat) \\
+        &= -\,a\,(\real_{t-1} - \rnat), \qquad a\equiv k\,a_I .
 \end{align*}
+Here $a$ is the \key{reduced-form} slope: it folds in the \textsc{301} multiplier $k$ and the interest-sensitivity $a_I$, so a larger multiplier or more rate-sensitive demand makes the \IS\ flatter.
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{The three equations}
-[Claude $\rstab$ needs to print as r*]
   \begin{align*}
-    \textbf{\IS:}\quad & \ygap_t = -\,a\,(\real_{t-1} - \rstab)            && \text{demand, with a one-period policy lag}\\[2pt]
-    \textbf{\PC:}\quad & \inflt_t = \inflt_{t-1} + \alpha\,\ygap_t          && \text{supply / inflation}\\[2pt]
-    \textbf{\MR:}\quad & \ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar)      && \text{policy best response (derived next)}
+    \textbf{\IS:}\quad & \ygap_t = -\,a\,(\real_{t-1} - \rnat)            && \text{demand, with a one-period policy lag}\\[2pt]
+    \textbf{\PC:}\quad & \inflt_t = \inflt_{t-1} + \kappa\,\ygap_t          && \text{supply / inflation}\\[2pt]
+    \textbf{\MR:}\quad & \ygap_t = -\,\kappa\beta\,(\inflt_t - \inftar)      && \text{policy best response (derived next)}
   \end{align*}
   \begin{itemize}
-    \item $\rstab$ is the \key{natural rate of interest}: the rate that holds $\ygap=0$.
+    \item $\rnat$ is the \key{natural rate of interest}: the rate that holds $\ygap=0$.
     \item The \key{lag} matters: today's rate $\real_{t-1}$ sets \emph{tomorrow's} output. The CB must forecast.
   \end{itemize}
 \end{frame}
@@ -605,39 +614,47 @@ where $a$ is the first term and $r$ is the common ratio.}
 
 % ---------------------------------------------------------------
 \begin{frame}{Deriving the monetary rule (\MR)}
-  The CB minimises $\Lloss_t$ \key{subject to} the Phillips curve it faces, $\inflt_t=\inflt_{t-1}+\alpha\ygap_t$.
+  The CB minimises $\Lloss_t$ \key{subject to} the Phillips curve it faces, $\inflt_t=\inflt_{t-1}+\kappa\ygap_t$.
   Substitute and minimise over $\ygap_t$:
   \[
-     \min_{\ygap_t}\;\; \ygap_t^{2} + \beta\bigl(\inflt_{t-1}+\alpha\ygap_t-\inftar\bigr)^2 .
+     \min_{\ygap_t}\;\; \ygap_t^{2} + \beta\bigl(\inflt_{t-1}+\kappa\ygap_t-\inftar\bigr)^2 .
   \]
   First-order condition:
   \[
-     2\,\ygap_t + 2\beta\alpha\,(\inflt_t - \inftar) = 0
+     2\,\ygap_t + 2\beta\kappa\,(\inflt_t - \inftar) = 0
      \quad\Longrightarrow\quad
-     \boxed{\;\ygap_t = -\,\alpha\beta\,(\inflt_t - \inftar)\;}
+     \boxed{\;\ygap_t = -\,\kappa\beta\,(\inflt_t - \inftar)\;}
   \]
   \begin{itemize}
     \item The \key{\MR curve}: when inflation is above target, choose a \emph{negative} output gap \textendash\ cool the economy.
-    \item \key{Steeper} response (more cooling per point of inflation) when the CB is hawkish ($\beta\uparrow$) or the \PC is steep ($\alpha\uparrow$).
+    \item \key{Steeper} response (more cooling per point of inflation) when the CB is hawkish ($\beta\uparrow$) or the \PC is steep ($\kappa\uparrow$).
   \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{From the \MR to an interest-rate rule}
- Rearranging the IS equation
+ The \MR\ sets the \emph{desired} gap, but the \PC\ makes next period's inflation depend on that same gap \textendash\ so the two must be solved \key{together} (adaptive expectations: $\E_t\inflt_{t+1}=\inflt_t$):
   \[
-    \real_t = \rstab - \frac{\ygap_{t+1} }{a}.
+    \ygap_{t+1} = -\,\kappa\beta\,(\inflt_{t+1}-\inftar),
+    \qquad
+    \inflt_{t+1} = \inflt_t + \kappa\,\ygap_{t+1}.
   \]
+  Substituting the \PC\ into the \MR\ and collecting the gap,
+  \[
+    (1+\kappa^2\beta)\,\ygap_{t+1} = -\,\kappa\beta\,(\inflt_t-\inftar)
+    \quad\Longrightarrow\quad
+    \ygap_{t+1} = -\,\frac{\kappa\beta}{1+\kappa^2\beta}\,(\inflt_t-\inftar).
+  \]
+\end{frame}
 
-    \[
-    \real_t = \rstab - \frac{-\,\alpha\beta\,(\inflt_{t+1} - \inftar)\ }{a}.
-  \]
-  At time \textit{t}, $\inflt_{t+1} = E[\inflt_{t+1}] = \inflt_{t}$ (under adaptive expectations). Thus higher inflation calls for a lower output gap, it calls for a \key{higher real rate}:
+% ---------------------------------------------------------------
+\begin{frame}{The implementation rule}
+  Feeding the solved gap into the \IS\ curve $\real_t = \rnat - \ygap_{t+1}/a$ gives:
   \[
-     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inflt_t - \inftar\bigr) 
+     \boxed{\;\real_t - \rnat \;=\; \frac{\kappa\beta}{a\,(1+\kappa^2\beta)}\,\bigl(\inflt_t - \inftar\bigr)\;}
   \]
   \begin{cbpractice}[This is a Taylor rule]
-  The 3-equation model \emph{derives} what Taylor (1993) wrote down empirically: raise the real rate when inflation exceeds target. Here it falls out of optimisation, so the coefficients have meaning ($\alpha,\beta,a$).
+  Optimisation \emph{derives} what Taylor (1993) wrote down empirically \textendash\ raise the real rate when inflation exceeds target \textendash\ and the coefficients now carry meaning ($\kappa,\beta,a$). The denominator $1+\kappa^2\beta$ is the \PC\textendash\MR\ feedback; dropping it overstates the required rate move.
   \end{cbpractice}
 \end{frame}
 
@@ -659,7 +676,7 @@ How would we show a cost-push shock? A demand shock?
   \vspace{-0.2em}
   \begin{flushleft}\small
   The CB deliberately opens a \key{negative output gap} (a recession) to bring inflation down; the
-  \key{real rate} rises on impact and returns to $\rstab$. \emph{Disinflation has an output cost} \textendash\ the sacrifice ratio.
+  \key{real rate} rises on impact and returns to $\rnat$. \emph{Disinflation has an output cost} \textendash\ the sacrifice ratio.
   \end{flushleft}
 \end{frame}
 
@@ -670,21 +687,21 @@ How would we show a cost-push shock? A demand shock?
     \key{Temporary demand shock}
     \begin{itemize}
       \item \IS\ shifts out; output and inflation rise.
-      \item CB raises $\real$ to close the gap; once the shock passes, it returns to $\rstab$.
+      \item CB raises $\real$ to close the gap; once the shock passes, it returns to $\rnat$.
       \item Inflation inertia means a short disinflation still follows.
     \end{itemize}
     \end{column}
     \begin{column}{0.5\textwidth}
     \key{Permanent supply shock} (e.g.\ $\ye$ rises)
     \begin{itemize}
-      \item The CB must \key{relearn} $\ye$ and $\rstab$ \textendash\ it cannot observe them.
+      \item The CB must \key{relearn} $\ye$ and $\rnat$ \textendash\ it cannot observe them.
       \item Mis-estimating $\ye$ builds in persistent inflation or a persistent gap.
     \end{itemize}
     \end{column}
   \end{columns}
   \vspace{0.3em}
   \begin{cbpractice}[The hard part is the unobservables]
-  $\ye$, $\rstab$ and the shock itself are \emph{estimated in real time}. Much of a central bank's work is measuring the things this model treats as known.
+  $\ye$, $\rnat$ and the shock itself are \emph{estimated in real time}. Much of a central bank's work is measuring the things this model treats as known.
   \end{cbpractice}
 \end{frame}
 
@@ -693,7 +710,7 @@ How would we show a cost-push shock? A demand shock?
   The model is a \key{dynamic system} \textendash\ worth simulating, not just drawing.
   \begin{itemize}
     \item Our R code (\texttt{s3-three-eqn-sim.R}) iterates \IS--\PC--\MR\ and produces the paths you just saw.
-    \item Change $\alpha$, $\beta$, $a$ and watch the \key{speed of return} and the \key{sacrifice ratio} change.
+    \item $\kappa$ sets the \key{sacrifice ratio} ($\approx 1/\kappa$), $\beta$ the \key{speed of return}, $a$ the \key{rate move} needed \textendash\ change each and watch the paths.
     \item Compare with the interactive build at \texttt{macrosimulation.org} (3-equation model).
   \end{itemize}
   
@@ -714,13 +731,13 @@ How would we show a cost-push shock? A demand shock?
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{The model's IRF, in the data}
+\begin{frame}{Monetary transmission in the data}
   \centering
-  \includegraphics[width=0.96\linewidth]{fig_s3_lp_irf.pdf}
+  \includegraphics[width=0.90\linewidth]{fig_s3_lp_irf.pdf}
   \vspace{-0.2em}
   \begin{flushleft}\small
-  Output falls (trough near two years), the price level drifts down, the policy rate mean-reverts \textendash\
-  \key{the model's recessionary disinflation, in US data}. The \emph{shapes} match; magnitudes and lags are what a central bank calibrates to.
+  An \key{identified contractionary policy shock}: output falls (trough near two years); the price level drifts down after a brief early rise (the \key{price puzzle}). This is the \key{transmission channel} the model is about.
+  \key{Not} like-for-like, though: the simulation traces an \emph{inflation} shock met by endogenous policy; a matched test feeds the \emph{same policy} shock through the model.
   \end{flushleft}
 \end{frame}
 
@@ -736,34 +753,31 @@ How would we show a cost-push shock? A demand shock?
   \end{cbpractice}
 \end{frame}
 
-\begin{frame}{Rational inflation expectations}
-  Rearranging the \IS\ curve and substituting the \MR\ relation
-  $\ygap_{t+1} = -\,\alpha\beta\,(\inflt_{t+1}-\inftar)$,
+\begin{frame}{Rational expectations: the benchmark}
+  Replace \key{adaptive} with \key{rational} expectations. The \PC\ now carries a forecast error and a shock:
   \[
-    \real_t = \rstab - \frac{\ygap_{t+1}}{a}
-            = \rstab + \frac{\alpha\beta\,(\inflt_{t+1} - \inftar)}{a}.
+    \inflt_{t+1} = \E_t[\inflt_{t+1}] + \kappa\,\ygap_{t+1} + u_{t+1},
+    \qquad \E_t u_{t+1}=0.
   \]
-  Under rational expectations at time $t$, $\;\inflt_{t+1} = \E_t[\inflt_{t+1}] = \inftar$, so
+  Taking $\E_t$ gives $\E_t\ygap_{t+1}=0$; with a credible \MR\ the bank anchors $\E_t[\inflt_{t+1}]=\inftar$. So \emph{in expectation}
   \[
-     \real_t - \rstab \;=\; \frac{\alpha\beta}{a}\,\bigl(\inftar - \inftar\bigr) \;=\; 0 .
+     \boxed{\;\E_t\,\ygap_{t+1}=0, \qquad \E_t[\inflt_{t+1}] = \inftar\;}.
   \]
-  Then $\ygap_t = -\,a\,(\real_{t-1} - \rstab) = 0$, and
- \[
-   \inflt_t = \inftar + \alpha\,\ygap_t = \inftar
-     \quad\Longrightarrow\quad
-     \boxed{\;\inflt_t = \inftar\;}.
- \]
- \medskip
- \centerline{\key{A world without business cycles!}}
+  But \key{realisations still move with the shock}: $\inflt_{t+1} = \inftar + \kappa\,\ygap_{t+1} + u_{t+1}$, and the gap responds to $u_{t+1}$.
+  \medskip
+
+  \begin{bridge}[Why we need Topic 2]
+  Rational expectations remove \emph{systematic} deviations \textendash\ not fluctuations. Explaining actual business cycles needs \key{explicit shocks} and a \key{propagation mechanism}: the microfounded programme of Topic 2.
+  \end{bridge}
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{Section 3 \textendash\ summary}
   \begin{itemize}
     \item The \key{3-equation model} = \IS\ (demand) $+$ \PC\ (supply) $+$ \MR\ (optimising policy).
-    \item The \key{\MR} is derived, not assumed: $\ygap=-\alpha\beta(\inflt-\inftar)$ \textendash\ a micro-founded Taylor rule.
+    \item The \key{\MR} is derived, not assumed: $\ygap=-\kappa\beta(\inflt-\inftar)$ \textendash\ a micro-founded Taylor rule.
     \item Shocks are met by \key{steering the output gap} to walk inflation back to target \textendash\ at a sacrifice-ratio cost.
-    \item \key{Validation}: simulated IRFs match empirical \key{local-projection} responses \textendash\ model meets data.
+    \item \key{Confronting data}: local projections give a model-free estimate of monetary \key{transmission} \textendash\ the benchmark any model must face.
   \end{itemize}
   \vfill
   {\footnotesize\color{wkgrey}References: Carlin \& Soskice, ch.~3; Jord\`a (2005); Taylor (1993). Simulation: \texttt{macrosimulation.org}.}

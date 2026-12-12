@@ -8,7 +8,7 @@
 %  Source for the ideas model: C. Jones, Introduction to Economic
 %  Growth, chs 4-5.  Shared theme + macros live in preamble.tex.
 %
-%  Notation: A = labour-augmenting technology (ideas); B = A^{1-alpha}
+%  Notation: A = labour-augmenting technology (ideas); Z = A^{1-alpha} (measured TFP)
 %  = measured TFP; chi = research productivity; delta = depreciation.
 %  Extension frames are tagged \exttag in the title.
 % ===================================================================
@@ -166,13 +166,13 @@
     \end{column}
   \end{columns}
   \vspace{0.4em}
-  {\footnotesize\color{wkgrey}The residual is a \emph{measurement}: $(1-\alpha)$ times the growth of ideas \textendash\ nothing more.}
+  {\footnotesize\color{wkgrey}With $Z\equiv\ideas^{\,1-\alpha}$, the residual measures $g_Z=(1-\alpha)\gA$ \textendash\ but in practice it also absorbs utilisation, labour hoarding, reallocation and measurement error.}
 \end{frame}
 
 % ---------------------------------------------------------------
 \begin{frame}{The residual measures growth; it does not explain it}
   \begin{itemize}
-    \item If \key{$B\equiv\ideas^{\,1-\alpha}$} is total factor productivity, then $g_B=(1-\alpha)\gA$,
+    \item If \key{$Z\equiv\ideas^{\,1-\alpha}$} is total factor productivity, then $g_Z=(1-\alpha)\gA$,
           while on the \textsc{bgp} output per worker grows at $g_y=\gA$.
     \item Turn $\techg$ off and growth \key{stops}: all long-run growth is the growth of $\ideas$ \textendash\
           the \key{one thing Solow does not explain}.
@@ -212,7 +212,7 @@
 % ===  SECTION 2 — THE ECONOMICS OF IDEAS =======================
 % ===============================================================
 \section{The economics of ideas}
-\sectionintro{2}{\emph{Why is knowledge economically different from ordinary inputs?} Non-rivalry drives increasing returns, forces imperfect competition, and makes research a matter of externalities. (Jones, ch.~4.)}
+\sectionintro{2}{\emph{Why is knowledge economically different from ordinary inputs?} Non-rivalry drives increasing returns, calls for some way to reward inventors, and makes research a matter of externalities. (Jones, ch.~4.)}
 
 \begin{frame}{Ideas vs objects}
   Jones's central distinction:
@@ -347,7 +347,7 @@
 \begin{frame}{Section 2 \textendash\ summary}
   \begin{itemize}
     \item Ideas are \key{non-rival} \textendash\ usable at any scale without being reproduced \textendash\ which is \emph{not} the same as free or non-excludable.
-    \item Non-rivalry $\Rightarrow$ \key{increasing returns} (in rival + non-rival inputs) $\Rightarrow$ \key{imperfect competition}: some institution must reward inventors.
+    \item Non-rivalry $\Rightarrow$ \key{increasing returns} (in rival + non-rival inputs), so marginal-cost pricing cannot cover an idea's fixed cost. \key{Some} institution must reward inventors \textendash\ market power, but also patents, prizes, grants or public research.
     \item Research carries \key{offsetting} externalities (spillovers vs duplication/business-stealing); the net sign, and the right subsidy, are \key{not} settled by spillovers alone.
     \item \key{Next}: put ideas into a model and let the economy \emph{produce} them.
   \end{itemize}
@@ -589,11 +589,7 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{The balanced-growth \emph{level} of technology}
-  On the \textsc{bgp}, $\gA^{*}=\chi(\sr L)^{\lambda}\ideas^{\phi-1}$. Solve for $\ideas$:
-  \[
-     \ideas^{\,1-\phi}=\frac{\chi\,\sr^{\lambda}L^{\lambda}}{\gA^{*}}
-     \quad\Longrightarrow\quad
-  \]
+  On the \textsc{bgp}, $\gA^{*}=\chi(\sr L)^{\lambda}\ideas^{\phi-1}$. Solving for $\ideas$ gives $\ideas^{\,1-\phi}=\chi\,\sr^{\lambda}L^{\lambda}/\gA^{*}$, i.e.
   \begin{importanteq}
      $\displaystyle \ideas^{*}(t)=\left(\frac{\chi\,\sr^{\lambda}}{\gA^{*}}\right)^{\frac{1}{1-\phi}}
       L(t)^{\frac{\lambda}{1-\phi}} .$
@@ -608,6 +604,7 @@
   \begin{itemize}\small
     \item A permanent rise in $\sr$ or in the \emph{level} of $\chi$ moves the \key{level} of technology \textendash\
           but leaves $\gA^{*}=\lambda\popg/(1-\phi)$ \key{unchanged}. This is the \key{level-vs-growth} result.
+    \item Valid for a \key{positive} \textsc{bgp}: $\gA^{*}>0$ needs $\popg>0$ (and $0<\sr<1$, $\phi<1$); the $\popg=0$ case is next.
   \end{itemize}
 \end{frame}
 
@@ -706,7 +703,7 @@
     \]
     \medskip
 
-    Faster transitional growth then lifts output to a \key{permanently higher level}.
+    Faster transitional \emph{technology} growth follows. Whether long-run \emph{output} ends \key{higher} depends on the move: raising $\sr$ trades fewer goods workers now against a larger idea stock later, so the net level effect can be \key{positive or negative}.
     \end{column}
     \begin{column}{0.44\textwidth}
     \centering
@@ -930,8 +927,7 @@
     \item $\phi>1$ can give \key{explosive} dynamics in the unmodified model.
   \end{itemize}
   \begin{cbpractice}[Read these as scenarios, not forecasts]
-  A modest rise in $\phi$ (still $<1$) raises the \emph{level} of the growth rate; \key{acceleration} needs
-  $\phi\ge1$ or continuing growth in effective research inputs.
+  A higher $\phi<1$ raises the \emph{level} of the growth rate, not its slope. \key{Acceleration} needs $\phi=1$ with \emph{growing} inputs, or $\phi>1$ (finite-time explosion).
   \end{cbpractice}
 \end{frame}
 
@@ -1053,7 +1049,7 @@
 \begin{frame}{Topic 3 \textendash\ summary}
   \begin{itemize}\small
     \item \key{Solow} fits the Kaldor facts but leaves long-run growth $=\gA$ unexplained; measured \textsc{tfp} growth is the residual $(1-\alpha)\gA$, \key{not} $\gA$.
-    \item Ideas are \key{non-rival} $\Rightarrow$ increasing returns (in rival \emph{and} non-rival inputs) $\Rightarrow$ imperfect competition; research externalities cut \key{both} ways.
+    \item Ideas are \key{non-rival} $\Rightarrow$ increasing returns; covering their fixed cost needs \emph{some} reward (market power, patents, prizes, public funding). Externalities cut \key{both} ways.
     \item \key{Romer} ($\phi=1$): policy raises the growth rate, but with a scale effect the data reject.
           \key{Jones} ($\phi<1$): $\gA^{*}=\lambda\popg/(1-\phi)$ \textendash\ $\sr$ and $\chi$'s \emph{level} move the \key{level}, not the long-run rate.
     \item \key{AI}: distinguish a \key{level} shift (one-off $\chi$), a permanent \key{growth} shift (sustained $g_\chi$ or $g_{B_A}$: $\gA^{*}=(g_\chi+\lambda\popg)/(1-\phi)$), and \key{acceleration} ($\phi\ge1$) \textendash\ all bounded by real-world bottlenecks.

@@ -33,6 +33,8 @@ All four decks compile clean (`pdflatex` ×2, 0 errors). Topic 0, Topic 1 and To
   (the Solow residual; research externalities; the transitional-dynamics two-panel; the
   output-maximising share) and enlarged the freed-up diagrams.
 - **Fixed the compile-breaking errors below** (§2) and applied the clear notation fixes.
+- **Applied the four notation decisions course-wide** (§3): technology `A`, output gap `ỹ`,
+  real rate `r^n`, Phillips-curve slope `κ` — and retired the now-unused macros.
 
 ---
 
@@ -58,32 +60,29 @@ If you'd rather keep plain `l`, revert that one line in `preamble.tex`.
 
 ---
 
-## 3. Notation — judgment calls for you to decide (NOT changed)
+## 3. Notation decisions — APPLIED
 
-These are real cross-topic inconsistencies, but the right symbol is your call, so I've left
-them and listed a recommendation.
+All four cross-topic clashes were decided and applied across every deck. The shared
+`preamble.tex` now has no `\Bt`, `\outgap`, or `\rstab` (retired); all four copies stay identical.
 
-1. **`A` vs `B` for "technology".** In Topic 2 (RBC) technology/TFP is **`B`** (`\Bt`, 22
-   uses). In Topic 3 (growth) technology/ideas is **`A`** (`\ideas`), and **`B`** is reused
-   for _measured_ TFP, `B ≡ A^{1−α}`. So the same letter `B` means two different things across
-   the course, and "the level of technology" is `B` in one deck and `A` in another.
-   _Recommendation:_ use **`A`** for the technology level in both decks (standard), and rename
-   the growth deck's measured-TFP object (e.g. `\mathrm{TFP}` or `Z`) to free up `B`.
+1. **Technology = `A` everywhere.** Topic 2's technology macro `\Bt` (B) → `\ideas` (A), so the
+   RBC technology level is now `A`, matching the growth deck. The growth deck's _measured_ TFP
+   `B ≡ A^{1−α}` was renamed **`Z`** (`g_B`→`g_Z`), freeing `B`. (Measured-TFP _growth_ is still
+   written `g_{\mathrm{TFP}}`.)
 
-2. **Two output-gap symbols.** `\ygap` = ỹ (the Topic 1 / 3-equation gap) and `\outgap` = x
-   (the NK gap). **Topic 2 uses both** (ỹ 81×, x 10×). That is confusing inside one deck.
-   _Recommendation:_ pick one for Topic 2's NK section, or state `x_t ≡ ỹ_t` explicitly where
-   `x` is first used.
+2. **Output gap = `ỹ` everywhere.** Topic 2's `\outgap` (x, 10×) → `\ygap` (ỹ); `x` retired.
 
-3. **`r_S` vs `r^n`.** Topic 1 uses `\rstab` = r_S ("stabilising" real rate); Topics 2–3 use
-   `\rnat` = r^n ("natural" rate). They are the same idea in different clothes, and Topic 2
-   uses both once each. _Recommendation:_ add one sentence in Topic 2 stating `r^n` is the NK
-   name for Topic 1's `r_S`.
+3. **Real rate = `r^n` everywhere.** `\rstab` (r_S) → `\rnat` (r^n) in Topics 0, 1, 2.
+   _Note:_ an older in-file note in Topic 1 asked for `r*`; your chat decision was `r^n`, so I
+   used `r^n` and removed the note — say if you'd rather have `r*`.
 
-4. **`α` means two things.** In Topic 1 `α` is the **Phillips-curve slope** (18 uses); in
-   Topics 0/3 `α` is the **capital share** (48 uses). Same symbol, unrelated meanings.
-   _Recommendation:_ rename the Phillips-curve slope in Topic 1 (e.g. `κ` or `γ`) to reserve
-   `α` for the capital share course-wide. (Topic 0 deliberately avoids `α`.)
+4. **Phillips-curve slope = `κ` in Topic 1.** `α` → `κ` in Topic 1 (all 15 uses were the PC
+   slope / MR). This also matches Topic 2, where the NKPC slope is already `κ` — so "slope of
+   the Phillips curve" is `κ` course-wide, and `α` is the capital share everywhere.
+
+**Also fixed while applying these:** Topic 1's "IS curve in output-gap form" frame had a title
+typo ("from"→"form"), used literal `y_p` (→ `\ye`), and used bare `A` for autonomous demand
+(→ `A_0`, matching the demand section and avoiding the new `A` = technology clash).
 
 ---
 
@@ -105,7 +104,7 @@ them and listed a recommendation.
 
 ## 5. Suggested order of next steps
 
-1. Decide the §3 notation calls (I can apply them across all four decks in one pass).
-2. De-crowd Topic 2 (the real density problem).
-3. Build the data figures (Topics 0/2/3) in R.
-4. Add notes handouts for Topics 0/2/3 if wanted.
+1. De-crowd Topic 2 (the real density problem — ~29 overfull boxes).
+2. Build the data figures (Topics 0/2/3) in R.
+3. Add notes handouts for Topics 0/2/3 if wanted.
+4. Run the Codex pedagogy/correctness/consistency review of the full deck set.

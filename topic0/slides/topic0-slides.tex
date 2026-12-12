@@ -142,16 +142,16 @@
     \begin{column}{0.5\textwidth}
       \centering
       \begin{tikzpicture}[scale=0.92]
-        \draw[->] (0,-1.5) -- (4.6,-1.5) node[right]{\footnotesize $\kpe$};
-        \draw[->] (0,-1.9) -- (0,1.7) node[above,font=\scriptsize]{$\dot{\kpe}$};
-        % hump crossing zero at k*=2.6
-        \draw[wkaccent,very thick] (0.15,-1.5) .. controls (1.0,1.2) and (2.0,1.1) .. (2.6,0)
-             .. controls (3.3,-0.6) and (3.9,-1.1) .. (4.3,-1.45);
-        \draw[dashed,wkgrey] (2.6,0) -- (2.6,-1.5) node[below,font=\scriptsize]{$\kpe^{*}$};
-        \fill[wkwarn] (2.6,-1.5) circle (2pt);
-        % arrows toward k*
-        \draw[->,wkwarn,thick] (1.0,-1.5) -- (1.7,-1.5);
-        \draw[->,wkwarn,thick] (3.9,-1.5) -- (3.2,-1.5);
+        \draw[->] (0,0) -- (4.6,0) node[right]{\footnotesize $\kpe$};
+        \draw[->] (0,-1.6) -- (0,1.5) node[above,font=\scriptsize]{$\dot{\kpe}$};
+        % net change: scaled sqrt(k) - k/sqrt(2.6), zero at k*=2.6, >0 left / <0 right
+        \draw[wkaccent,very thick,domain=0.02:4.3,samples=80]
+             plot (\x,{2.5*(sqrt(\x) - \x/1.612)});
+        \draw[dashed,wkgrey] (2.6,0) -- (2.6,-1.6) node[below,font=\scriptsize]{$\kpe^{*}$};
+        \fill[wkwarn] (2.6,0) circle (2pt);
+        % arrows on the axis, both toward k*
+        \draw[->,wkwarn,thick] (1.0,0) -- (1.7,0);
+        \draw[->,wkwarn,thick] (3.9,0) -- (3.2,0);
       \end{tikzpicture}
       \\[0.3em]
       {\footnotesize\color{wkgrey}$\dot{\kpe}>0$ left of $\kpe^{*}$, $<0$ right of it.}
@@ -167,8 +167,7 @@
       line is unchanged:
       \begin{itemize}
         \item New, \key{higher} steady state $\kpe^{*}_1>\kpe^{*}_0$ \textendash\ a \key{level effect}.
-        \item During the transition, $\kpe$ (and output per worker) grow \key{faster than $\techg$}
-              \textendash\ but only \key{temporarily}.
+        \item \key{Capital per effective worker rises}; during the transition, \emph{output per worker} temporarily grows faster than $\techg$.
         \item Long-run growth of output per worker is \key{still $\techg$}: saving changes the
               \emph{level}, not the long-run growth \emph{rate}.
       \end{itemize}
@@ -224,7 +223,7 @@
   \begin{columns}[T]
     \begin{column}{0.33\textwidth}
       {\footnotesize \key{Topic 1.} The 3-equation model settles at equilibrium output $\ye$ and the
-      stabilising rate $\rstab$ \textendash\ what the central bank steers towards.}
+      stabilising rate $\rnat$ \textendash\ what the central bank steers towards.}
     \end{column}
     \begin{column}{0.33\textwidth}
       {\footnotesize \key{Topic 2.} The RBC / New Keynesian economy fluctuates \emph{around} a steady
@@ -366,7 +365,7 @@
     \item \key{Recursive / timing assumptions}: order variables so the shock is the ``surprise'' after
           controlling for what the CB could see. A useful \key{teaching device}.
     \item \key{High-frequency surprises} (best practice): the jump in \key{interest-rate futures} in a
-          tight window around a policy announcement \textendash\ movement that can only be news about policy.
+          tight window around a policy announcement. A narrow window cuts contamination from unrelated news, but announcements can also reveal the \key{bank's own outlook} \textendash\ the ``information effect'' (Jaroci\'nski \& Karadi, 2020).
   \end{itemize}
   \begin{cbpractice}[For New Zealand]
   Build surprises around \key{OCR} announcement windows; the local-projection machinery is unchanged
@@ -384,8 +383,7 @@
           honest statement of what we do and do not know.
   \end{itemize}
   \begin{keyconcept}[Read the band, not just the line]
-  A response is only evidence against a model if the band \key{excludes} the model's prediction. Wide
-  bands at long horizons are a feature, not a bug.
+  At a \key{prespecified} horizon, a model's prediction is doubtful if the band \key{excludes} it. But these are \key{pointwise} bands \textendash\ testing all horizons at once needs \emph{simultaneous} bands, and failing to reject is not positive evidence \emph{for} a model.
   \end{keyconcept}
 \end{frame}
 
@@ -396,7 +394,7 @@
       A contractionary \key{monetary} shock, estimated by local projections:
       \begin{itemize}
         \item Output \key{falls}, trough near two years, then recovers.
-        \item The price level \key{drifts down} more slowly.
+        \item The price level often \key{rises briefly} (the ``price puzzle'') before drifting down.
       \end{itemize}
       {\footnotesize\color{wkgrey}The \emph{shape} is the prediction we test; magnitudes and lags are what
       a central bank calibrates to.}
@@ -411,12 +409,12 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{The method we will use again and again}
-  \begin{keyconcept}[The validation loop]
+  \begin{keyconcept}[The confrontation loop]
   Take a model's prediction $\to$ identify a shock $\to$ estimate the empirical IRF with local projections
-  $\to$ ask whether the model's response \key{matches}. Does the model survive contact with data?
+  $\to$ ask whether the model is \key{consistent} with it, comparing the \emph{same} shock, units and horizon. Does the model survive contact with data?
   \end{keyconcept}
   \begin{itemize}
-    \item \key{Topic 1}: the 3-equation model's disinflation is tested against an estimated monetary IRF.
+    \item \key{Topic 1}: the 3-equation model's transmission is set beside an estimated monetary IRF.
     \item \key{Topic 2}: the RBC and New Keynesian impulse responses meet the same data.
     \item Local projections are now the \key{workhorse} for impulse responses at central banks.
   \end{itemize}
