@@ -1,0 +1,600 @@
+% ===================================================================
+%  ECONS501 — Topic 3 (ALT deck)
+%  Endogenous growth in the style of Sorensen & Whitta-Jacobsen,
+%  Introducing Advanced Macroeconomics, chapters 8 (productive
+%  externalities) and 9 (R&D-based growth).
+%
+%  This is an ALTERNATIVE to topic3-slides.tex (the Jones/ideas deck).
+%  Taught in the ECONS501 house style: one idea per frame, scaffolded,
+%  keyconcept/importanteq boxes, TikZ diagrams + conversational prose.
+%
+%  Shared theme + macros live in preamble.tex (byte-identical across
+%  all decks). Any alt-only macros are added INLINE below, so the
+%  shared preamble is not touched.
+%
+%  Notation:  A = technology (\ideas);  K,L = capital, labour;
+%  s = saving rate (\sav);  n = pop growth (\popg);  s_R = research
+%  share (\sr).  Ch 8: phi = capital externality exponent.
+%  Ch 9: phi = "standing on shoulders", lambda = "stepping on toes"
+%  (distinct R&D-sector parameters — flagged on the slide).
+% ===================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble.tex}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\title[ECONS501 \textbullet\ Topic 3 (alt)]{Topic 3: Endogenous Growth}
+\subtitle{Productive externalities and R\&D \textendash\ S\o{}rensen \& Whitta-Jacobsen, chs~8\textendash9}
+\author{ECONS501 \textendash\ Macroeconomics}
+\institute{University of Waikato}
+\date{}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  \begin{center}\small\color{wkgrey}
+  Why growth needs \key{increasing returns} $\to$ the \key{externality} route (Ch~8)
+  $\to$ the \key{R\&D} route (Ch~9) $\to$ semi-, truly- and hemi-endogenous growth.
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Where this sits}
+  \textbf{The plan for this topic, in three steps:}
+  \begin{enumerate}\small
+    \item[\textbf{1}] \key{Why endogenous growth?} \textendash\ what Solow leaves unexplained, and the one engine both routes share.
+    \item[\textbf{2}] \key{Externalities} (Ch~8) \textendash\ learning-by-doing makes returns to capital stop falling.
+    \item[\textbf{3}] \key{R\&D} (Ch~9) \textendash\ ideas are produced on purpose, by people, for profit.
+  \end{enumerate}
+  \vspace{0.4em}
+  \begin{bridge301}
+  You built the \key{Solow model} in \textsc{econs301}: saving raises the \emph{level} of income
+  per worker, but long-run \emph{growth} comes only from \key{exogenous} technical progress.
+  This topic asks where that progress comes from.
+  \end{bridge301}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 1 — WHY ENDOGENOUS GROWTH? =======================
+% ===============================================================
+\section{Why endogenous growth?}
+\sectionintro{1}{\emph{Solow makes long-run growth fall from the sky. Can we explain it instead \textendash\ and if we can, can policy move it?}}
+
+% ---------------------------------------------------------------
+\begin{frame}{The question Solow leaves open}
+  In every Solow-type model, output per worker grows in the long run at the rate of
+  \key{labour-augmenting technology} $\ideas$:
+  \begin{importanteq}
+    $\displaystyle Y = K^{\alpha}\,(\ideas\,L)^{1-\alpha},
+      \qquad \text{long-run growth of } y=Y/L \;=\; \techg \;=\; \text{growth of }\ideas .$
+  \end{importanteq}
+  \begin{itemize}
+    \item Saving $\sav$ changes the \key{level} path, not the long-run \key{rate} \textendash\ that was the Topic~0 lesson.
+    \item But $\techg$ is \key{assumed}, not explained. Western income per capita rose 6\textendash8$\times$ in a century; Solow just labels the cause ``$\ideas$''.
+  \end{itemize}
+  \begin{keyconcept}[Endogenous growth]
+  A model has \key{endogenous growth} if the long-run growth rate is \emph{explained by the
+  model's parameters} \textendash\ so we can ask how \key{policy} affects it.
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Two routes \textendash\ one engine}
+  Solow stalls because capital has \key{diminishing returns}: each extra unit adds less, so
+  accumulation alone cannot sustain growth. Something must stop returns from falling.
+  \begin{importanteq}
+    $\displaystyle \text{Sustained growth} \;\Longleftarrow\; \key{increasing returns} \;\Longleftarrow\; \text{a \key{non-rival} factor used at scale.}$
+  \end{importanteq}
+  \begin{itemize}
+    \item \key{Route 1 \textendash\ externalities (Ch~8)}: technology is a \emph{by-product} of capital (learning-by-doing). Knowledge spills over to all firms.
+    \item \key{Route 2 \textendash\ R\&D (Ch~9)}: technology is produced \emph{on purpose} by researchers. Ideas are non-rival.
+  \end{itemize}
+  \vspace{0.3em}
+  {\footnotesize\color{wkgrey}Same $\ideas$ as Topic~2's technology \textendash\ there the source of cycles; here we ask what makes it grow.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 1 \textendash\ summary}
+  \begin{itemize}
+    \item Solow explains the \key{level} of income per worker, but makes long-run \key{growth} exogenous.
+    \item \key{Endogenous growth} explains the growth rate from parameters \textendash\ opening the door to \key{policy}.
+    \item The common engine is \key{increasing returns}, coming from a \key{non-rival} factor (knowledge).
+    \item Two routes follow: knowledge as a \key{by-product} of capital (Ch~8) or a \key{produced good} (Ch~9).
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 2 — GROWTH THROUGH EXTERNALITIES (Ch 8) ==========
+% ===============================================================
+\section{Growth through externalities}
+\sectionintro{2}{\emph{What if technology is a free by-product of investing? Then one firm's capital teaches the whole economy \textendash\ and returns to capital need not vanish.}}
+
+% ---------------------------------------------------------------
+\begin{frame}{The idea: productive externalities}
+  Suppose technology is not bought or invented, but \key{learned by doing}: as the economy's
+  capital stock $K$ grows, workers everywhere become more productive.
+  \begin{importanteq}
+    $\displaystyle \ideas = K^{\phi}, \qquad \phi>0 \quad\text{(the \key{productive externality}).}$
+  \end{importanteq}
+  \begin{itemize}
+    \item A single firm takes $\ideas$ as \key{given} \textendash\ it is far too small to move the aggregate $K$.
+    \item But the skills workers gain \emph{stay with them} even if they change jobs: the benefit accrues to \key{all} firms, not the investor. A classic \key{externality}.
+    \item Empirically, the implied aggregate returns to capital and labour exceed one (estimates $\approx1.5$), consistent with $\phi>0$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Firm vs economy: constant returns become increasing}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \textbf{At the firm} (takes $\ideas$ as given): constant returns to its own $K,L$ \textendash\ the replication argument.
+      \[
+        Y = K^{\alpha}(\ideas\,L)^{1-\alpha},\qquad 0<\alpha<1.
+      \]
+      \textbf{In the economy} (where $\ideas=K^{\phi}$ and every firm's capital is the \emph{aggregate} $K$):
+      \begin{importanteq}
+        $\displaystyle Y = K^{\alpha}\!\left(K^{\phi}L\right)^{1-\alpha} = K^{\,\alpha+\phi(1-\alpha)}L^{1-\alpha}.$
+      \end{importanteq}
+      Exponents sum to $1+\phi(1-\alpha)>1$: \key{increasing returns} in the aggregate.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.9,>=Latex]
+        \node[draw=wkaccentL,rounded corners,fill=wkbg,inner sep=5pt,align=center,font=\footnotesize]
+          (f) at (0,2.2) {\textbf{Firm}\\ CRS in $K,L$};
+        \node[draw=wkaccent,rounded corners,fill=wkbg,inner sep=5pt,align=center,font=\footnotesize]
+          (a) at (0,0) {\textbf{Economy}\\ IRS: $K^{1+\phi(1-\alpha)}\!\cdots$};
+        \draw[->,wkwarn,thick] (f) -- node[right,font=\scriptsize,align=left]
+          {externality\\ $\ideas=K^{\phi}$} (a);
+      \end{tikzpicture}
+      \\[0.4em]
+      {\footnotesize\color{wkgrey}Each firm's investment quietly raises \emph{everyone's} productivity.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why this can sustain growth}
+  The engine of growth is the \key{reproducible} factor, capital. What matters is its
+  \key{aggregate} exponent:
+  \begin{importanteq}
+    $\displaystyle Y = K^{\,\alpha+\phi(1-\alpha)}\,L^{1-\alpha}
+      \qquad\Rightarrow\qquad \text{returns to capital alone } = \alpha+\phi(1-\alpha).$
+  \end{importanteq}
+  \begin{itemize}
+    \item In Solow ($\phi=0$) this is $\alpha<1$: \key{diminishing} returns, so accumulation runs out of steam.
+    \item The externality ($\phi>0$) pushes the exponent \key{up} toward $1$ \textendash\ returns fall more slowly, or not at all.
+    \item \key{The whole story is in this one exponent.} The next slides read off the three cases it allows.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The complete model}
+  Factor markets clear competitively ($rK=\alpha Y$, $wL=(1-\alpha)Y$, as usual), plus:
+  \begin{center}\small
+  $\displaystyle Y_t = K_t^{\alpha}(\ideas_t L_t)^{1-\alpha},\qquad
+     \ideas_t = K_t^{\phi},\qquad S_t = \sav Y_t,$\\[0.4em]
+  $\displaystyle K_{t+1} = S_t + (1-\delta)K_t,\qquad L_{t+1} = (1+\popg)L_t.$
+  \end{center}
+  \begin{itemize}
+    \item Parameters: $\alpha,\phi,\sav,\delta,\popg$. \quad State variables: $K_t,L_t$.
+    \item \key{Crucially, there is no equation} $\ideas_{t+1}=(1+\techg)\ideas_t$: technology growth is \key{not} assumed \textendash\ it will come out of the model.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Three cases, one parameter}
+  Everything turns on the aggregate capital exponent $\alpha+\phi(1-\alpha)$:
+  \begin{center}\small
+  \begin{tabular}{llp{5.4cm}}
+    \toprule
+    Case & Returns to capital & What happens\\
+    \midrule
+    $\phi=0$      & $\alpha<1$ (diminishing) & Basic \key{Solow}; growth needs exogenous $\ideas$.\\
+    $0<\phi<1$    & $<1$ (diminishing)       & \key{Semi-endogenous} growth.\\
+    $\phi=1$      & $=1$ (constant)          & \key{Truly endogenous} growth (AK model).\\
+    $\phi>1$      & $>1$ (increasing)        & Explosive; set aside.\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{keyconcept}[The knife-edge]
+  Whether growth is \key{self-sustaining} depends on one number \textendash\ we take the two cases $0<\phi<1$ then $\phi=1$.
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Semi-endogenous growth: the transition}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      Measure in units of \key{technology}: $\kpe\equiv K/(\ideas L)$, $\ygap\equiv Y/(\ideas L)$,
+      so $\ygap=\kpe^{\alpha}$ (as in Solow). Working through $\ideas=K^{\phi}$ gives a
+      transition equation for $\kpe$:
+      \begin{importanteq}
+        $\displaystyle \frac{\kpe_{t+1}}{\kpe_t}
+          = \frac{1}{1+\popg}\Big(\sav\,\kpe_t^{\,\alpha-1}+(1-\delta)\Big)^{1-\phi}.$
+      \end{importanteq}
+      It is increasing, passes through the origin, and cuts the $45^{\circ}$ line \key{once} \textendash\
+      so $\kpe_t$ converges to a unique $\kpe^{*}$.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92,>=Latex]
+        \draw[->] (0,0) -- (4.6,0) node[right,font=\scriptsize]{$\kpe_t$};
+        \draw[->] (0,0) -- (0,4.2) node[above,font=\scriptsize]{$\kpe_{t+1}$};
+        \draw[wkgrey,thick] (0,0) -- (4.0,4.0) node[right,font=\scriptsize]{$45^{\circ}$};
+        \draw[wkaccent,very thick,domain=0.05:4.2,samples=80]
+             plot (\x,{1.817*sqrt(\x)});
+        \draw[dashed,wkgrey] (3.30,3.30) -- (3.30,0) node[below,font=\scriptsize]{$\kpe^{*}$};
+        \fill[wkwarn] (3.30,3.30) circle (2pt);
+        \draw[->,wkwarn] (1.0,1.0) |- (1.73,1.73);
+      \end{tikzpicture}
+      \\[0.2em]
+      {\footnotesize\color{wkgrey}Converges to $\kpe^{*}$ from any start.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Semi-endogenous growth: the steady state}
+  At $\kpe^{*}$ the variables measured per unit of technology are constant, so
+  $\ygap$ settles at
+  \begin{importanteq}
+    $\displaystyle \ygap^{*} = \left(\frac{\sav}{(1+\popg)^{1/(1-\phi)}-(1-\delta)}\right)^{\!\alpha/(1-\alpha)}.$
+  \end{importanteq}
+  \begin{itemize}
+    \item This is the Solow steady state \textendash\ \emph{in technology units}. But $\ideas$ itself is now moving.
+    \item Because $K$, $y$ and $\ideas$ share one constant growth rate at $\kpe^{*}$, the economy is on a \key{balanced growth path}.
+    \item So: what \emph{is} that growth rate? That is the endogenous part \textendash\ next slide.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The endogenous growth rate}
+  On the balanced path $\kpe_{t+1}/\kpe_t=1$. Imposing that and using $\ideas=K^{\phi}$ gives the
+  common growth rate of $\ideas$, $K$ and $y$:
+  \begin{importanteq}
+    $\displaystyle g_{se} = (1+\popg)^{\phi/(1-\phi)} - 1.$
+  \end{importanteq}
+  \begin{itemize}
+    \item \key{Endogenous}: positive growth with \emph{no} exogenous technical progress \textendash\ the rate falls out of $\phi$ and $\popg$.
+    \item It is increasing in $\phi$ (stronger spillovers) and in $\popg$ (faster labour-force growth).
+    \item Notice what is \emph{absent}: the saving rate $\sav$ does not appear \textendash\ it moves the level $\ygap^{*}$, not $g_{se}$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why growth needs population growth}
+  Look again at $g_{se} = (1+\popg)^{\phi/(1-\phi)} - 1$:
+  \begin{importanteq}
+    $\displaystyle g_{se}>0 \quad\Longleftrightarrow\quad \popg>0.$
+  \end{importanteq}
+  \begin{keyconcept}[Semi-endogenous growth]
+  With $0<\phi<1$ there is long-run growth \key{only if the labour force grows}. Stop
+  population growth and growth stops too.
+  \end{keyconcept}
+  \textbf{Intuition.} Increasing returns reward \key{scale}. The only thing here that keeps
+  getting bigger is the population, so a \key{growing} labour force is what continually
+  feeds the increasing returns. No extra people, no extra scale, no growth.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Policy, and whether the data agree}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Policy reading.} To raise long-run growth, \key{promote population growth}.
+      \begin{itemize}\small
+        \item But be cautious: more people also \key{thin out} the capital stock (the Solow force), lowering the \emph{level}.
+        \item And the cross-country data look the \key{wrong way}.
+      \end{itemize}
+      \textbf{The data.} Across countries, growth of income per worker and population growth are
+      \key{negatively} related \textendash\ the opposite of $g_{se}$ rising in $\popg$.
+      {\footnotesize\color{wkgrey} (Caveat: causality, and whether countries are near steady state at all.)}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \figplaceholder{0.5\textheight}{fig\_g\_vs\_n.pdf}{Growth of GDP per worker vs population growth, cross-country (negative slope).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The AK model: truly endogenous growth}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      Take the borderline $\phi=1$. Then $\ideas=K$, and the aggregate function becomes
+      \key{linear} in capital:
+      \begin{importanteq}
+        $\displaystyle Y = \tilde{A}\,K,\qquad \tilde{A}\equiv L^{1-\alpha}.$
+      \end{importanteq}
+      Constant returns to capital \textendash\ the marginal product of $K$ \key{never falls}. With
+      $K_{t+1}=\sav Y_t+(1-\delta)K_t$, capital (and output) grow forever at
+      \begin{importanteq}
+        $\displaystyle g_{e} = \sav\,\tilde{A} - \delta.$
+      \end{importanteq}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92,>=Latex]
+        \draw[->] (0,0) -- (4.6,0) node[right,font=\scriptsize]{$t$};
+        \draw[->] (0,0) -- (0,3.6) node[above,font=\scriptsize]{$\ln y$};
+        \draw[wkaccent,very thick] (0.2,0.5) -- (4.2,3.2);
+        \node[wkaccent,font=\scriptsize,above left] at (4.2,3.2) {slope $=g_e$};
+      \end{tikzpicture}
+      \\[0.2em]
+      {\footnotesize\color{wkgrey}No convergence: a constant growth rate at \emph{every} date.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{AK: permanent policy \textendash\ and a scale problem}
+  From $g_{e}=\sav\tilde{A}-\delta$:
+  \begin{itemize}
+    \item \key{Truly endogenous}: growth with no exogenous progress \emph{and no population growth} needed \textendash\ it rests on parameters, among them $\sav$.
+    \item \key{Policy is powerful}: higher $\sav$ or lower $\delta$ raise growth \key{forever}, not just the level. Much stronger than Solow.
+  \end{itemize}
+  \begin{keyconcept}[The scale effect]
+  But $\tilde{A}=L^{1-\alpha}$: a \key{bigger} economy grows \key{faster}, and a \emph{growing}
+  population makes growth \key{accelerate}. That is not what we see \textendash\ a serious strike
+  against the knife-edge $\phi=1$.
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 2 \textendash\ summary}
+  \begin{itemize}
+    \item Learning-by-doing makes technology a \key{by-product} of capital, $\ideas=K^{\phi}$: CRS at the firm, \key{IRS} in the aggregate.
+    \item One parameter decides everything via the capital exponent $\alpha+\phi(1-\alpha)$.
+    \item $0<\phi<1$: \key{semi-endogenous} growth, $g_{se}=(1+\popg)^{\phi/(1-\phi)}-1$ \textendash\ positive only if $\popg>0$; $\sav$ moves the level, not the rate.
+    \item $\phi=1$: the \key{AK} model \textendash\ truly endogenous growth and powerful saving policy, but an implausible \key{scale effect}.
+    \item Next: get the \key{same} two regimes from technology that is \emph{produced on purpose}.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  SECTION 3 — GROWTH THROUGH R&D (Ch 9) ====================
+% ===============================================================
+\section{Growth through R\&D}
+\sectionintro{3}{\emph{In the real world, better technology is not an accident. People spend real resources inventing it \textendash\ because ideas, once found, can be used by everyone.}}
+
+% ---------------------------------------------------------------
+\begin{frame}{From by-product to intention}
+  Three views of where technical progress comes from:
+  \begin{itemize}
+    \item \key{Unexplained} \textendash\ exogenous growth (Solow): $\ideas$ just grows at $\techg$.
+    \item \key{Unintentional} \textendash\ the externality route (Ch~8): $\ideas$ is a side-effect of investing.
+    \item \key{Intentional} \textendash\ \key{R\&D}: firms and governments spend resources \emph{on purpose} to invent.
+  \end{itemize}
+  \begin{keyconcept}[The R\&D view]
+  Technology is the \key{output} of a production process whose input is researchers. To model
+  growth we now write down that process \textendash\ and face the economics of what it produces.
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Ideas are different: non-rivalry}
+  Ideas are not like capital or labour. They are \key{economic goods} with two special features:
+  \begin{keyconcept}[Non-rival \& (im)perfectly excludable]
+  \key{Non-rival}: one person's use does not stop another's \textendash\ calculus can be used by
+  everyone at once. \quad \key{Excludable} only in part: patents can keep others out\ldots for a while.
+  \end{keyconcept}
+  \begin{itemize}
+    \item Non-rivalry is the \key{deep reason} for increasing returns: an idea is a \key{fixed cost}, paid once, then used at any scale for free.
+    \item This is exactly the ``used at scale'' factor Section~1 said we needed \textendash\ now named.
+    \item But non-rivalry also breaks the textbook market. That is the next problem.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why the market struggles to fund ideas}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      An idea costs a lot to \key{create} but (being non-rival) almost nothing to \key{use again}.
+      So average cost falls as output rises, and sits \key{above} marginal cost:
+      \[
+        \text{MC small},\qquad \text{AC} = \frac{\text{fixed R\&D cost}}{\text{quantity}} + \text{MC}.
+      \]
+      Under \key{perfect competition}, price is driven to MC \textendash\ which does not cover the
+      fixed cost. The inventor makes a \key{loss}. So nobody invents.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92,>=Latex]
+        \draw[->] (0,0) -- (4.6,0) node[right,font=\scriptsize]{quantity};
+        \draw[->] (0,0) -- (0,3.4) node[above,font=\scriptsize]{\$};
+        % AC declining toward MC
+        \draw[wkaccent,very thick,domain=0.4:4.2,samples=80] plot (\x,{0.8+1.6/\x});
+        \node[wkaccent,font=\scriptsize] at (3.9,1.25) {AC};
+        % MC flat
+        \draw[wkgrey,thick] (0,0.8) -- (4.3,0.8) node[right,font=\scriptsize]{MC = price};
+        \node[wkwarn,font=\scriptsize,align=center] at (2.2,2.4) {price = MC\\ $\Rightarrow$ loss};
+      \end{tikzpicture}
+      \\[0.2em]
+      {\footnotesize\color{wkgrey}AC stays above price: competition can't fund the fixed cost.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Monopoly and patents}
+  To fund ideas privately, the inventor must be able to set \key{price above average cost} \textendash\
+  i.e.\ hold some \key{monopoly power}.
+  \begin{itemize}
+    \item A \key{patent} delivers both things non-rivalry destroyed: \key{excludability} (keep others out) and the \key{monopoly} needed to earn a profit.
+    \item \key{The trade-off}: that same monopoly means the idea is \key{under-used} relative to the social optimum (price above the near-zero marginal cost).
+    \item Alternative: \key{public} or non-profit R\&D \textendash\ but it must be funded by distortionary taxes, and the profit motive is a strong engine.
+  \end{itemize}
+  \begin{keyconcept}[The R\&D policy tension]
+  We \emph{want} ideas produced, so we grant monopoly power; but monopoly power means they are
+  \emph{used too little}. There is no free lunch.
+  \end{keyconcept}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The Romer model: two sectors}
+  Treat the developed world as one economy that invents its own technology. Labour splits
+  between making \key{goods} and making \key{ideas}, in fixed shares:
+  \begin{importanteq}
+    $\displaystyle Y_t = K_t^{\alpha}\big(\ideas_t\,\underbrace{(1-\sr)L_t}_{\text{goods workers}}\big)^{1-\alpha},
+      \qquad \sr \equiv \frac{L_{A}}{L}\ \text{(R\&D share)}.$
+  \end{importanteq}
+  \begin{itemize}
+    \item \key{Final goods}: constant returns to the \emph{rival} inputs $K$ and $L_Y$; $\ideas$ is non-rival and used by all firms at once.
+    \item \key{R\&D}: the other $\sr L$ workers produce \key{new ideas}. Capital is not used in research.
+    \item $\sr$ is a policy-relevant constant \textendash\ gross R\&D spending (GERD) is a few \% of GDP.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The R\&D production function}
+  New technology is produced by researchers, standing on the shoulders of the existing stock:
+  \begin{importanteq}
+    $\displaystyle \ideas_{t+1}-\ideas_t = \rho\,\big(\sr L_t\big)^{\lambda}\,\ideas_t^{\,\phi}.$
+  \end{importanteq}
+  \begin{keyconcept}[Two R\&D elasticities]
+  \key{$\phi$ \textendash\ ``standing on shoulders''}: how much the \emph{existing} stock of ideas helps make new ones.
+  \quad \key{$\lambda\in(0,1]$ \textendash\ ``stepping on toes''}: duplication means doubling researchers less-than-doubles new ideas.
+  \end{keyconcept}
+  {\footnotesize\color{wkgrey}Warning: here $\phi,\lambda$ are \emph{R\&D-sector} parameters \textendash\ not the capital-externality $\phi$ of Ch~8. Same letter, different model.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The growth rate of technology}
+  Divide the R\&D equation by $\ideas_t$ to get the \key{growth rate} of technology:
+  \begin{importanteq}
+    $\displaystyle g_t \equiv \frac{\ideas_{t+1}-\ideas_t}{\ideas_t}
+       = \rho\,\ideas_t^{\,\phi-1}\,\big(\sr L_t\big)^{\lambda}.$
+  \end{importanteq}
+  \begin{itemize}
+    \item The sign of $\phi-1$ is everything, exactly as in Ch~8:
+    \item If \key{$\phi<1$}: a bigger stock $\ideas_t$ \key{drags} the growth rate down \textendash\ ideas get harder to top. Growth is not self-sustaining from a fixed research workforce.
+    \item If \key{$\phi=1$}: the stock drops out \textendash\ a constant research workforce sustains a \key{constant} growth rate.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Semi-endogenous R\&D growth}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      Take $\phi<1$ and $\popg>0$. The growth rate $g_t$ has its own transition curve, which
+      cuts the $45^{\circ}$ line once \textendash\ $g_t$ converges to
+      \begin{importanteq}
+        $\displaystyle g_{se} = (1+\popg)^{\lambda/(1-\phi)} - 1.$
+      \end{importanteq}
+      \begin{itemize}\small
+        \item Same verdict as Ch~8: long-run growth needs \key{population growth}.
+        \item \key{Policy sting}: $\sr$ does \key{not} appear \textendash\ more researchers raise the \emph{level} of technology, not the long-run growth \emph{rate}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92,>=Latex]
+        \draw[->] (0,0) -- (4.6,0) node[right,font=\scriptsize]{$g_t$};
+        \draw[->] (0,0) -- (0,4.2) node[above,font=\scriptsize]{$g_{t+1}$};
+        \draw[wkgrey,thick] (0,0) -- (4.0,4.0) node[right,font=\scriptsize]{$45^{\circ}$};
+        \draw[wkaccent,very thick,domain=0.05:4.2,samples=80] plot (\x,{1.817*sqrt(\x)});
+        \draw[dashed,wkgrey] (3.30,3.30) -- (3.30,0) node[below,font=\scriptsize]{$g_{se}$};
+        \fill[wkwarn] (3.30,3.30) circle (2pt);
+        \draw[->,wkwarn] (1.0,1.0) |- (1.73,1.73);
+      \end{tikzpicture}
+      \\[0.2em]
+      {\footnotesize\color{wkgrey}$g_t\to g_{se}$ from any start.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Strictly endogenous R\&D growth}
+  Now take the Romer knife-edge $\phi=1$ (and $\popg=0$). The stock drops out of $g_t$, leaving
+  a \key{constant} technology growth rate:
+  \begin{importanteq}
+    $\displaystyle g_{e} = \rho\,(\sr L)^{\lambda}.$
+  \end{importanteq}
+  \begin{itemize}
+    \item \key{Strictly endogenous}: a \emph{constant} research workforce sustains growth forever \textendash\ no population growth required.
+    \item \key{Policy bites}: $g_e$ rises with the R\&D share $\sr$. Spending more on research raises growth \key{permanently}.
+    \item The rest of the model is then a Solow model with a constant $\techg=g_e$ and labour force $(1-\sr)L$ \textendash\ familiar territory.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{The scale-effect problem}
+  The strictly-endogenous case is attractive \textendash\ policy moves growth \textendash\ but it carries the
+  same flaw as the AK model:
+  \begin{importanteq}
+    $\displaystyle g_{e} = \rho\,(\sr L)^{\lambda} \quad\Rightarrow\quad \text{bigger } L \;\Rightarrow\; \text{faster growth.}$
+  \end{importanteq}
+  \begin{keyconcept}[Scale effect]
+  A larger population should mean a permanently \key{higher} growth rate, and a growing
+  population \key{accelerating} growth. History shows no such thing \textendash\ growth rates have been
+  roughly \emph{stable} while populations exploded.
+  \end{keyconcept}
+  So neither pure case is comfortable: $\phi<1$ needs population growth we don't see driving
+  it; $\phi=1$ predicts scale effects we also don't see.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Does R\&D spending raise growth?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      The sharp test of the \key{strictly}-endogenous case: across the OECD, do countries that
+      spend more on R\&D (higher GERD/$\sr$) grow faster?
+      \begin{itemize}\small
+        \item The relationship is \key{flat to slightly negative} \textendash\ not the clear positive slope $g_e=\rho(\sr L)^{\lambda}$ predicts.
+        \item That pushes \emph{against} strictly-endogenous growth \textendash\ and back toward $\phi<1$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \figplaceholder{0.5\textheight}{fig\_gerd\_vs\_growth.pdf}{GDP-per-worker growth vs GERD/GDP, OECD (roughly flat).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Hemi-endogenous growth: a hybrid}
+  Can we keep $\phi<1$ (no scale effect) and still explain two centuries of steady growth?
+  \begin{keyconcept}[Hemi-endogenous growth]
+  Assume $\phi<1$. The \key{growing research input} the model needs comes \emph{not} from
+  population growth, but from a slow, gradual \key{rise in the R\&D share} $\sr$.
+  \end{keyconcept}
+  \begin{itemize}
+    \item It works because a small rise in $\sr$ triggers a \key{very long} transition \textendash\ decades of elevated growth before it fades.
+    \item So the ``steady state'' is less important than the \key{journey} toward it.
+    \item \key{The sting in the tail}: $\sr$ cannot rise forever (it is bounded by $1$). If this is the true story, \key{one day economic growth will end}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Section 3 \textendash\ summary}
+  \begin{itemize}
+    \item Ideas are \key{non-rival} \textendash\ the deep source of increasing returns \textendash\ but that breaks perfect competition, so private R\&D needs \key{patents/monopoly} (and accepts under-use).
+    \item Romer: two sectors, with R\&D law $\ideas_{t+1}-\ideas_t=\rho(\sr L)^{\lambda}\ideas^{\phi}$; $\phi$ = shoulders, $\lambda$ = toes.
+    \item \key{$\phi<1$}: semi-endogenous, $g_{se}=(1+\popg)^{\lambda/(1-\phi)}-1$ \textendash\ $\sr$ moves the level, not the rate.
+    \item \key{$\phi=1$}: strictly endogenous, $g_e=\rho(\sr L)^{\lambda}$ \textendash\ $\sr$ moves growth, but a \key{scale effect} the data reject.
+    \item \key{Hemi-endogenous} growth splits the difference \textendash\ at the cost of growth that eventually ends.
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+% ===  CLOSE ====================================================
+% ===============================================================
+\begin{frame}{Topic 3 \textendash\ summary}
+  \begin{itemize}
+    \item Solow leaves long-run growth unexplained; to endogenise it we need \key{increasing returns} from a \key{non-rival} factor.
+    \item \key{Externalities} (Ch~8): technology is a by-product of capital. \key{R\&D} (Ch~9): it is produced on purpose, and ideas' non-rivalry forces \key{imperfect competition}.
+    \item Both routes give the \emph{same} fork: \key{semi-endogenous} (growth needs scale/population growth; $\sr,\sav$ move only levels) vs \key{truly/strictly endogenous} (policy moves growth, but an implausible \key{scale effect}).
+    \item \key{Hemi-endogenous} growth is the honest compromise \textendash\ and warns that growth may be temporary.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{wkgrey}Reference: S\o{}rensen \& Whitta-Jacobsen, \emph{Introducing Advanced Macroeconomics}, chs~8\textendash9.}
+\end{frame}
+
+\end{document}
