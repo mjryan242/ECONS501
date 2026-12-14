@@ -81,7 +81,7 @@
   \end{itemize}
   \begin{keyconcept}[Endogenous growth]
   A model has \key{endogenous growth} if the long-run growth rate is \emph{explained by the
-  model's parameters} \textendash\ so we can ask how \key{policy} affects it.
+  model's parameters}, not assumed as an exogenous rate \textendash\ so we can ask how \key{policy} affects it.
   \end{keyconcept}
 \end{frame}
 
@@ -97,7 +97,7 @@
     \item \key{Route 2 \textendash\ R\&D (Ch~9)}: technology is produced \emph{on purpose} by researchers. Ideas are non-rival.
   \end{itemize}
   \vspace{0.3em}
-  {\footnotesize\color{wkgrey}Same $\ideas$ as Topic~2's technology \textendash\ there the source of cycles; here we ask what makes it grow.}
+  {\footnotesize\color{wkgrey}Technology $\ideas$ is the same actor as in Topic~2 (there the source of cycles); note Topic~2 wrote it Hicks-neutral, so the two growth rates differ by a factor $1-\alpha$.}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -138,7 +138,7 @@
       \[
         Y = K^{\alpha}(\ideas\,L)^{1-\alpha},\qquad 0<\alpha<1.
       \]
-      \textbf{In the economy} (where $\ideas=K^{\phi}$ and every firm's capital is the \emph{aggregate} $K$):
+      \textbf{In the economy} (sum identical firms: aggregate capital $K=\sum_i K_i$, and $\ideas=K^{\phi}$):
       \begin{importanteq}
         $\displaystyle Y = K^{\alpha}\!\left(K^{\phi}L\right)^{1-\alpha} = K^{\,\alpha+\phi(1-\alpha)}L^{1-\alpha}.$
       \end{importanteq}
@@ -150,7 +150,7 @@
         \node[draw=wkaccentL,rounded corners,fill=wkbg,inner sep=5pt,align=center,font=\footnotesize]
           (f) at (0,2.2) {\textbf{Firm}\\ CRS in $K,L$};
         \node[draw=wkaccent,rounded corners,fill=wkbg,inner sep=5pt,align=center,font=\footnotesize]
-          (a) at (0,0) {\textbf{Economy}\\ IRS: $K^{1+\phi(1-\alpha)}\!\cdots$};
+          (a) at (0,0) {\textbf{Economy}\\ IRS: scale elast.\ $1{+}\phi(1{-}\alpha)$};
         \draw[->,wkwarn,thick] (f) -- node[right,font=\scriptsize,align=left]
           {externality\\ $\ideas=K^{\phi}$} (a);
       \end{tikzpicture}
@@ -190,7 +190,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Three cases, one parameter}
+\begin{frame}{The cases turn on one parameter}
   Everything turns on the aggregate capital exponent $\alpha+\phi(1-\alpha)$:
   \begin{center}\small
   \begin{tabular}{llp{5.4cm}}
@@ -217,8 +217,8 @@
       so $\ygap=\kpe^{\alpha}$ (as in Solow). Working through $\ideas=K^{\phi}$ gives a
       transition equation for $\kpe$:
       \begin{importanteq}
-        $\displaystyle \frac{\kpe_{t+1}}{\kpe_t}
-          = \frac{1}{1+\popg}\Big(\sav\,\kpe_t^{\,\alpha-1}+(1-\delta)\Big)^{1-\phi}.$
+        $\displaystyle \kpe_{t+1}
+          = \frac{\kpe_t}{1+\popg}\Big(\sav\,\kpe_t^{\,\alpha-1}+(1-\delta)\Big)^{1-\phi}.$
       \end{importanteq}
       It is increasing, passes through the origin, and cuts the $45^{\circ}$ line \key{once} \textendash\
       so $\kpe_t$ converges to a unique $\kpe^{*}$.
@@ -250,7 +250,7 @@
   \end{importanteq}
   \begin{itemize}
     \item This is the Solow steady state \textendash\ \emph{in technology units}. But $\ideas$ itself is now moving.
-    \item Because $K$, $y$ and $\ideas$ share one constant growth rate at $\kpe^{*}$, the economy is on a \key{balanced growth path}.
+    \item Because $\ideas$, $y$ and \key{capital per worker} share one constant growth rate at $\kpe^{*}$, the economy is on a \key{balanced growth path} (aggregates $K,Y$ grow $\popg$ faster).
     \item So: what \emph{is} that growth rate? That is the endogenous part \textendash\ next slide.
   \end{itemize}
 \end{frame}
@@ -258,7 +258,7 @@
 % ---------------------------------------------------------------
 \begin{frame}{The endogenous growth rate}
   On the balanced path $\kpe_{t+1}/\kpe_t=1$. Imposing that and using $\ideas=K^{\phi}$ gives the
-  common growth rate of $\ideas$, $K$ and $y$:
+  common growth rate of $\ideas$, \key{capital per worker} and $y$:
   \begin{importanteq}
     $\displaystyle g_{se} = (1+\popg)^{\phi/(1-\phi)} - 1.$
   \end{importanteq}
@@ -308,7 +308,7 @@
 \begin{frame}{The AK model: truly endogenous growth}
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}
-      Take the borderline $\phi=1$. Then $\ideas=K$, and the aggregate function becomes
+      Take the borderline $\phi=1$, and hold the labour force fixed ($\popg=0$). Then $\ideas=K$, and the aggregate function becomes
       \key{linear} in capital:
       \begin{importanteq}
         $\displaystyle Y = \tilde{A}\,K,\qquad \tilde{A}\equiv L^{1-\alpha}.$
@@ -402,7 +402,7 @@
         \text{MC small},\qquad \text{AC} = \frac{\text{fixed R\&D cost}}{\text{quantity}} + \text{MC}.
       \]
       Under \key{perfect competition}, price is driven to MC \textendash\ which does not cover the
-      fixed cost. The inventor makes a \key{loss}. So nobody invents.
+      fixed cost. The inventor makes a \key{loss}. So private incentives to invent collapse.
     \end{column}
     \begin{column}{0.46\textwidth}
       \centering
@@ -427,7 +427,7 @@
   To fund ideas privately, the inventor must be able to set \key{price above average cost} \textendash\
   i.e.\ hold some \key{monopoly power}.
   \begin{itemize}
-    \item A \key{patent} delivers both things non-rivalry destroyed: \key{excludability} (keep others out) and the \key{monopoly} needed to earn a profit.
+    \item A \key{patent} supplies what competition lacked: \key{excludability} (keep others out) and the \key{monopoly power} needed to earn a profit.
     \item \key{The trade-off}: that same monopoly means the idea is \key{under-used} relative to the social optimum (price above the near-zero marginal cost).
     \item Alternative: \key{public} or non-profit R\&D \textendash\ but it must be funded by distortionary taxes, and the profit motive is a strong engine.
   \end{itemize}
@@ -505,7 +505,7 @@
         \draw[->,wkwarn] (1.0,1.0) |- (1.73,1.73);
       \end{tikzpicture}
       \\[0.2em]
-      {\footnotesize\color{wkgrey}$g_t\to g_{se}$ from any start.}
+      {\footnotesize\color{wkgrey}$g_t\to g_{se}$ from any start (curve schematic).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -520,7 +520,7 @@
   \begin{itemize}
     \item \key{Strictly endogenous}: a \emph{constant} research workforce sustains growth forever \textendash\ no population growth required.
     \item \key{Policy bites}: $g_e$ rises with the R\&D share $\sr$. Spending more on research raises growth \key{permanently}.
-    \item The rest of the model is then a Solow model with a constant $\techg=g_e$ and labour force $(1-\sr)L$ \textendash\ familiar territory.
+    \item The rest of the model is then a Solow model with a constant $\techg=g_e$ and labour force $(1-\sr)L$ \textendash\ so output per worker $y=Y/L$ grows at $g_e$ too.
   \end{itemize}
 \end{frame}
 
@@ -544,11 +544,12 @@
 \begin{frame}{Does R\&D spending raise growth?}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
-      The sharp test of the \key{strictly}-endogenous case: across the OECD, do countries that
-      spend more on R\&D (higher GERD/$\sr$) grow faster?
+      A first look at the \key{strictly}-endogenous case: across the OECD, do countries that
+      spend more on R\&D (higher GERD/GDP) grow faster?
       \begin{itemize}\small
         \item The relationship is \key{flat to slightly negative} \textendash\ not the clear positive slope $g_e=\rho(\sr L)^{\lambda}$ predicts.
         \item That pushes \emph{against} strictly-endogenous growth \textendash\ and back toward $\phi<1$.
+        \item \key{Not a clean test}: the model's driver is research \emph{employment} $\sr L$, and spending shares also pick up catch-up and diffusion.
       \end{itemize}
     \end{column}
     \begin{column}{0.5\textwidth}
