@@ -211,7 +211,7 @@
 
 % 05 ------------------------------------------------------------
 \begin{frame}{Preferences over consumption and leisure}
-  Suppose the household's period utility function is:\footnote{The leisure term is \textsc{crra} with curvature $\eta$; the implied \key{Frisch elasticity} of labour supply is $\ell/(\eta N)$ \textendash\ about $1$ at $N=\tfrac13,\ \eta=2$. Larger $\eta$ makes labour supply steeper.}
+  Suppose the household's period utility function is: 
   \[
     u(\Cons_t,\lei_t)=\ln\Cons_t+
     \theta\frac{\lei_t^{\,1-\eta}}{1-\eta},
@@ -301,48 +301,32 @@
     \frac{\theta\lei_t^{-\eta}}{\frac{1}{1+\rho}\theta\lei_{t+1}^{-\eta}}
     =\frac{(1+\real_t)w_t}{w_{t+1}}.
   \]
-  Cancelling $\theta$ and rearranging:
-  \[
-    (1+\rho)\left(\frac{\lei_{t+1}}{\lei_t}\right)^\eta
-    =(1+\real_t)\frac{w_t}{w_{t+1}}.
-  \]
+  
   Hence, the \key{leisure Euler equation} is:
-  \begin{importanteq}
-    $\displaystyle \lei_t^\eta=\frac{1+\rho}{1+\real_t}
-    \frac{w_{t+1}}{w_t}\lei_{t+1}^\eta$
-  \end{importanteq}
+\begin{importanteq}
+  $\displaystyle \frac{\theta\,\lei_t^{-\eta}}{w_t} \;=\; \E_t\!\left[\frac{1+\real_t}{1+\rho}\,\frac{\theta\,\lei_{t+1}^{-\eta}}{w_{t+1}}\right]$
+\end{importanteq}
 \end{frame}
 
- 
+\begin{frame}{The leisure Euler equation: implications}
+Dropping expectations and rearranging:
 
- 
+  $\displaystyle \lei_t^\eta=\frac{1+\rho}{1+\real_t}
+    \frac{w_{t+1}}{w_t}\lei_{t+1}^\eta$ \\
 
- 
-
-
- 
-
-% ---------------------------------------------------------------
-\begin{frame}{Building block 1: the leisure Euler equation}
-  \textbf{Intertemporal choice}: with $w_{t+1}$ uncertain, the expectation stays \emph{inside}, around \key{marginal utility} \textendash\ not the rearranged ratio:
-  \[
-     \boxed{\;\frac{\theta\,\lei_t^{-\eta}}{w_t} \;=\; \E_t\!\left[\frac{1+\real_t}{1+\rho}\,\frac{\theta\,\lei_{t+1}^{-\eta}}{w_{t+1}}\right]\;}
-  \]
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-    \begin{itemize}
-      \item The household moves work \key{towards} periods when the wage is \emph{temporarily high}, or the return on savings $\real_t$ is high.
-     
-    \end{itemize}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-    \begin{bridge}[Pairs with Topic 1]
-    Topic 1's consumption Euler, $\;\frac{1}{\Cons_t} = \E_t\!\left[\frac{1+\real_t}{1+\rho}\frac{1}{\Cons_{t+1}}\right]$, governs
-    \emph{saving}. This new condition governs \emph{work}. Together they close the household's problem.
-    \end{bridge}
-    \end{column}
-  \end{columns}
+    
+The household moves work \key{towards} periods when the wage is \emph{temporarily high}, or the return on savings $\real_t$ is high.
 \end{frame}
+ 
+
+ 
+
+ 
+
+ 
+
+
+  
 
 % =============== PRODUCTION =====================================
 \begin{frame}{Building block 2: production and factor markets}
@@ -359,8 +343,8 @@
   \]
   \begin{itemize}
     \item $\alpha$ is capital's income share, $1-\alpha$ labour's.
-    \item The \key{production decision carries no expectations} \textendash\ all its variables are dated $t$. Dynamics enter only through the \emph{household's} Euler equations.
-    \item A higher $\ideas_t$ raises \key{both} the real wage and the \key{rental} $R^{K}=\MPK$; the net return on saving is $\real=\MPK-\delta$.
+    \item The \key{production decision carries no expectations} \textendash\ all its variables are dated $t$. 
+    \item A higher $\ideas_t$ raises \key{both} the real wage and the \key{cost of capital} $R^{K}=\MPK$.
   \end{itemize}
 \end{frame}
 
@@ -398,75 +382,138 @@
     \item This built-in persistence, \key{amplified} by capital accumulation, is what turns a sequence of shocks into \key{cycles}.
   \end{itemize}
   \begin{bridge}[An ad hoc piece]
-  The $\xi$ process has \emph{no} microfoundation \textendash\ it is assumed. Critics will press
-  exactly here: \emph{what are these shocks, really?}
+  The $\xi$ process has \emph{no} microfoundation \textendash\ \emph{what are these shocks, really?}
   \end{bridge}
 \end{frame}
 
 % =============== PRICE-SETTING ==================================
 \begin{frame}{Building block 4: price-setting \textendash\ time vs state dependence}
-  Once firms \key{set prices}, \emph{how often} they reset shapes how fast the price level responds.
-  Two traditions:
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-    \key{Time-dependent (Calvo)}
-    \begin{itemize}
-      \item A \emph{fixed fraction} gets a random ``green light'' to reset \textendash\ \key{calendar-driven}.
-      \item Analytically clean $\Rightarrow$ the \NKPC.
-    \end{itemize}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-    \key{State-dependent (menu cost)}
-    \begin{itemize}
-      \item Reset when the price is far enough from target to beat a fixed cost \textendash\ an $(S,s)$ band; \key{shock-driven}.
-      \item \key{Selection effect} $\Rightarrow$ faster, larger price response, \emph{smaller} real effects.
-    \end{itemize}
-    \end{column}
-  \end{columns}
-  \vspace{0.2em}
-  \begin{center}
-  \begin{tikzpicture}[>=Latex,scale=0.82]
-    % Calvo timeline
-    \node[left] at (0,0.9) {\scriptsize Calvo};
-    \draw[->,wkgrey] (0.4,0.9) -- (8.6,0.9);
-    \foreach \x in {1.1,2.0,3.7,5.1,5.8,7.6}{\fill[wkaccent] (\x,0.9) circle (2.2pt);}
-    \node[right,wkgrey] at (8.7,0.9){\scriptsize random resets};
-    % Menu-cost (Ss) timeline
-    \node[left] at (0,0.1) {\scriptsize Menu cost};
-    \draw[->,wkgrey] (0.4,0.1) -- (8.6,0.1);
-    \foreach \x in {2.4,4.9,7.2}{\fill[wkwarn] (\x,0.1) circle (2.2pt);}
-    \node[right,wkgrey] at (8.7,0.1){\scriptsize reset when price gap hits the band};
-  \end{tikzpicture}
-  \end{center}
+Prices and wages are \key{sticky}: they do \key{not} adjust straight away to
+their optimal (equilibrium) level. Why? Because \key{changing} prices and wages
+is costly (menu costs, review costs, contracts, renegotiation). \\
+  \vspace{0.5em}
+\footnotesize
+
+\textit{Theoretical models of price adjustment divide into two broad classes: time-dependent and state-dependent models. In time-dependent models, the probability of price change depends on the time elapsed since the previous change.  In state-dependent models, the decision to change price depends on the cost and demand conditions facing the firm now and in the future relative to the lump-sum cost of changing price.}\footnote{Quote from:  Dixon, H. D., \& Grimme, C. (2022). State-dependent or time-dependent pricing? New evidence from a monthly firm-level survey: 1980–2017. European Economic Review, 150, 104319.}
+
+  \vspace{0.5em} Put differently, under state-dependent pricing firms assess the additional profits from realigning their prices to the optimal price, versus the cost of changing prices. Dixon  \& Grimme,   (2022) present empirical evidence both types of dependence are present in firm price-setting behaviour.
+\end{frame}
+\begin{frame}{Building block 4: our assumption around price-setting  }
+ We work with \key{Calvo pricing} (time-dependent):
+  \begin{itemize}
+    \item Each period a firm may reset only on a random ``green light'', arriving with \key{constant probability} $1-\theta$, \emph{independent} of its situation.
+    \item \key{Why Calvo?} Because resetters are a random draw \textendash\ independent of state \textendash\ we need not track the whole price distribution. That tractability is its appeal.
+  \end{itemize}
 \end{frame}
 
+ 
 % ---------------------------------------------------------------
-\begin{frame}{Building block 4: monopolistic competition and the markup}
-  Firms produce \key{differentiated} goods, so each has some price-setting power and sets price as a
-  \key{markup} over marginal cost. In logs, a firm's \key{desired price} (its flexible-price optimum) depends on the price
-  level and the \key{output gap}:
+ \begin{frame}{Building block 4: monopolistic competition and the markup}
+\footnotesize
+  Firms produce \key{differentiated goods}, giving each firm
+  some price-setting power.
+
+  Recall from ECON101 that a profit-maximising firm sets
+  marginal revenue equal to marginal cost. With CES demand:
+  \[
+    MR=P\left(1-\frac{1}{\varepsilon}\right)=MC.
+  \]
+
+  Rearranging gives the firm's \key{desired price}:
+  \[
+    P_t^{**}=
+    \underbrace{\frac{\varepsilon}{\varepsilon-1}}
+                _{\text{gross markup}}
+    MC_t,
+    \qquad \varepsilon>1,
+  \]
+  where $MC_t$ is nominal marginal cost and $\varepsilon$
+  is the elasticity of demand (in absolute terms).
+
+  Express nominal marginal cost as the aggregate price
+  level multiplied by real marginal cost:
+  \[
+    MC_t=P_t\,mc_t.
+  \]
+
+  Substituting and taking logarithms:
   \begin{importanteq}
-     $\displaystyle p^{**}_t \;=\; p_t \;+\; \alpha\,\ygap_t,
-       \qquad \ygap_t \equiv \log y_t - \log \ye .$
+    $\displaystyle
+      p_t^{**}=\mu+p_t+\log mc_t,
+      \qquad
+      \mu=\log\frac{\varepsilon}{\varepsilon-1}.$
   \end{importanteq}
-  {\footnotesize\color{wkgrey}This is a \key{log} (proportional) gap; for small deviations it matches Topic 1's level gap, $100\,\ygap_t\approx100(y_t-\ye)/\ye$.}
-  \begin{itemize}
-    \item When output is \key{above} equilibrium ($\ygap_t>0$), desired prices are \emph{higher}: marginal costs are up.
-    \item Firms face a \key{quadratic} profit loss from being away from the desired price $p^{**}$ (they \emph{minimise} it) \textendash\ the tractable base for Calvo.
-    \item Combine \emph{this} target with \emph{Calvo} resetting $\Rightarrow$ the New Keynesian Phillips curve (Section 3).
-  \end{itemize}
+
+  With CES demand, the \key{desired markup} $\mu$
+  is constant.
+
 \end{frame}
 
 % ---------------------------------------------------------------
-\begin{frame}{Section 1 \textendash\ summary}
-  \begin{itemize}
-    \item \key{Consumption\textendash leisure}: the intratemporal \mrs$=w$ gives labour supply; the \key{leisure Euler equation} makes hours move \emph{intertemporally} \textendash\ work when the wage is temporarily high.
-    \item \key{Production}: Cobb\textendash Douglas with $w=\MPL$ and rental $R^{K}=\MPK$ (net return $\real=\MPK-\delta$); the \key{Solow residual} is technology, the shock's empirical proxy.
-    \item \key{Technology shocks}: a persistent \textsc{ar}(1) \textendash\ persistence is what makes cycles, not jumps.
-    \item \key{Price-setting}: \emph{time}-dependent (Calvo) vs \emph{state}-dependent (menu cost); with monopolistic competition, the reset target is $p^{**}=p+\alpha\ygap$.
-    \item \key{Next}: bolt consumption\textendash leisure + production + technology together \textendash\ the \RBC\ model.
-  \end{itemize}
+\begin{frame}{Building block 4: from marginal cost to the output gap}
+ \footnotesize
+
+
+  Recall the firm's desired log price:
+  \[
+    p_t^{**}=\mu+p_t+\log mc_t.
+  \]
+
+  In a symmetric flexible-price equilibrium, all firms
+  charge the same price, so $p_t^{**}=p_t$:
+  \[
+    \mu+\log mc^e=0
+    \quad\Longrightarrow\quad
+    \log mc^e=-\mu.
+  \]
+
+  Consequently, we can rewrite the desired price as:
+  \begin{align*}
+    p_t^{**}
+    &=p_t+\mu+\log mc_t\\
+    &=p_t+\underbrace{\log mc_t-\log mc^e}
+                     _{\text{real marginal cost gap}}.
+  \end{align*}
+
+  Assume that real marginal costs increase with the
+  output gap:
+  \[
+    \log mc_t-\log mc^e=\alpha\ygap_t,
+    \qquad \alpha>0.
+  \]
+
+  Substituting gives:
+  \begin{importanteq}
+    $\displaystyle
+      p_t^{**}=p_t+\alpha\ygap_t,
+      \qquad
+      \ygap_t\equiv\log y_t-\log\ye.$
+  \end{importanteq}
+
+  {\footnotesize\color{wkgrey}
+  This is a log (proportional) output gap. For small
+  deviations from equilibrium,
+  $100\ygap_t\approx100(y_t-\ye)/\ye$.}
+
 \end{frame}
+\begin{frame}{Building block 5: Intertemporal consumption Euler equation with log utility}
+  \[
+     \boxed{\; u'(c_t) \;=\; \beta\,(1+\real)\;\E_t\,u'(c_{t+1}) \;}
+  \]
+   
+  \vspace{0.3em}
+ With \key{log utility}, $u(c)=\log c$, so marginal utility is $u'(c)=1/c$ and the Euler equation becomes
+  \[
+     \frac{1}{c_t} \;=\; \beta\,(1+\real)\;\E_t\!\left[\frac{1}{c_{t+1}}\right].
+  \]
+  Define $\beta\ = \frac{1}{1+\rho} $ 
+    \[
+     \frac{1}{c_t} \;=\; \frac{(1+\real)}{1+\rho}\;\E_t\!\left[\frac{1}{c_{t+1}}\right].
+  \]
+\end{frame}
+
+% ---------------------------------------------------------------
+ 
 
 % ===============================================================
 % ===  SECTION 2 — THE RBC MODEL ================================
@@ -476,7 +523,7 @@
 \begin{frame}{The \RBC\ in history}
 \begin{itemize}
     \item Dissatistifaction with the large scale empirical forecasting models in the 1970s.
-    \item Models with backward-looking expectations were subject to the Lucas Critique: \textit{you can't rely on past relationships in the data as they are conditional on the policy regime in place during the sample being analysed. If the policy regime changes, firms and households will change their behaviour and these historical relationships will break down.}
+    \item Models with backward-looking expectations were subject to the Lucas Critique: \textit{you can't rely on past relationships in the data as they are conditional on the policy regime in place during the sample over which the model was estimated. If the policy regime changes, firms and households will change their behaviour and these historical relationships will break down.}
     \item To guard against the Lucas Critique your model needs rational expectations and microfoundations.
     \item Our discussion of the RBC model follows Carlin \& Soskice (2015), ch.~16 \& web appendix. Please read.
 \end{itemize}
@@ -520,31 +567,12 @@
      y_t=\Cons_t+\Inv_t .
   \]
   \begin{itemize}
-    \item Competitive factor prices $w_t=\MPL$ and rental $R^{K}_t=\MPK$ (net return $\real_t=\MPK-\delta$) close the \key{dynamic system}.
+    \item Competitive factor prices $w_t=\MPL$ and the cost of capital $R^{K}_t=\MPK$ (net return $\real_t=\MPK-\delta$) close the \key{dynamic system}.
     \item The two conditions above are in \key{marginal-utility} form; combined with the intratemporal condition $\theta\Cons_t\lei_t^{-\eta}=w_t$ they pin down $\Cons_t$, $\lei_t$.
   \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{Solving the RBC: timing and the steady state}
-  \textbf{Timing within a period}
-  \begin{center}\small
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Beginning & During $t$ & End\\
-    \midrule
-    $K_t$ predetermined & observe $\ideas_t$; choose $\Cons_t,\lab_t$ & set $K_{t+1}$\\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \textbf{Steady state} (set $\ideas^{*}=1$). The net return equals impatience, $\MPK^{*}-\delta=\rho$, so
-  \[
-     \alpha\,(K/\lab)^{\alpha-1}=\rho+\delta
-     \;\Longrightarrow\;
-     \boxed{\;\frac{K}{\lab}=\left(\frac{\alpha}{\rho+\delta}\right)^{1/(1-\alpha)}\;}
-  \]
-  Then $\Inv^{*}=\delta K^{*}$ and $\Cons^{*}=y^{*}-\Inv^{*}$; the labour-supply condition fixes $\lab^{*}$.
-\end{frame}
+ 
 
 % ---------------------------------------------------------------
 \begin{frame}{The RBC model: household behaviour}
@@ -634,7 +662,7 @@
     \tag{RBC10}\label{eq:RBC10}
   \end{equation}
 
-  {\footnotesize The firm pays the \key{rental} $R^{K}_t=MPK_t$; the household's \key{net} return on saving is $\real_t=MPK_t-\delta$. Capital installed today pays $1-\delta+MPK_{t+1}$ \emph{next} period.}
+  {\footnotesize The firm pays the \key{cost of capital} $R^{K}_t=MPK_t$; the household's \key{net} return on saving is $\real_t=MPK_t-\delta$. Capital installed today pays $1-\delta+MPK_{t+1}$ \emph{next} period.}
 
 \end{frame}
 
@@ -740,6 +768,7 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{Taking the \RBC\ to data}
+\footnotesize
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}
     The \RBC\ is judged by whether its \key{simulated moments} match the data:
@@ -825,16 +854,7 @@
     \item \key{Calvo sticky prices} (a \emph{nominal} rigidity) \textendash\ only a fraction reset each period.
   \end{itemize}
   \vspace{0.2em}
-  Consequences:
-  \begin{itemize}
-    \item Money is \key{non-neutral}: demand and monetary policy move \emph{real} output.
-    \item Cycles are an \key{inefficient} equilibrium \textendash\ so an inflation-targeting CB is \key{welfare-improving}.
-    \item The model collapses to \key{three equations}: a \key{dynamic \IS}, the \key{\NKPC}, and a \key{policy rule}.
-  \end{itemize}
-  \begin{bridge}
-  Same \emph{three slots} as Topic 1's \IS\,–\,\PC\,–\,\MR\ \textendash\ but now \key{all} actors
-  are forward-looking with \REH, not just the CB.
-  \end{bridge}
+  
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -846,7 +866,7 @@
 % ---------------------------------------------------------------
 \begin{frame}{From the \RBC\ to the New Keynesian model}
 
-  The baseline New Keynesian (\textsc{nk}) model strips the production side right down: \key{no capital, no investment, no government, and a closed economy}. The national-accounts identity $Y_t=C_t+I_t+G_t+NX_t$ then collapses to
+  Our baseline New Keynesian (\textsc{nk}) model strips the production side right down: \key{no capital, no investment, no government, and a closed economy}. The national-accounts identity $Y_t=C_t+I_t+G_t+NX_t$ then collapses to
   \begin{equation}
     \boxed{y_t=\Cons_t}
     \tag{NK1}\label{eq:NK1}
@@ -859,7 +879,7 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{The household's consumption decision}
-
+\footnotesize
   As in our earlier models, households are forward-looking
   and choose consumption to maximise lifetime utility:
 
@@ -944,7 +964,7 @@
 
 % ---------------------------------------------------------------
 \begin{frame}{Log-linearising the consumption Euler equation I}
-
+\footnotesize
   Equation~\eqref{eq:NK3} is nonlinear, making the
   model relatively difficult to solve.
 
@@ -1188,10 +1208,10 @@
     \tag{NK5}\label{eq:NK5}
   \end{equation}
 
-  \begin{keyconcept}
+ 
     The household's consumption Euler equation
     becomes the economy's aggregate demand equation.
-  \end{keyconcept}
+ 
 
 \end{frame}
 
@@ -1497,8 +1517,8 @@
 
 \end{frame}
 
-\begin{frame}{The natural rate of interest}
-
+\begin{frame}{A time-varying natural rate}
+\footnotesize
   Imagine the same economy, but without sticky prices.
 
   Output would be at its natural level, $y_t^n$.
@@ -1539,7 +1559,7 @@
   \end{keyconcept}
 
   Notice that the natural rate is not necessarily
-  constant: it depends on expected natural output growth.
+  constant: it depends on expected potential output growth (which in turn depends on productivity and population growth; this is from the Solow model).
 
 \end{frame}
 
@@ -1666,7 +1686,7 @@
     \frac{1}{\delta}=\frac{1}{0.25}=4
     \quad\text{quarters}.
   \]
-
+\footnotesize
   \begin{keyconcept}
     A firm resetting its price today knows that it may
     be stuck with that price for several periods.
@@ -1934,30 +1954,7 @@
   \end{itemize}
 \end{frame}
  
-
-% ---------------------------------------------------------------
-\begin{frame}{\NKPC\ vs the adaptive-expectations \PC}
-  \small
-  \renewcommand{\arraystretch}{1.3}
-  \begin{center}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-     & \key{Adaptive \PC} (Topic 1) & \key{\NKPC}\\
-    \midrule
-    Form            & $\pi_t=\pi_{t-1}+\alpha\ygap_t$ & $\pi_t=\psi\E_t\pi_{t+1}+\kappa\ygap_t$\\
-    Expectations    & \key{backward} ($\pi_{t-1}$)      & \key{forward} ($\E_t\pi_{t+1}$)\\
-    Gap coefficient & \key{positive} ($+\alpha$)        & \key{positive} ($+\kappa$)\\
-    Dynamics        & \key{inertial} (sticky inflation) & \key{jumps} on news\\
-    Disinflation    & \key{costly} (needs $\ygap<0$)  & \key{costless} if credible\\
-    Flexible-price limit & \textendash                  & \key{vertical} ($\delta\to1$)\\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \begin{itemize}
-    \item \key{Both} gap coefficients are \key{positive}; what differs is the \emph{inherited} term \textendash\ $\pi_{t-1}$ (backward) vs $\E_t\pi_{t+1}$ (forward) \textendash\ so a positive gap need not mean \emph{rising} inflation once the expected path is counted.
-    \item This single change \textendash\ \key{what firms look at} \textendash\ rewrites the policy problem.
-  \end{itemize}
-\end{frame}
+ 
 
 % ---------------------------------------------------------------
 \begin{frame}{Forward iteration and credibility}
@@ -2014,7 +2011,7 @@ current and future output gaps}.
     \begin{column}{0.42\textwidth}
     \begin{cbpractice}[Why expectations management is the job]
     In the \NK\ world the central bank's main instrument is the \key{expected future}. Announcements,
-    frameworks and reputation do the heavy lifting \textendash\ not just today's rate.
+    frameworks and reputation are key \textendash\ not just today's rate.
     \end{cbpractice}
     \end{column}
   \end{columns}
@@ -2124,7 +2121,7 @@ Central banks often adjust interest rates
     i_t=\lambda i_{t-1}+(1-\lambda)i_t^*.
   \]
 
-  Substituting the desired interest rate:
+  Substituting the desired interest rate and writing it in real terms:
 
   \begin{importanteq}
     $\displaystyle
@@ -2271,7 +2268,7 @@ Central banks often adjust interest rates
 \end{frame}
 
 
-\begin{frame}{Flexible inflation targeting: managing the trade-off}
+\begin{frame}{Commitment vs discretion}
 
   However, there is an additional consideration
   in the New Keynesian model:
@@ -2286,19 +2283,13 @@ Central banks often adjust interest rates
   inflation, it can also influence inflation today.
 
   \begin{itemize}
-    \item \key{Discretion:} the central bank re-optimises
-          each period, taking expectations as given.
+    \item \key{Discretion:} each period, the central bank makes the best decision based on expectations of the future, taking the past as given.
 
-    \item \key{Commitment:} the central bank can credibly
-          commit to future policy actions, thereby
-          influencing expectations today.
+    \item \key{Commitment:} the central bank 
+          commits to future policy actions, regardless of what happens in the future.
   \end{itemize}
 
-  \begin{keyconcept}
-    The ability to commit to future monetary policy
-    can improve the trade-off between inflation
-    and output stabilisation.
-  \end{keyconcept}
+ 
 
 \end{frame}
 
@@ -2423,7 +2414,7 @@ Central banks often adjust interest rates
 
 % ---------------------------------------------------------------
 \begin{frame}{Time consistency, rational expectations and credibility}
-
+\footnotesize
   Suppose households and firms have
   \key{rational expectations}.
 
@@ -2455,74 +2446,4 @@ Central banks often adjust interest rates
 
 \end{frame}
 % ---------------------------------------------------------------
-\begin{frame}{Section 3 \textendash\ summary}
-  \begin{itemize}
-    \item The \key{\NK} model $=$ \RBC\ $+$ monopolistic competition $+$ Calvo sticky prices: three equations, all \key{forward-looking} under \REH.
-    \item \key{Dynamic \IS}: the whole \emph{expected path} of real rates drives demand \textendash\ forward guidance works.
-    \item \key{\NKPC}: $\pi_t=\psi\E_t\pi_{t+1}+\kappa\ygap_t$ \textendash\ inflation \emph{jumps} on news; disinflation is \emph{costless} if credible; the opposite of Topic 1's inertial \PC.
-    \item \key{Policy}: strict inflation targeting absent shocks; a cost-push term brings back a trade-off, and \key{commitment} beats \key{discretion} (stabilization bias).
-  \end{itemize}
-  \vfill
-  {\footnotesize\color{wkgrey}References: Carlin \& Soskice (2015), ch.~16 \& appendix; Gal\'i (2008); Blanchard (2018).}
-\end{frame}
 
-% ===============================================================
-% ===  SECTION 4 — HANK TEASER ==================================
-% ===============================================================
-\section{A glimpse of HANK}
-\sectionintro{4}{The representative agent has one channel. Put \key{heterogeneous households} back in \textendash\ and Topic 1's hand-to-mouth $\lambda$ reappears, from the ground up.}
-
-\begin{frame}{Why heterogeneity? One channel is not enough}
-  In the baseline \NK\ (a \key{representative agent}, \textsc{rank}), monetary policy works through
-  \key{one} channel: the household's \key{intertemporal substitution} \textendash\ the \emph{direct}
-  response to the real rate.
-  \begin{itemize}
-    \item But the \key{\textsc{gfc}} put \key{inequality and balance sheets} at the centre of policy.
-    \item Empirically, most of the consumption response to a rate change is \key{indirect} \textendash\ via \key{labour income} and \key{fiscal} feedbacks \textendash\ which a single representative agent cannot capture.
-    \item We need households that \key{differ} in income risk, wealth and marginal propensity to consume.
-  \end{itemize}
-  \begin{bridge}
-  Topic 1's \key{reduced-form} $\lambda$ (Campbell\textendash Mankiw) asked \emph{why} consumption tracks current income. \textsc{hank} offers a \key{structural} reason \textendash\ a population of high-\textsc{mpc} households \textendash\ though that structural object need not equal the reduced-form $\lambda$.
-  \end{bridge}
-\end{frame}
-
-% ---------------------------------------------------------------
-\begin{frame}{KMV \textsc{hank}, in one slide}
-  \textbf{Kaplan, Moll \& Violante (2018)}: a \NK\ model with \key{incomplete markets} and \key{two assets}.
-  \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
-    \begin{itemize}
-      \item Households are \key{ex-ante identical} but face \key{uninsurable} income risk.
-      \item Save in a \key{liquid} (low-return) asset and an \key{illiquid} (high-return) asset \textendash\ moving between them is costly.
-      \item This generates \key{hand-to-mouth} and \key{wealthy hand-to-mouth} households \textendash\ a large average quarterly \key{\textsc{mpc}} (around 15\textendash20\% in \textsc{kmv}, depending on the transfer and horizon).
-    \end{itemize}
-    \end{column}
-    \begin{column}{0.44\textwidth}
-    \begin{cbpractice}[Transmission becomes richer]
-    A rate cut now works largely through \key{indirect} channels: higher labour income for high-\textsc{mpc}
-    households, portfolio effects, and the \key{fiscal} response to lower debt-service. The
-    \emph{distribution} of income shapes the multiplier.
-    \end{cbpractice}
-    \end{column}
-  \end{columns}
-  \vspace{0.3em}
-  \begin{itemize}
-    \item \key{Lesson}: the aggregate potency of monetary (and fiscal) policy depends on \emph{who} holds the debt, wealth and income risk \textendash\ the kind of heterogeneity behind Topic 1's $\lambda$.
-  \end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------
-\begin{frame}{Topic 2 \textendash\ where we have been, where next}
-  \begin{itemize}
-    \item \key{Microfoundations}: consumption\textendash leisure \& the leisure Euler; Cobb\textendash Douglas production with the Solow residual; persistent technology shocks; Calvo vs menu-cost price-setting.
-    \item \key{\RBC}: technology-driven, efficient cycles \textendash\ a powerful method (\textsc{dsge}) resting on contested assumptions.
-    \item \key{\NK}: \RBC\ $+$ sticky prices $\Rightarrow$ dynamic \IS, the \NKPC, and forward-looking policy; inflation \emph{jumps} and credibility rules.
-    \item \key{\textsc{hank}}: heterogeneity revives Topic 1's hand-to-mouth households \textendash\ richer transmission, distributional policy.
-    \item \key{Empirical thread}: throughout, mechanisms are judged against data \textendash\ local projections (Topics 0\textendash1), business-cycle moments and the Solow residual here.
-    \item \key{Next (Topic 3)}: \textsc{rbc} treats measured-productivity swings as the \emph{source} of cycles \textendash\ but what determines sustained productivity \key{growth}? That is \key{Economic Growth}.
-  \end{itemize}
-  \vfill
-  {\footnotesize\color{wkgrey}References: Carlin \& Soskice (2015), ch.~16 \& web appendix; Gal\'i (2008); Kaplan, Moll \& Violante (2018, \emph{AER}); Kaplan \& Violante (2014).}
-\end{frame}
-
-\end{document}
